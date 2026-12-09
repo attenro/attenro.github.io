@@ -81,10 +81,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{
  font-size:21px;font-weight:800;letter-spacing:-1px;
 }
 .logo-icon{
- width:36px;height:36px;border-radius:11px;
+ width:36px;height:36px;border-radius:11px;flex:0 0 36px;overflow:hidden;
  background:linear-gradient(135deg,var(--blue),var(--coral));
  display:grid;place-items:center;color:white;
 }
+.logo-icon svg{width:25px;height:25px;display:block}
 .navlinks{display:flex;align-items:center;gap:30px;font-size:13px;font-weight:600}
 .navlinks a:hover{color:var(--primary)}
 
@@ -319,25 +320,25 @@ td{border-top:1px solid #F0F1F5}
 
 .widget{margin-top:20px}
 .widget h3{font-size:14px;margin-bottom:17px}
-.calendar-head{
- display:flex;justify-content:space-between;align-items:center;
- font-size:12px;font-weight:700;margin-bottom:16px;
-}
-.calendar-head button{
- border:0;background:var(--soft);color:var(--blue);
- width:25px;height:25px;border-radius:8px;
-}
-.calendar-grid{
- display:grid;grid-template-columns:repeat(7,1fr);
- gap:5px;text-align:center;
-}
-.calendar-grid span{
- height:30px;display:grid;place-items:center;
- font-size:10px;border-radius:8px;
-}
-.calendar-grid .day{color:#9AA1B1;font-weight:700}
-.calendar-grid .event{background:#BAC4E2;color:#2B2D42}
-.calendar-grid .selected{background:var(--coral);color:white;font-weight:800}
+ .calendar-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;margin-bottom:12px}
+.calendar-head button{border:0;background:var(--soft);color:var(--blue);width:29px;height:29px;border-radius:9px;transition:.2s}
+.calendar-head button:hover{background:#dce4f6;transform:translateY(-1px)}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.calendar-grid span,.calendar-grid button{height:32px;display:grid;place-items:center;font-size:10px;border-radius:9px;position:relative}
+.calendar-grid .day{color:#9AA1B1;font-weight:800;height:24px}
+.calendar-grid .date-btn{border:0;background:transparent;color:var(--text);font:inherit;cursor:pointer}
+.calendar-grid .date-btn:hover{background:#edf0f8}
+.calendar-grid .today{box-shadow:inset 0 0 0 1.5px var(--blue);font-weight:800}
+.calendar-grid .selected{background:var(--primary);color:white;font-weight:800}
+.calendar-grid .has-task:after,.calendar-grid .has-assessment:after{content:"";position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--coral)}
+.calendar-grid .has-assessment:after{background:#39589E}
+.calendar-legend{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 13px;font-size:9px;color:var(--muted)}
+.calendar-legend span{display:flex;align-items:center;gap:5px}.legend-dot{width:7px;height:7px;border-radius:50%;background:var(--coral);display:inline-block}.legend-dot.assessment{background:var(--blue)}
+.planner-panel{background:#F7F8FC;border:1px solid var(--line);border-radius:13px;padding:11px;margin-top:10px}
+.planner-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.planner-top strong{font-size:10px}.planner-count{font-size:9px;color:var(--muted)}
+.planner-form{display:flex;gap:5px;margin:9px 0}.planner-form input{min-width:0;width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:9px;background:white;color:var(--text)}.planner-form button{border:0;border-radius:8px;background:var(--blue);color:white;padding:0 10px;font-size:10px}
+.planner-item{display:flex;align-items:flex-start;gap:7px;padding:8px 0;border-top:1px solid #e8eaf1}.planner-item input{margin-top:2px;accent-color:var(--blue)}.planner-item .task-copy{font-size:9px;line-height:1.45;flex:1;overflow-wrap:anywhere}.planner-item.done .task-copy{text-decoration:line-through;color:#8992a5}.planner-item small{display:block;color:var(--muted);font-size:8px;margin-top:2px}.planner-delete{border:0;background:transparent;color:#a0a7b5;font-size:10px;padding:1px 3px}.planner-empty{font-size:9px;color:var(--muted);padding:8px 0}.planner-today{border:0;background:transparent;color:var(--blue);font-size:9px;font-weight:800}
+
 
 .reminder{
  display:flex;gap:11px;align-items:center;
@@ -360,9 +361,17 @@ td{border-top:1px solid #F0F1F5}
 }
 .overlay.show{display:flex}
 .modal{
- background:white;width:min(650px,100%);
- max-height:90vh;overflow:auto;border-radius:20px;padding:28px;
+ background:white;width:min(1240px,96vw);
+ max-height:92vh;overflow:auto;border-radius:24px;padding:clamp(22px,3vw,42px);
+ box-shadow:0 28px 90px rgba(28,39,72,.22);
 }
+#testOverlay{padding:2vh 2vw}
+#testOverlay .modal{min-height:min(720px,88vh)}
+#testOverlay .question{font-size:clamp(20px,2vw,27px);margin:24px 0;max-width:1050px}
+#testOverlay #options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+#testOverlay .option{min-height:64px;margin:0;padding:18px 20px;font-size:14px}
+#testOverlay .modal-actions{position:sticky;bottom:-1px;background:#fff;padding-top:16px;margin-top:24px;border-top:1px solid #eef0f5}
+@media(max-width:720px){#testOverlay{padding:0}#testOverlay .modal{width:100%;max-height:100vh;min-height:100vh;border-radius:0;padding:20px}#testOverlay #options{grid-template-columns:1fr}}
 .modal-head{display:flex;justify-content:space-between;gap:15px}
 .close{
  border:0;background:var(--soft);width:32px;height:32px;
@@ -372,12 +381,17 @@ td{border-top:1px solid #F0F1F5}
 .progress-fill{height:100%;background:var(--primary);border-radius:20px;width:0}
 .question{font-size:17px;line-height:1.6;margin:20px 0}
 .option{
- display:block;width:100%;padding:14px;margin:9px 0;
- text-align:left;border:1px solid var(--line);
- border-radius:12px;background:white;font-size:12px;
+ display:block;width:100%;min-height:52px;padding:14px 16px;margin:9px 0;
+ text-align:left;border:1px solid #DCE2EF;
+ border-radius:14px;background:#FFFFFF;color:#2B2D42 !important;
+ font-size:13px;font-weight:600;line-height:1.45;opacity:1;
+ box-shadow:0 2px 8px rgba(43,45,66,.035);
+ transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
 }
-.option:hover{background:var(--soft)}
-.option.chosen{background:#EDF0F9;border-color:var(--primary);color:var(--blue);font-weight:700}
+.option b{color:#39589E !important;font-weight:800;margin-right:5px}
+.option:hover{background:#F1F4FB !important;border-color:#9AAAD0;transform:translateY(-1px)}
+.option.chosen{background:linear-gradient(110deg,#E8EDF9,#FCEDEF) !important;border:2px solid #7385B5;color:#263B70 !important;font-weight:800;box-shadow:0 0 0 3px rgba(115,133,181,.12)}
+.option.chosen b{color:#263B70 !important}
 .modal-actions{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
 .result-score{
  font-size:52px;font-weight:800;color:var(--blue);
@@ -388,6 +402,52 @@ td{border-top:1px solid #F0F1F5}
  border-radius:30px;background:var(--soft);
  color:var(--blue);font-size:12px;font-weight:800;
 }
+
+
+
+/* ATTENRO ASSESSMENT TRANSITION */
+#assessmentLoader{
+ position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 50% 42%,#FFFFFF 0%,#F4F5FA 58%,#E9ECF6 100%);
+ overflow:hidden;
+}
+#assessmentLoader.show{display:flex}
+.loader-content{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px}
+.loader-mark{
+ width:88px;height:88px;border-radius:27px;display:grid;place-items:center;
+ background:linear-gradient(135deg,#39589E 0%,#7385B5 55%,#EE858B 100%);
+ color:#fff;font-size:55px;font-weight:800;letter-spacing:-5px;
+ box-shadow:0 18px 45px rgba(57,88,158,.22);
+ animation:attenroMarkFloat 1.8s ease-in-out infinite;
+}
+.loader-brand{margin-top:22px;font-size:20px;font-weight:800;letter-spacing:2px;color:#2B2D42}
+.loader-tagline{margin-top:9px;color:#5C677D;font-size:13px;font-weight:600;letter-spacing:.15px}
+.loader-track{width:min(230px,65vw);height:4px;background:#E0E5F0;border-radius:99px;overflow:hidden;margin-top:27px}
+.loader-track span{display:block;width:38%;height:100%;border-radius:99px;background:linear-gradient(90deg,#39589E,#8B8EC7,#EE858B);animation:attenroProgress 1.35s ease-in-out infinite}
+.loader-caption{margin-top:12px;color:#8790A5;font-size:10px;letter-spacing:1.1px;text-transform:uppercase;font-weight:800}
+@keyframes attenroMarkFloat{0%,100%{transform:translateY(0) scale(1);box-shadow:0 18px 45px rgba(57,88,158,.18)}50%{transform:translateY(-7px) scale(1.035);box-shadow:0 25px 52px rgba(57,88,158,.25)}}
+@keyframes attenroProgress{0%{transform:translateX(-120%)}100%{transform:translateX(360%)}}
+@media(prefers-reduced-motion:reduce){
+ .loader-mark,.loader-track span{animation:none}
+ .option{transition:none}
+}
+
+/* PERSONALIZED ASSESSMENT SETUP */
+.setup-modal{width:min(760px,100%);padding:30px}
+.setup-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:22px}
+.setup-intro h2{font-size:22px;margin:7px 0}
+.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.setup-field label{display:block;font-size:11px;font-weight:800;color:var(--muted);margin:0 0 8px}
+.setup-field input,.setup-field select{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff;color:var(--text);font:inherit;font-size:12px}
+.setup-field input:focus,.setup-field select:focus{border-color:var(--primary);outline:3px solid #7385B522}
+.choice-group{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.choice-card{border:1px solid var(--line);background:#fff;border-radius:13px;padding:13px 10px;text-align:left;transition:.2s;color:var(--text)}
+.choice-card strong{display:block;font-size:12px;margin-bottom:5px}
+.choice-card span{display:block;font-size:10px;color:var(--muted);line-height:1.5}
+.choice-card.selected{border-color:var(--primary);background:#EDF0F9;box-shadow:0 0 0 2px #7385B522}
+.setup-note{background:linear-gradient(120deg,#EDF0F9,#FCEDEF);border-radius:12px;padding:12px 14px;font-size:11px;line-height:1.6;color:var(--muted);margin-top:16px}
+.setup-actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+@media(max-width:600px){.setup-modal{padding:20px}.setup-grid{grid-template-columns:1fr}.choice-group{grid-template-columns:1fr}.setup-intro h2{font-size:19px}}
 
 /* PRACTICAL */
 
@@ -404,6 +464,33 @@ td{border-top:1px solid #F0F1F5}
  width:100%;margin:10px 0;
 }
 .notice{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
+
+/* PRACTICAL SPREADSHEET QUESTION + WORKSPACE */
+.practical-prompt{margin:22px 0;padding:22px 24px;border:1px solid #DCE4F2;border-radius:20px;background:linear-gradient(120deg,#F3F6FC,#FBF1F2);}
+.practical-prompt .task-kicker{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#39589E;text-transform:uppercase}
+.practical-prompt p{font-size:14px;line-height:1.8;margin:10px 0 16px;color:#39445E}
+.open-sheet-btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:13px;padding:14px 19px;background:linear-gradient(110deg,#39589E,#7385B5 68%,#9B8BC7);color:#fff;font-weight:800;font-size:13px;box-shadow:0 8px 20px #39589E2a}
+.open-sheet-btn:hover{transform:translateY(-2px);box-shadow:0 12px 25px #39589E3a}
+.sheet-workspace{position:fixed;inset:0;z-index:150;background:#202943aa;display:none;align-items:center;justify-content:center;padding:2vh 2vw}
+.sheet-workspace.show{display:flex}
+.sheet-window{width:min(1180px,97vw);max-height:94vh;overflow:auto;background:#fff;border-radius:22px;padding:25px;box-shadow:0 30px 90px #17213b55}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:16px}
+.sheet-top h3{font-size:19px}.sheet-sub{font-size:12px;color:var(--muted);margin-top:5px}
+.sheet-toolbar{display:flex;gap:8px;align-items:center;background:#F1F3F8;padding:10px;border-radius:12px;margin:14px 0}
+.sheet-name{font-size:11px;font-weight:800;color:#39589E;background:#fff;border:1px solid #DCE2EF;padding:9px 12px;border-radius:8px}
+.sheet-formula{flex:1;min-width:0;border:1px solid #DCE2EF;border-radius:8px;padding:10px 12px;font:13px 'Plus Jakarta Sans',sans-serif;color:#2B2D42;background:#fff}
+.sheet-grid-wrap{overflow:auto;border:1px solid #DDE3ED;border-radius:12px}
+.sheet-grid{border-collapse:collapse;min-width:720px;width:100%;font-size:12px}
+.sheet-grid th{background:#EDF0F7;color:#53617C;font-weight:800;text-align:center;padding:11px;border:1px solid #DDE3ED;min-width:90px}
+.sheet-grid td{border:1px solid #E2E6EE;padding:0;min-width:110px;height:43px;text-align:center;color:#35415A}
+.sheet-grid td.rowhead{background:#F5F6FA;font-weight:700;min-width:42px}
+.sheet-grid td.target-cell{background:#FFF6E8;outline:2px solid #EEA84D;outline-offset:-2px}
+.sheet-grid input{width:100%;height:42px;border:0;background:transparent;padding:8px 10px;text-align:center;font:12px 'Plus Jakarta Sans',sans-serif;color:#24385F}
+.sheet-grid input:focus{outline:2px solid #7385B5;background:#F2F5FC}
+.sheet-instructions{margin:15px 0;padding:13px 15px;border-radius:12px;background:#F3F5FA;color:#59657B;font-size:12px;line-height:1.7}
+.sheet-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.sheet-feedback{font-size:12px;font-weight:700;color:#39589E}
+@media(max-width:600px){.sheet-window{padding:16px;border-radius:16px}.sheet-top h3{font-size:16px}.sheet-actions{align-items:stretch}.sheet-actions button{flex:1}}
 
 /* MOBILE */
 
@@ -448,14 +535,11 @@ td{border-top:1px solid #F0F1F5}
  <nav class="navbar">
   <div class="logo">
    <div class="logo-icon" aria-label="Attenro symbol">
-    <svg viewBox="0 0 64 64" role="img" aria-hidden="true">
-     <defs>
-      <linearGradient id="attenroMarkBlue" x1="8" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#69A7FF"/><stop offset="1" stop-color="#2866E8"/></linearGradient>
-      <linearGradient id="attenroMarkViolet" x1="26" y1="22" x2="58" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#9B8BFF"/><stop offset="1" stop-color="#6548E8"/></linearGradient>
-     </defs>
-     <path d="M5 52 24 17c3-6 11-7 15-1l7 10-8 5-7-9L17 52H5Z" fill="url(#attenroMarkBlue)"/>
-     <path d="m26 43 13-15c4-5 11-5 15 0l6 9-8 5-6-8-12 14H26Z" fill="url(#attenroMarkViolet)"/>
-    </svg>
+    <svg viewBox="0 0 64 64" role="img" aria-label="ATTENRO A mark" xmlns="http://www.w3.org/2000/svg">
+ <defs><linearGradient id="attenroA" x1="10" y1="54" x2="52" y2="8" gradientUnits="userSpaceOnUse"><stop stop-color="#2866E8"/><stop offset="1" stop-color="#9B8BFF"/></linearGradient></defs>
+ <path d="M9 54 26 13.5Q32 1 38 13.5L55 54H43L32 26 21 54H9Z" fill="url(#attenroA)"/>
+ <path d="M23 39H41L45 48H19L23 39Z" fill="#fff"/>
+</svg>
    </div>
    ATTENRO
   </div>
@@ -523,14 +607,11 @@ td{border-top:1px solid #F0F1F5}
  <div class="login-card card">
   <div class="logo">
    <div class="logo-icon" aria-label="Attenro symbol">
-    <svg viewBox="0 0 64 64" role="img" aria-hidden="true">
-     <defs>
-      <linearGradient id="attenroMarkBlue" x1="8" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#69A7FF"/><stop offset="1" stop-color="#2866E8"/></linearGradient>
-      <linearGradient id="attenroMarkViolet" x1="26" y1="22" x2="58" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#9B8BFF"/><stop offset="1" stop-color="#6548E8"/></linearGradient>
-     </defs>
-     <path d="M5 52 24 17c3-6 11-7 15-1l7 10-8 5-7-9L17 52H5Z" fill="url(#attenroMarkBlue)"/>
-     <path d="m26 43 13-15c4-5 11-5 15 0l6 9-8 5-6-8-12 14H26Z" fill="url(#attenroMarkViolet)"/>
-    </svg>
+    <svg viewBox="0 0 64 64" role="img" aria-label="ATTENRO A mark" xmlns="http://www.w3.org/2000/svg">
+ <defs><linearGradient id="attenroA" x1="10" y1="54" x2="52" y2="8" gradientUnits="userSpaceOnUse"><stop stop-color="#2866E8"/><stop offset="1" stop-color="#9B8BFF"/></linearGradient></defs>
+ <path d="M9 54 26 13.5Q32 1 38 13.5L55 54H43L32 26 21 54H9Z" fill="url(#attenroA)"/>
+ <path d="M23 39H41L45 48H19L23 39Z" fill="#fff"/>
+</svg>
    </div>
    ATTENRO
   </div>
@@ -555,14 +636,11 @@ td{border-top:1px solid #F0F1F5}
   <aside class="sidebar" id="sidebar">
    <div class="logo">
     <div class="logo-icon" aria-label="Attenro symbol">
-    <svg viewBox="0 0 64 64" role="img" aria-hidden="true">
-     <defs>
-      <linearGradient id="attenroMarkBlue" x1="8" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#69A7FF"/><stop offset="1" stop-color="#2866E8"/></linearGradient>
-      <linearGradient id="attenroMarkViolet" x1="26" y1="22" x2="58" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#9B8BFF"/><stop offset="1" stop-color="#6548E8"/></linearGradient>
-     </defs>
-     <path d="M5 52 24 17c3-6 11-7 15-1l7 10-8 5-7-9L17 52H5Z" fill="url(#attenroMarkBlue)"/>
-     <path d="m26 43 13-15c4-5 11-5 15 0l6 9-8 5-6-8-12 14H26Z" fill="url(#attenroMarkViolet)"/>
-    </svg>
+    <svg viewBox="0 0 64 64" role="img" aria-label="ATTENRO A mark" xmlns="http://www.w3.org/2000/svg">
+ <defs><linearGradient id="attenroA" x1="10" y1="54" x2="52" y2="8" gradientUnits="userSpaceOnUse"><stop stop-color="#2866E8"/><stop offset="1" stop-color="#9B8BFF"/></linearGradient></defs>
+ <path d="M9 54 26 13.5Q32 1 38 13.5L55 54H43L32 26 21 54H9Z" fill="url(#attenroA)"/>
+ <path d="M23 39H41L45 48H19L23 39Z" fill="#fff"/>
+</svg>
    </div>
     ATTENRO
    </div>
@@ -737,24 +815,55 @@ td{border-top:1px solid #F0F1F5}
    </div>
 
    <div class="widget">
-    <h3>Progress Calendar</h3>
-    <div class="calendar-head">
-     <button aria-label="Previous month" onclick="changeMonth(-1)"><i class="fa-solid fa-chevron-left"></i></button>
-     <span id="monthLabel"></span>
-     <button aria-label="Next month" onclick="changeMonth(1)"><i class="fa-solid fa-chevron-right"></i></button>
-    </div>
+    <div class="planner-top"><h3 style="margin:0">Study Planner</h3><button class="planner-today" onclick="goToToday()">Today</button></div>
+    <div class="calendar-head"><button aria-label="Previous month" onclick="changeMonth(-1)"><i class="fa-solid fa-chevron-left"></i></button><span id="monthLabel"></span><button aria-label="Next month" onclick="changeMonth(1)"><i class="fa-solid fa-chevron-right"></i></button></div>
     <div class="calendar-grid" id="calendar"></div>
+    <div class="calendar-legend"><span><i class="legend-dot"></i> Planned task</span><span><i class="legend-dot assessment"></i> Assessment done</span></div>
+    <div class="planner-panel"><div class="planner-top"><strong id="plannerDateLabel">Your plan</strong><span class="planner-count" id="plannerCount">0 tasks</span></div>
+     <form class="planner-form" onsubmit="addPlannerTask(event)"><input id="plannerTaskInput" type="text" maxlength="70" placeholder="Add a study task..." aria-label="New study task" required><button type="submit" aria-label="Add task"><i class="fa-solid fa-plus"></i></button></form>
+     <div id="plannerTasks"><p class="planner-empty">Select a date and add your next study goal.</p></div></div>
    </div>
 
-   <div class="widget">
-    <h3>Reminders</h3>
-    <div class="reminder"><div class="reminder-icon"><i class="fa-solid fa-book"></i></div><div><h4>Excel Practice</h4><p>Keep improving</p></div></div>
-    <div class="reminder"><div class="reminder-icon"><i class="fa-solid fa-chart-line"></i></div><div><h4>Review Your Score</h4><p>Track your progress</p></div></div>
-    <div class="reminder"><div class="reminder-icon"><i class="fa-solid fa-table"></i></div><div><h4>Practical Skill Lab</h4><p>Try a new task</p></div></div>
-   </div>
   </aside>
  </div>
 </section>
+
+<!-- PERSONALIZED ASSESSMENT SETUP -->
+<div class="overlay" id="setupOverlay" aria-modal="true" role="dialog" aria-labelledby="setupTitle">
+ <div class="modal setup-modal">
+  <div class="setup-intro">
+   <div><div class="eyebrow">YOUR PERSONAL LEARNING PLAN</div><h2 id="setupTitle">Let's set up your assessment</h2><p class="muted small">A few details help ATTENRO organise your practice.</p></div>
+   <button class="close" onclick="closeSetup()" aria-label="Close setup"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="setup-grid">
+   <div class="setup-field"><label for="setupName">YOUR NAME</label><input id="setupName" type="text" maxlength="70" placeholder="Enter your name" autocomplete="name" required></div>
+   <div class="setup-field"><label for="setupRole">I AM A</label><select id="setupRole"><option value="Student">Student</option><option value="College student">College / University student</option><option value="Working professional">Working professional</option><option value="Job seeker">Job seeker</option><option value="Independent learner">Independent learner</option><option value="Other">Other</option></select></div>
+   <div class="setup-field"><label for="setupPurpose">MY PURPOSE</label><select id="setupPurpose"><option value="Personal practice">Personal practice</option><option value="School learning">School learning</option><option value="College coursework">College coursework</option><option value="Job preparation">Job preparation</option><option value="Internship preparation">Internship preparation</option><option value="Professional development">Professional development</option></select></div>
+   <div class="setup-field"><label for="setupGoal">MY LEARNING GOAL</label><select id="setupGoal"><option value="Build strong basics">Build strong basics</option><option value="Improve practical skills">Improve practical skills</option><option value="Prepare for an exam">Prepare for an exam</option><option value="Prepare for work">Prepare for work</option><option value="Check my current level">Check my current level</option></select></div>
+  </div>
+  <div style="margin-top:20px"><div class="setup-field"><label>CHOOSE YOUR CURRENT LEVEL</label>
+   <div class="choice-group" role="group" aria-label="Choose difficulty level">
+    <button type="button" class="choice-card selected" data-level="Beginner" onclick="selectSetupLevel('Beginner',this)"><strong>Beginner</strong><span>I'm starting out or need to revise the basics.</span></button>
+    <button type="button" class="choice-card" data-level="Intermediate" onclick="selectSetupLevel('Intermediate',this)"><strong>Intermediate</strong><span>I know the basics and can apply them.</span></button>
+    <button type="button" class="choice-card" data-level="Advanced" onclick="selectSetupLevel('Advanced',this)"><strong>Advanced</strong><span>I'm comfortable with complex tasks.</span></button>
+   </div>
+  </div></div>
+  <div class="setup-note"><i class="fa-solid fa-circle-info"></i> Your name and learning preferences are saved in this browser for convenience. You can change your choices before each assessment.</div>
+  <div class="setup-actions"><button class="btn btn-outline" onclick="closeSetup()">Cancel</button><button class="btn" onclick="confirmAssessmentSetup()">Continue to assessment <i class="fa-solid fa-arrow-right"></i></button></div>
+ </div>
+</div>
+
+
+<!-- ATTENRO LOADING TRANSITION -->
+<div id="assessmentLoader" aria-live="polite" aria-label="Preparing your assessment">
+ <div class="loader-content">
+  <div class="loader-mark" aria-hidden="true">A</div>
+  <div class="loader-brand">ATTENRO</div>
+  <div class="loader-tagline">Your next skill starts here.</div>
+  <div class="loader-track" aria-hidden="true"><span></span></div>
+  <div class="loader-caption">Preparing your assessment</div>
+ </div>
+</div>
 
 <!-- TEST MODAL -->
 <div class="overlay" id="testOverlay">
@@ -774,6 +883,17 @@ td{border-top:1px solid #F0F1F5}
    <button class="btn btn-outline" onclick="previousQuestion()">Previous</button>
    <button class="btn" id="nextButton" onclick="nextQuestion()">Next Question <i class="fa-solid fa-arrow-right"></i></button>
   </div>
+ </div>
+</div>
+
+<!-- EXCEL PRACTICE WORKSPACE -->
+<div class="sheet-workspace" id="sheetWorkspace" aria-modal="true" role="dialog" aria-labelledby="sheetTitle">
+ <div class="sheet-window">
+  <div class="sheet-top"><div><div class="eyebrow">ATTENRO SKILL LAB · EXCEL PRACTICE</div><h3 id="sheetTitle">Solve it in the spreadsheet</h3><p class="sheet-sub" id="sheetSubtitle">Enter your answer in the highlighted cell. It will be evaluated with your final results.</p></div><button class="close" onclick="closeSheetWorkspace()" aria-label="Close spreadsheet"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="sheet-toolbar"><span class="sheet-name" id="sheetCellName">E2</span><span style="font-weight:800;color:#7D879B">fx</span><input class="sheet-formula" id="sheetFormula" aria-label="Formula bar" placeholder="Type a formula, e.g. =SUM(B2:B4)" oninput="syncSheetTarget(this.value)"></div>
+  <div class="sheet-grid-wrap"><table class="sheet-grid" id="practiceSheet"></table></div>
+  <div class="sheet-instructions" id="sheetInstructions"></div>
+  <div class="sheet-actions"><span class="sheet-feedback" id="sheetFeedback">Tip: Start formulas with =</span><div style="display:flex;gap:9px"><button class="btn btn-outline" onclick="resetSheetWorkspace()">Reset</button><button class="btn" onclick="saveSheetAnswer()">Save answer & return <i class="fa-solid fa-check"></i></button></div></div>
  </div>
 </div>
 
@@ -993,47 +1113,329 @@ const questionBank=[
 ]
 ];
 
+
+const extraQuestionBank=[
+[
+["Which command inserts a new worksheet?",["Home","Plus (+) beside sheet tabs","Save As","Format Painter"],1],
+["What does Ctrl+Z do?",["Undo","Redo","Save","Print"],0],
+["Which part identifies a worksheet cell?",["Cell address","File name","Chart title","Ribbon tab"],0],
+["What is the intersection of column C and row 7?",["C7","7C","C:7","Row C"],0],
+["Which view is useful for checking printed pages?",["Page Break Preview","Formula View","Data Form","Outline only"],0]
+],
+[
+["Which tool copies formatting from one cell to another?",["Format Painter","AutoSum","Filter","Find"],0],
+["Which number format displays 0.25 as 25%?",["Percentage","Currency","Date","Text"],0],
+["What does Increase Indent do?",["Moves content inward","Adds a column","Changes formula","Sorts cells"],0],
+["Which command makes long text visible on multiple lines?",["Wrap Text","Merge Cells","Freeze Panes","Flash Fill"],0],
+["Which feature applies a preset visual style to a table?",["Format as Table","Goal Seek","Name Manager","Subtotal"],0]
+],
+[
+["What does MAX(C2:C8) return?",["Largest value in the range","Smallest value","Average","Number of text cells"],0],
+["Which function counts all non-empty cells?",["COUNTA","COUNT","SUM","MAX"],0],
+["Which function returns the remainder after division?",["MOD","ROUND","LEN","LEFT"],0],
+["What does =MIN(4,9,2) return?",["2","4","9","15"],0],
+["Which function can add values that meet one condition?",["SUMIF","COUNT","LOWER","NOW"],0]
+],
+[
+["What does IFERROR help do?",["Return an alternative when a formula errors","Sort a range","Join text","Create a chart"],0],
+["Which function tests whether a cell is blank?",["ISBLANK","SUM","AVERAGE","LEFT"],0],
+["What does AND(2>1,5>3) return?",["TRUE","FALSE","2","Error"],0],
+["Which function can test several conditions in sequence?",["IFS","MIN","COUNT","CONCAT"],0],
+["What does OR(FALSE,TRUE) return?",["TRUE","FALSE","Blank","Error"],0]
+],
+[
+["Which sort option places Z before A?",["Descending","Ascending","Custom list only","Random"],0],
+["What should be selected before applying a filter?",["A data range with headers","A blank cell only","A chart title","A worksheet tab"],0],
+["Which feature removes repeated records from a dataset?",["Remove Duplicates","Wrap Text","Freeze Panes","Format Painter"],0],
+["What does Freeze Top Row do?",["Keeps the top row visible while scrolling","Locks the workbook","Hides row one","Sorts row one"],0],
+["Can a filter show values greater than a chosen number?",["Yes","No","Only text","Only dates"],0]
+],
+[
+["Which validation setting restricts entries to a whole number?",["Whole number","List only","Text length only","Custom colour"],0],
+["What is the purpose of a Stop error alert?",["Prevents invalid entry","Highlights duplicates","Sorts values","Creates a dropdown"],0],
+["Can a dropdown list be created from a cell range?",["Yes","No","Only from images","Only with macros"],0],
+["Which validation type restricts entries to dates?",["Date","Decimal","Text length","List"],0],
+["What does Ignore blank allow?",["Blank entries to be accepted","All errors to be ignored","Duplicates to be removed","Cells to be hidden"],0]
+],
+[
+["Which rule can highlight the top 10 values?",["Top/Bottom Rules","Text to Columns","Remove Duplicates","Flash Fill"],0],
+["What does a colour scale help show?",["Relative high and low values","Formula syntax","Cell addresses","Workbook size"],0],
+["Can conditional formatting be applied to duplicate values?",["Yes","No","Only charts","Only blank cells"],0],
+["What happens when the cell value changes?",["Formatting can update based on the rule","The workbook closes","The value is deleted","Nothing can change"],0],
+["Which feature can highlight dates occurring this week?",["Date-based conditional formatting","Merge & Center","Sort A to Z","AutoFit"],0]
+],
+[
+["Which chart is useful for showing parts of a whole?",["Doughnut","Scatter","Line","Stock"],0],
+["What does a data series represent?",["A set of related data points","The workbook password","A worksheet tab","A cell comment"],0],
+["Which chart type is often used to compare categories side by side?",["Bar chart","Pie chart","Radar chart","Surface chart"],0],
+["What does the chart axis scale control?",["The values shown along an axis","The workbook name","The sheet order","The formula bar"],0],
+["Can a chart title be linked to a cell?",["Yes","No","Only in PDFs","Never"],0]
+],
+[
+["Which PivotTable area is commonly used for totals?",["Values","Rows only","Filters only","Legend only"],0],
+["What does grouping dates in a PivotTable help do?",["Summarize by months or years","Delete dates","Change source values","Create formulas in source"],0],
+["What is the PivotTable source data?",["The original table or range being summarized","The chart colour","The workbook theme","The print area"],0],
+["What does a slicer provide?",["Clickable visual filtering","A calculation formula","A worksheet rename","A cell border"],0],
+["Why refresh a PivotTable?",["To include updated source data","To change font size","To delete duplicates","To lock cells"],0]
+]
+];
+
+
+const extraQuestionBank2=[
+[
+["Which shortcut creates a new workbook?",["Ctrl+N","Ctrl+P","Ctrl+F","Ctrl+H"],0],
+["What does the Name Box display?",["Active cell address or named range","Workbook password","Chart type","Page number"],0],
+["Which command changes worksheet tab name?",["Rename","Wrap Text","AutoSum","Filter"],0],
+["What does Ctrl+F open?",["Find","Format Cells","Font dialog","Print"],0],
+["Which option duplicates a worksheet?",["Move or Copy Sheet","Freeze Panes","Data Validation","Sort"],0]
+],
+[
+["Which command applies borders to selected cells?",["Borders","Sort","Filter","Flash Fill"],0],
+["What does Shrink to Fit do?",["Reduces text size to fit a cell","Deletes overflow","Changes row order","Adds a formula"],0],
+["Which alignment rotates text?",["Orientation","Wrap Text","AutoSum","Format Painter"],0],
+["What is the purpose of cell styles?",["Apply coordinated formatting","Calculate totals","Remove duplicates","Import data"],0],
+["Which format is appropriate for 15 March 2026?",["Date","Percentage","Accounting","Scientific"],0]
+],
+[
+["Which function returns the number of characters in text?",["LEN","LEFT","SUM","MAX"],0],
+["What does COUNTBLANK count?",["Empty cells","Numeric cells","Text characters","Worksheets"],0],
+["Which function returns the current date?",["TODAY","TIMEVALUE","MONTH","YEARFRAC"],0],
+["What does ROUND(12.567,1) return?",["12.6","12.5","13","12.56"],0],
+["Which function extracts characters from the left side of text?",["LEFT","RIGHT","MID","TRIM"],0]
+],
+[
+["What does IF(10=10,\"OK\",\"No\") return?",["OK","No","10","FALSE"],0],
+["Which function returns TRUE if a value is a number?",["ISNUMBER","ISTEXT","ISBLANK","IFERROR"],0],
+["What does XOR return TRUE for?",["An odd number of TRUE arguments","All arguments FALSE only","Every argument TRUE","Text only"],0],
+["Which function can replace an error with a chosen value?",["IFERROR","AND","OR","NOT"],0],
+["What does NOT(TRUE) return?",["FALSE","TRUE","0","Blank"],0]
+],
+[
+["Which option sorts text alphabetically A to Z?",["Sort A to Z","Sort Largest to Smallest","Filter by Colour","Subtotal"],0],
+["What is a benefit of using an Excel Table?",["Automatic filter buttons and structured expansion","It prevents all errors","It replaces formulas","It hides worksheets"],0],
+["Which command splits text from one column into multiple columns?",["Text to Columns","Freeze Panes","Goal Seek","Consolidate"],0],
+["What does Advanced Filter support?",["More complex criteria filtering","Only font formatting","Only chart labels","Only printing"],0],
+["Why should a dataset have one header row?",["It helps Excel identify field names","It changes workbook format","It locks the data","It creates formulas automatically"],0]
+],
+[
+["Which validation type limits the number of characters?",["Text length","Whole number","Date","List"],0],
+["What does a validation input message do?",["Guides the user before entry","Changes the cell formula","Deletes invalid rows","Sorts the list"],0],
+["Can a custom formula be used in Data Validation?",["Yes","No","Only with charts","Only for dates"],0],
+["Which validation setting allows values between two decimals?",["Decimal between","List","Text length","Date before"],0],
+["What should you do to test a dropdown list?",["Select the cell and open its dropdown arrow","Refresh a PivotTable","Insert a chart","Rename the workbook"],0]
+],
+[
+["Which conditional formatting rule can highlight cells containing text?",["Text that Contains","Top 10 Items only","Data Table","Subtotal"],0],
+["What do icon sets add to cells?",["Visual indicators based on values","New worksheet tabs","Formula names","Data validation lists"],0],
+["Can conditional formatting use a formula that references another cell?",["Yes","No","Only in charts","Only in print view"],0],
+["What does Manage Rules allow?",["Edit, delete and reorder rules","Rename workbook","Create PivotTables","Sort worksheets"],0],
+["Which rule can highlight values below the average?",["Below Average","Duplicate Values only","Between Dates","Text to Columns"],0]
+],
+[
+["Which chart is best for showing the relationship between two numeric variables?",["Scatter","Pie","Doughnut","Stacked area only"],0],
+["What does a chart data label show?",["A value or category on a data point","Workbook file path","Cell formula only","Sheet tab colour"],0],
+["Which chart element explains colours or patterns for series?",["Legend","Axis title","Gridline","Plot area"],0],
+["What is a combo chart?",["A chart combining two or more chart types","A chart with no data","A PivotTable filter","A worksheet theme"],0],
+["Can a chart be moved to its own chart sheet?",["Yes","No","Only as an image","Never"],0]
+],
+[
+["Which PivotTable area is used to filter the entire report?",["Filters","Values only","Rows only","Columns only"],0],
+["What is a calculated field in a PivotTable?",["A field using a formula based on source fields","A worksheet tab","A chart legend","A cell comment"],0],
+["What does Show Values As do?",["Displays values as percentages, differences or running totals","Changes source data","Deletes fields","Renames the workbook"],0],
+["Can a PivotTable summarize both count and sum?",["Yes","No","Only count","Only sum"],0],
+["What does expanding a grouped PivotTable item do?",["Shows more detail within the group","Deletes source records","Changes number format","Locks the sheet"],0]
+]
+];
+
+const practicalTasks=[
+ {title:"Calculate the sales total",prompt:"A small store recorded sales of ₹450, ₹320 and ₹530. Use a spreadsheet formula to calculate the total in cell E2.",subtitle:"Enter a SUM formula in E2.",cell:"E2",headers:["Item","Sales (₹)","Notes","","Total"],rows:[["Notebook",450,"Stationery","",""],["Pen",320,"Stationery","",""],["Folder",530,"Stationery","",""]],targetRow:1,targetCol:5,formula:"=SUM(B2:B4)",instruction:"Select the highlighted E2 cell and enter =SUM(B2:B4). You can type in the formula bar or directly in the cell."},
+ {title:"Find the average score",prompt:"Three students scored 68, 82 and 74. Calculate the average score in cell E2 using an Excel formula.",subtitle:"Enter an AVERAGE formula in E2.",cell:"E2",headers:["Student","Score","Class","","Average"],rows:[["Aarav",68,"12A","",""],["Meera",82,"12A","",""],["Kabir",74,"12A","",""]],targetRow:1,targetCol:5,formula:"=AVERAGE(B2:B4)",instruction:"Use the AVERAGE function for the three scores in B2:B4 and place the formula in E2."},
+ {title:"Create a pass / review result",prompt:"A learner scored 72 marks. Use IF to show Pass when the score is 50 or more, otherwise show Review. Enter the formula in C2.",subtitle:"Enter an IF formula in C2.",cell:"C2",headers:["Learner","Score","Result","",""],rows:[["Student 1",72,"","",""]],targetRow:1,targetCol:3,formula:'=IF(B2>=50,"Pass","Review")',instruction:'In C2, use =IF(B2>=50,"Pass","Review"). This practice sheet checks the formula structure you enter.'}
+ ,
+ {title:"Calculate revised sales",prompt:"A shop sold items worth ₹275, ₹425 and ₹300. Calculate the combined sales in E2.",subtitle:"Use SUM in E2.",cell:"E2",headers:["Item","Sales (₹)","Type","","Total"],rows:[["File",275,"Office","",""],["Marker",425,"Office","",""],["Pad",300,"Office","",""]],targetRow:1,targetCol:5,formula:"=SUM(B2:B4)",instruction:"Enter a SUM formula that adds B2 through B4."},
+ {title:"Find the highest mark",prompt:"Scores are 56, 91 and 78. Find the highest score in E2.",subtitle:"Use MAX in E2.",cell:"E2",headers:["Student","Score","Group","","Highest"],rows:[["A",56,"A","",""],["B",91,"A","",""],["C",78,"A","",""]],targetRow:1,targetCol:5,formula:"=MAX(B2:B4)",instruction:"Use MAX to return the largest score in B2:B4."},
+ {title:"Count completed entries",prompt:"Three tasks are marked Done, Pending and Done. Count the non-empty status cells in E2.",subtitle:"Use COUNTA in E2.",cell:"E2",headers:["Task","Status","Owner","","Count"],rows:[["Report","Done","A","",""],["Budget","Pending","B","",""],["Plan","Done","C","",""]],targetRow:1,targetCol:5,formula:"=COUNTA(B2:B4)",instruction:"Use COUNTA to count non-empty cells in B2:B4."},
+ {title:"Calculate a discount",prompt:"An item costs ₹800 and the discount rate is 10%. Calculate the discounted price in D2.",subtitle:"Calculate discounted price in D2.",cell:"D2",headers:["Item","Price","Discount","Final Price",""],rows:[["Bag",800,0.1,"",""]],targetRow:1,targetCol:4,formula:"=B2-(B2*C2)",instruction:"Use the price and discount cells to calculate the final price."},
+ {title:"Join first and last name",prompt:"Join the first name in A2 and last name in B2 with a space in C2.",subtitle:"Use CONCAT in C2.",cell:"C2",headers:["First name","Last name","Full name","",""],rows:[["Riya","Sharma","","",""]],targetRow:1,targetCol:3,formula:'=CONCAT(A2," ",B2)',instruction:'Use CONCAT to join A2, a space, and B2.'},
+ {title:"Calculate remaining stock",prompt:"Opening stock is 120 and units sold are 35. Calculate remaining stock in D2.",subtitle:"Subtract sold units from opening stock.",cell:"D2",headers:["Product","Opening","Sold","Remaining",""],rows:[["Pens",120,35,"",""]],targetRow:1,targetCol:4,formula:"=B2-C2",instruction:"Enter a formula that subtracts C2 from B2."}
+];
+let currentPracticalTask=null;
 let activeQuestions=[];
 let activeAnswers=[];
 let questionIndex=0;
 let testName="";
 let activeCategory=-1;
+let pendingAssessment=null;
+let selectedSetupLevel="Beginner";
+let assessmentSetup={};
 
 function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
+function profileStorageKey(){
+ const id=currentUser?.id || currentUser?.email || (guestMode?"guest":"visitor");
+ return "attenro_learner_profile_"+id;
+}
+function getSavedLearnerProfile(){
+ try{return JSON.parse(localStorage.getItem(profileStorageKey())||"{}")}catch(e){return {}}
+}
+function openAssessmentSetup(){
+ const saved=getSavedLearnerProfile();
+ const accountName=currentUser?.user_metadata?.full_name || currentUser?.user_metadata?.name || currentUser?.name || "";
+ document.getElementById("setupName").value=saved.name || accountName;
+ document.getElementById("setupRole").value=saved.role || "Student";
+ document.getElementById("setupPurpose").value=saved.purpose || "Personal practice";
+ document.getElementById("setupGoal").value=saved.goal || "Build strong basics";
+ selectSetupLevel(saved.level || "Beginner",document.querySelector('.choice-card[data-level="'+(saved.level||"Beginner")+'"]') || document.querySelector('.choice-card[data-level="Beginner"]'));
+ document.getElementById("setupOverlay").classList.add("show");
+}
+function selectSetupLevel(level,button){
+ // The chosen track is stored with the profile and gets its own non-repeat history.
+
+ selectedSetupLevel=level;
+ document.querySelectorAll(".choice-card").forEach(x=>x.classList.toggle("selected",x.dataset.level===level));
+}
+function closeSetup(){
+ document.getElementById("setupOverlay").classList.remove("show");
+ pendingAssessment=null;
+}
+function confirmAssessmentSetup(){
+ const name=document.getElementById("setupName").value.trim();
+ if(!name){alert("Please enter your name to continue.");document.getElementById("setupName").focus();return;}
+ assessmentSetup={
+  name,
+  role:document.getElementById("setupRole").value,
+  purpose:document.getElementById("setupPurpose").value,
+  goal:document.getElementById("setupGoal").value,
+  level:selectedSetupLevel
+ };
+ localStorage.setItem(profileStorageKey(),JSON.stringify(assessmentSetup));
+ document.getElementById("profileName").textContent=name;
+ document.getElementById("setupOverlay").classList.remove("show");
+ if(!pendingAssessment)return;
+ const task=pendingAssessment;pendingAssessment=null;
+ activeCategory=task.category;
+ testName=task.name;
+ activeQuestions=addPracticalQuestions(getFreshQuestions(task.category,assessmentSetup.level));
+ const loader=document.getElementById("assessmentLoader");
+ loader.classList.add("show");
+ window.setTimeout(()=>{
+  loader.classList.remove("show");
+  beginTest();
+ },6000);
+}
+function addPracticalQuestions(questions){
+ const result=[];
+ const practicalSlots=[2,5,8];
+ const pickedTasks=shuffle(practicalTasks).slice(0,3);
+ let taskIndex=0;
+ questions.forEach((q,i)=>{
+  result.push(q);
+  if(practicalSlots.includes(i) && taskIndex<3){
+   const task=pickedTasks[taskIndex++];
+   result.push([task.title,[],null,{type:"practical",task}]);
+  }
+ });
+ return result;
+}
+function getFreshQuestions(category,level="Beginner"){
+ const base=category===-1?questionBank.flat().concat(extraQuestionBank.flat(),extraQuestionBank2.flat()):questionBank[category].concat(extraQuestionBank[category],extraQuestionBank2[category]);
+ // Keep attempts fresh independently for each difficulty track.
+ const key="attenro_recent_q_"+category+"_"+level.toLowerCase();
+ let previous=[];
+ try{previous=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
+ let fresh=base.filter(q=>!previous.includes(q[0]));
+ // Advanced mode prioritises application-oriented items where the bank marks them.
+ if(level==="Advanced"){
+  const advanced=fresh.filter(q=>q[3]&&q[3].difficulty==="Advanced");
+  if(advanced.length>=10)fresh=advanced;
+ }
+ const pool=fresh.length>=10?fresh:base;
+ const selected=shuffle(pool).slice(0,10);
+ localStorage.setItem(key,JSON.stringify(selected.map(q=>q[0])));
+ return selected;
+}
+function openSheetWorkspace(){
+ const q=activeQuestions[questionIndex];
+ if(!q || !q[3] || q[3].type!=="practical")return;
+ currentPracticalTask=q[3].task;
+ document.getElementById("sheetTitle").textContent=currentPracticalTask.title;
+ document.getElementById("sheetSubtitle").textContent=currentPracticalTask.subtitle;
+ document.getElementById("sheetCellName").textContent=currentPracticalTask.cell;
+ document.getElementById("sheetInstructions").textContent=currentPracticalTask.instruction;
+ document.getElementById("sheetFeedback").textContent="Tip: Start formulas with =";
+ document.getElementById("sheetWorkspace").classList.add("show");
+ resetSheetWorkspace();
+}
+function renderPracticeGrid(){
+ const task=currentPracticalTask; if(!task)return;
+ const letters=["A","B","C","D","E"];
+ let html='<thead><tr><th></th>'+letters.map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>';
+ const rows=[task.headers,...task.rows];
+ rows.forEach((row,ri)=>{
+  html+=`<tr><td class="rowhead">${ri===0?"":ri}</td>`;
+  for(let ci=0;ci<5;ci++){
+   const target=(ri===task.targetRow && ci+1===task.targetCol);
+   const value=row[ci]??"";
+   html+=`<td class="${target?'target-cell':''}">${target?`<input id="sheetTargetInput" aria-label="${task.cell}" value="${escapeSheetValue(document.getElementById('sheetFormula').value)}" oninput="syncSheetFormula(this.value)" placeholder="Enter formula">`:escapeSheetValue(String(value))}</td>`;
+  }
+  html+='</tr>';
+ });
+ html+='</tbody>';
+ document.getElementById("practiceSheet").innerHTML=html;
+}
+function escapeSheetValue(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function syncSheetTarget(value){const el=document.getElementById("sheetTargetInput");if(el)el.value=value;}
+function syncSheetFormula(value){document.getElementById("sheetFormula").value=value;}
+function resetSheetWorkspace(){document.getElementById("sheetFormula").value="";renderPracticeGrid();document.getElementById("sheetFeedback").textContent="Tip: Start formulas with =";}
+function saveSheetAnswer(){
+ const entered=(document.getElementById("sheetFormula").value||document.getElementById("sheetTargetInput")?.value||"").trim();
+ activeAnswers[questionIndex]=entered;
+ document.getElementById("sheetFeedback").textContent="Answer saved. It will be checked with your assessment results.";
+ document.getElementById("sheetFeedback").style.color="#39589E";
+ closeSheetWorkspace();
+ renderQuestion();
+}
+function closeSheetWorkspace(){
+ if(document.getElementById("sheetWorkspace").classList.contains("show")){
+  const entered=(document.getElementById("sheetFormula").value||document.getElementById("sheetTargetInput")?.value||"").trim();
+  activeAnswers[questionIndex]=entered;
+ }
+ document.getElementById("sheetWorkspace").classList.remove("show");
+}
+
 function startCategory(index){
- activeCategory=index;
- testName=categories[index][0];
- activeQuestions=questionBank[index];
- beginTest();
+ pendingAssessment={category:index,name:categories[index][0]};
+ openAssessmentSetup();
 }
 function startMixed(){
- activeCategory=-1;
- testName="Complete Excel Assessment";
- let all=questionBank.flat();
- activeQuestions=shuffle(all).slice(0,10);
- beginTest();
+ pendingAssessment={category:-1,name:"Complete Excel Assessment"};
+ openAssessmentSetup();
 }
 function beginTest(){
  activeAnswers=Array(activeQuestions.length).fill(null);
  questionIndex=0;
  document.getElementById("testOverlay").classList.add("show");
  document.getElementById("testTitle").textContent=testName;
+ document.getElementById("questionNumber").textContent="";
  renderQuestion();
 }
 function renderQuestion(){
  const q=activeQuestions[questionIndex];
+ const isPractical=!!(q[3] && q[3].type==="practical");
  document.getElementById("questionNumber").textContent=
-  `QUESTION ${questionIndex+1} OF ${activeQuestions.length}`;
- document.getElementById("questionText").textContent=q[0];
- document.getElementById("testProgress").style.width=
-  ((questionIndex+1)/activeQuestions.length*100)+"%";
- document.getElementById("options").innerHTML=q[1].map((op,i)=>`
-  <button class="option ${activeAnswers[questionIndex]===i?'chosen':''}" onclick="chooseOption(${i})">
-   <b>${String.fromCharCode(65+i)}.</b> ${op}
-  </button>`).join("");
- document.getElementById("nextButton").innerHTML=
-  questionIndex===activeQuestions.length-1?'Submit Assessment <i class="fa-solid fa-check"></i>':'Next Question <i class="fa-solid fa-arrow-right"></i>';
+  `QUESTION ${questionIndex+1} OF ${activeQuestions.length} · ${assessmentSetup.level.toUpperCase()} TRACK${isPractical?" · PRACTICAL TASK":""}`;
+ document.getElementById("questionText").textContent=isPractical?q[3] && q[3].task.prompt:q[0];
+ document.getElementById("testProgress").style.width=((questionIndex+1)/activeQuestions.length*100)+"%";
+ const options=document.getElementById("options");
+ if(isPractical){
+  const task=q[3].task;
+  options.innerHTML=`<div class="practical-prompt"><div class="task-kicker"><i class="fa-solid fa-table-cells-large"></i> Spreadsheet challenge · ${task.subtitle}</div><p>${task.instruction}</p><button class="open-sheet-btn" type="button" onclick="openSheetWorkspace()"><i class="fa-solid fa-file-excel"></i> Open spreadsheet to solve <i class="fa-solid fa-arrow-up-right-from-square"></i></button><div class="notice">Enter your answer and save it. ATTENRO checks all practical answers together when you submit the assessment.</div></div>`;
+ }else{
+  const choices=Array.isArray(q[1])?q[1]:[];
+  options.innerHTML=choices.map((op,i)=>`<button type="button" class="option ${activeAnswers[questionIndex]===i?'chosen':''}" onclick="chooseOption(${i})"><b>${String.fromCharCode(65+i)}.</b> <span>${String(op ?? "")}</span></button>`).join("");
+ }
+ document.getElementById("nextButton").innerHTML=questionIndex===activeQuestions.length-1?'Submit Assessment <i class="fa-solid fa-check"></i>':'Next Question <i class="fa-solid fa-arrow-right"></i>';
 }
+
 function chooseOption(i){
  activeAnswers[questionIndex]=i;renderQuestion();
 }
@@ -1042,7 +1444,7 @@ function previousQuestion(){
 }
 function nextQuestion(){
  if(activeAnswers[questionIndex]===null){
-  alert("Please select an answer first.");return;
+  alert(activeQuestions[questionIndex][3]?.type==="practical"?"Open the spreadsheet and save your answer first.":"Please select an answer first.");return;
  }
  if(questionIndex<activeQuestions.length-1){
   questionIndex++;renderQuestion();return;
@@ -1051,10 +1453,16 @@ function nextQuestion(){
 }
 function finishTest(){
  let correct=0;
- activeQuestions.forEach((q,i)=>{if(q[2]===activeAnswers[i])correct++});
+ activeQuestions.forEach((q,i)=>{
+  if(q[3]?.type==="practical"){
+   const submitted=String(activeAnswers[i]??"").replace(/\\s+/g,"").toUpperCase();
+   const expected=String(q[3].task.formula).replace(/\\s+/g,"").toUpperCase();
+   if(submitted===expected)correct++;
+  }else if(q[2]===activeAnswers[i])correct++;
+ });
  let score=Math.round(correct/activeQuestions.length*100);
  let level=score>=85?"Advanced":score>=65?"Proficient":score>=40?"Developing":"Beginner";
- const record={name:testName,score,level,date:new Date().toLocaleDateString("en-IN")};
+ const record={name:testName,score,level,date:new Date().toLocaleDateString("en-IN"),createdAt:new Date().toISOString(),learnerName:assessmentSetup.name,role:assessmentSetup.role,purpose:assessmentSetup.purpose,goal:assessmentSetup.goal,selectedLevel:assessmentSetup.level};
  const history=JSON.parse(localStorage.getItem("sp_history")||"[]");
  history.unshift(record);
  localStorage.setItem("sp_history",JSON.stringify(history.slice(0,30)));
@@ -1069,13 +1477,14 @@ function finishTest(){
    <div class="result-score">${score}%</div>
    <p class="muted small">${correct} correct out of ${activeQuestions.length}</p>
    <div class="result-level">${level}</div>
-   <p class="notice" style="margin-top:20px">This is a practice assessment result, not an accredited certificate.</p>
+   <p class="notice" style="margin-top:20px">Your selected track: ${assessmentSetup.level}. This score reflects the current practice question bank; level-specific question sets are a separate content upgrade. This is not an accredited certificate.</p>
   </div>`;
  document.querySelector(".modal-actions").innerHTML=`
   <button class="btn btn-outline" onclick="closeTest()">Close</button>
   <button class="btn" onclick="closeTest();showSection('profile')">View Skill Profile</button>`;
 }
 function closeTest(){
+ closeSheetWorkspace();
  document.getElementById("testOverlay").classList.remove("show");
  document.querySelector(".modal-head").classList.remove("hidden");
  document.querySelector(".progress-track").classList.remove("hidden");
@@ -1121,27 +1530,24 @@ function toggleSidebar(){
  document.getElementById("sidebar").classList.toggle("open");
 }
 
-/* CALENDAR */
+/* STUDY PLANNER + PROGRESS CALENDAR */
 let calendarDate=new Date();
-function changeMonth(n){
- calendarDate.setMonth(calendarDate.getMonth()+n);
- renderCalendar();
-}
-function renderCalendar(){
- const year=calendarDate.getFullYear();
- const month=calendarDate.getMonth();
- document.getElementById("monthLabel").textContent=
-  calendarDate.toLocaleDateString("en-IN",{month:"long",year:"numeric"});
- const first=(new Date(year,month,1).getDay()+6)%7;
- const days=new Date(year,month+1,0).getDate();
- let html=["M","T","W","T","F","S","S"].map(x=>`<span class="day">${x}</span>`).join("");
- for(let i=0;i<first;i++)html+="<span></span>";
- for(let d=1;d<=days;d++){
-  const cls=d===new Date().getDate()&&month===new Date().getMonth()&&year===new Date().getFullYear()?"selected":[5,12,19,26].includes(d)?"event":"";
-  html+=`<span class="${cls}">${d}</span>`;
- }
- document.getElementById("calendar").innerHTML=html;
-}
+let selectedCalendarDate=toDateKey(new Date());
+function toDateKey(date){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");return `${y}-${m}-${d}`;}
+function plannerStorageKey(){return "attenro_study_planner_"+profileStorageKey();}
+function getPlannerTasks(){try{return JSON.parse(localStorage.getItem(plannerStorageKey())||"[]")}catch(e){return []}}
+function savePlannerTasks(tasks){localStorage.setItem(plannerStorageKey(),JSON.stringify(tasks));}
+function changeMonth(n){calendarDate=new Date(calendarDate.getFullYear(),calendarDate.getMonth()+n,1);renderCalendar();}
+function goToToday(){const now=new Date();calendarDate=new Date(now.getFullYear(),now.getMonth(),1);selectedCalendarDate=toDateKey(now);renderCalendar();}
+function getAssessmentDates(){const history=JSON.parse(localStorage.getItem("sp_history")||"[]");return history.map(x=>{if(x.createdAt){const d=new Date(x.createdAt);if(!isNaN(d))return toDateKey(d);}if(x.date){const parts=String(x.date).split(/[\/.-]/);if(parts.length===3){let [d,m,y]=parts;if(String(y).length===2)y="20"+y;const parsed=new Date(Number(y),Number(m)-1,Number(d));if(!isNaN(parsed))return toDateKey(parsed);}}return null;}).filter(Boolean);}
+function renderCalendar(){const year=calendarDate.getFullYear(),month=calendarDate.getMonth();document.getElementById("monthLabel").textContent=calendarDate.toLocaleDateString("en-IN",{month:"long",year:"numeric"});const first=(new Date(year,month,1).getDay()+6)%7,days=new Date(year,month+1,0).getDate(),tasks=getPlannerTasks(),assessmentDates=getAssessmentDates();let html=["M","T","W","T","F","S","S"].map(x=>`<span class="day">${x}</span>`).join("");for(let i=0;i<first;i++)html+="<span></span>";for(let d=1;d<=days;d++){const key=toDateKey(new Date(year,month,d)),isToday=key===toDateKey(new Date()),isSelected=key===selectedCalendarDate,hasTask=tasks.some(t=>t.date===key&&!t.done),hasAssessment=assessmentDates.includes(key);const classes=["date-btn",isToday?"today":"",isSelected?"selected":"",hasTask?"has-task":"",hasAssessment?"has-assessment":""].filter(Boolean).join(" ");html+=`<button type="button" class="${classes}" aria-label="${key}${hasTask?", planned task":""}${hasAssessment?", assessment completed":""}" aria-pressed="${isSelected}" onclick="selectPlannerDate('${key}')">${d}</button>`;}document.getElementById("calendar").innerHTML=html;renderPlannerTasks();}
+function selectPlannerDate(key){selectedCalendarDate=key;const [y,m]=key.split("-").map(Number);calendarDate=new Date(y,m-1,1);renderCalendar();}
+function addPlannerTask(event){event.preventDefault();const input=document.getElementById("plannerTaskInput"),title=input.value.trim();if(!title)return;const tasks=getPlannerTasks();tasks.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,date:selectedCalendarDate,done:false,createdAt:new Date().toISOString()});savePlannerTasks(tasks);input.value="";renderCalendar();}
+function togglePlannerTask(id){savePlannerTasks(getPlannerTasks().map(t=>t.id===id?{...t,done:!t.done}:t));renderCalendar();}
+function deletePlannerTask(id){savePlannerTasks(getPlannerTasks().filter(t=>t.id!==id));renderCalendar();}
+function renderPlannerTasks(){const dateObj=new Date(selectedCalendarDate+"T00:00:00");document.getElementById("plannerDateLabel").textContent=dateObj.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});const tasks=getPlannerTasks().filter(t=>t.date===selectedCalendarDate),open=tasks.filter(t=>!t.done).length;document.getElementById("plannerCount").textContent=`${open} left · ${tasks.length} total`;const didAssessment=getAssessmentDates().includes(selectedCalendarDate);let html=didAssessment?'<p class="planner-empty"><i class="fa-solid fa-circle-check" style="color:var(--blue)"></i> Assessment completed on this day.</p>':"";if(!tasks.length&&!didAssessment)html+='<p class="planner-empty">No tasks yet. Add a small goal for this day.</p>';html+=tasks.map(t=>`<div class="planner-item ${t.done?"done":""}"><input type="checkbox" ${t.done?"checked":""} aria-label="Mark task complete" onchange="togglePlannerTask('${t.id}')"><div class="task-copy">${escapePlannerText(t.title)}<small>${t.done?"Completed":"To do"}</small></div><button class="planner-delete" aria-label="Delete task" onclick="deletePlannerTask('${t.id}')"><i class="fa-solid fa-xmark"></i></button></div>`).join("");document.getElementById("plannerTasks").innerHTML=html;}
+function escapePlannerText(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+
 </script>
 </body>
 </html>s
