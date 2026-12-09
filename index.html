@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillProof — Test. Learn. Improve. Prove.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+ --bg:#F4F5F9;
+ --white:#fff;
+ --primary:#7385B5;
+ --blue:#39589E;
+ --blue2:#5D7BC1;
+ --coral:#EE858B;
+ --lavender:#8B8EC7;
+ --text:#2B2D42;
+ --muted:#5C677D;
+ --line:#E8EAF1;
+ --soft:#E8EDF7;
+ --shadow:0 12px 35px rgba(43,45,66,.06);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:'Plus Jakarta Sans',sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ min-height:100vh;
+}
+button,input{font-family:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.hidden{display:none!important}
+
+.btn{
+ border:0;border-radius:30px;padding:12px 22px;
+ background:var(--primary);color:white;
+ font-size:13px;font-weight:700;
+ transition:.25s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px #7385B544}
+.btn-outline{
+ background:white;color:var(--text);
+ border:1px solid var(--line);
+}
+.btn-outline:hover{background:var(--soft)}
+button:focus-visible,a:focus-visible,input:focus-visible{
+ outline:3px solid var(--blue);outline-offset:3px
+}
+.card{
+ background:white;border-radius:18px;
+ box-shadow:var(--shadow);
+}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.pill{
+ display:inline-flex;align-items:center;gap:7px;
+ border-radius:30px;padding:7px 12px;
+ background:var(--soft);font-size:11px;font-weight:700;
+}
+.page{min-height:100vh}
+
+/* LANDING PAGE */
+
+.navbar{
+ height:78px;padding:0 7%;
+ display:flex;align-items:center;justify-content:space-between;
+ background:#ffffffd9;backdrop-filter:blur(15px);
+ position:sticky;top:0;z-index:20;
+ border-bottom:1px solid var(--line);
+}
+.logo{
+ display:flex;align-items:center;gap:10px;
+ font-size:21px;font-weight:800;letter-spacing:-1px;
+}
+.logo-icon{
+ width:36px;height:36px;border-radius:11px;
+ background:linear-gradient(135deg,var(--blue),var(--coral));
+ display:grid;place-items:center;color:white;
+}
+.navlinks{display:flex;align-items:center;gap:30px;font-size:13px;font-weight:600}
+.navlinks a:hover{color:var(--primary)}
+
+.hero{
+ max-width:1200px;margin:auto;padding:95px 25px 75px;
+ display:grid;grid-template-columns:1.1fr .9fr;
+ align-items:center;gap:50px;
+}
+.eyebrow{
+ color:var(--blue);font-size:12px;font-weight:800;
+ letter-spacing:1.5px;text-transform:uppercase;
+}
+.hero h1{
+ font-size:clamp(38px,5vw,65px);
+ line-height:1.12;letter-spacing:-3px;
+ margin:20px 0;
+}
+.hero h1 span{
+ background:linear-gradient(90deg,var(--blue),var(--coral));
+ -webkit-background-clip:text;color:transparent;
+}
+.hero p{font-size:15px;line-height:1.9;color:var(--muted);max-width:540px}
+.hero-actions{display:flex;gap:13px;margin-top:28px;flex-wrap:wrap}
+
+.hero-art{
+ min-height:360px;border-radius:35px;
+ background:linear-gradient(135deg,#E8EDF7,#FCEDEF);
+ display:flex;align-items:center;justify-content:center;
+ position:relative;overflow:hidden;
+}
+.art-circle{
+ width:250px;height:250px;border-radius:50%;
+ background:linear-gradient(135deg,var(--blue),var(--coral));
+ display:grid;place-items:center;color:white;
+ font-size:95px;box-shadow:0 25px 60px #39589E33;
+}
+.float-card{
+ position:absolute;background:white;padding:17px 20px;
+ border-radius:16px;box-shadow:var(--shadow);
+ font-size:12px;font-weight:700;
+}
+.float-one{top:40px;left:20px}
+.float-two{bottom:40px;right:20px}
+.float-card i{color:var(--primary);margin-right:8px}
+
+.features{
+ max-width:1150px;margin:0 auto;padding:35px 25px 90px;
+}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:30px;margin-bottom:10px}
+.feature-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.feature{
+ padding:28px;border:1px solid var(--line);
+ border-radius:18px;background:white;
+}
+.feature-icon{
+ width:48px;height:48px;border-radius:14px;
+ display:grid;place-items:center;background:var(--soft);
+ color:var(--blue);font-size:20px;margin-bottom:20px;
+}
+.feature h3{font-size:16px;margin-bottom:9px}
+.feature p{font-size:13px;line-height:1.7;color:var(--muted)}
+
+footer{
+ padding:25px;text-align:center;font-size:12px;
+ color:var(--muted);border-top:1px solid var(--line);
+}
+
+/* LOGIN */
+
+.login-wrap{
+ min-height:100vh;display:grid;place-items:center;
+ padding:25px;
+ background:linear-gradient(135deg,#F4F5F9,#E9EDF8);
+}
+.login-card{
+ width:min(440px,100%);padding:42px;
+}
+.login-card h1{font-size:27px;margin:27px 0 8px}
+.login-card p{font-size:13px;line-height:1.7;color:var(--muted)}
+.login-btn{
+ width:100%;padding:15px;border:1px solid var(--line);
+ background:white;border-radius:13px;font-weight:700;
+ margin-top:25px;display:flex;align-items:center;
+ justify-content:center;gap:12px;transition:.2s;
+}
+.login-btn:hover{background:var(--soft);transform:translateY(-2px)}
+.login-btn.google i{color:#4285F4;font-size:18px}
+.login-btn.guest{background:var(--primary);color:white;border:0}
+.login-divider{text-align:center;margin:17px;color:#9AA1B1;font-size:11px}
+
+/* DASHBOARD */
+
+.app{
+ display:grid;grid-template-columns:240px minmax(0,1fr) 300px;
+ min-height:100vh;
+}
+.sidebar{
+ background:white;padding:27px 18px;
+ border-right:1px solid var(--line);
+ display:flex;flex-direction:column;
+}
+.sidebar .logo{padding:0 10px 35px}
+.nav-label{
+ font-size:10px;font-weight:800;color:#A1A8B7;
+ letter-spacing:1.5px;padding:0 12px;margin:12px 0;
+}
+.menu{
+ display:flex;align-items:center;gap:13px;
+ padding:13px 14px;margin:3px 0;
+ border-radius:12px;color:var(--muted);
+ font-size:12px;font-weight:700;
+ border:0;background:transparent;width:100%;text-align:left;
+ transition:.2s;
+}
+.menu i{width:18px;font-size:15px}
+.menu:hover,.menu.active{background:#EDF0F9;color:var(--blue)}
+.menu.active{font-weight:800}
+.support{
+ margin-top:auto;padding:18px;border-radius:17px;
+ background:linear-gradient(145deg,#EDF0F9,#FCEDEF);
+}
+.support-icon{font-size:28px;color:var(--blue);margin-bottom:13px}
+.support h4{font-size:13px;margin-bottom:7px}
+.support p{font-size:11px;color:var(--muted);line-height:1.6}
+.support button{margin-top:13px;font-size:11px;padding:9px 14px}
+
+.workspace{padding:27px;min-width:0}
+.topbar{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:15px;margin-bottom:25px;
+}
+.search{
+ display:flex;align-items:center;gap:12px;
+ background:white;border-radius:13px;padding:9px 13px;
+ width:min(360px,100%);
+}
+.search-icon{
+ background:#D9E1F8;color:var(--blue);
+ width:34px;height:34px;border-radius:9px;
+ display:grid;place-items:center;
+}
+.search input{border:0;outline:0;width:100%;font-size:12px}
+.date{font-size:11px;color:var(--muted)}
+
+.welcome{
+ padding:27px 30px;border-radius:20px;
+ background:white;display:flex;align-items:center;
+ justify-content:space-between;gap:15px;
+ overflow:hidden;position:relative;
+}
+.welcome h1{font-size:23px;margin-bottom:10px}
+.welcome p{font-size:12px;line-height:1.8;color:var(--muted);max-width:450px}
+.welcome-art{
+ width:135px;height:135px;min-width:135px;
+ border-radius:50%;background:linear-gradient(135deg,#D9E1F8,#FCEDEF);
+ display:grid;place-items:center;font-size:54px;color:var(--blue);
+}
+.welcome .btn{margin-top:16px}
+
+.section-head{
+ display:flex;justify-content:space-between;align-items:center;
+ margin:29px 0 16px;
+}
+.section-head h2{font-size:17px}
+.section-head button{padding:8px 14px;font-size:11px}
+
+.category-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;
+}
+.category{
+ color:white;padding:18px;border-radius:16px;
+ min-height:155px;position:relative;overflow:hidden;
+ background:linear-gradient(135deg,#39589E,#5D7BC1);
+ transition:.25s;cursor:pointer;
+}
+.category:hover{transform:translateY(-5px)}
+.category:nth-child(2),.category:nth-child(5),.category:nth-child(8){
+ background:linear-gradient(135deg,#5B73B1,#8C9FD1)
+}
+.category:nth-child(3),.category:nth-child(6),.category:nth-child(9){
+ background:linear-gradient(135deg,#777DB8,#EE858B)
+}
+.category:after{
+ content:"";position:absolute;width:130px;height:130px;
+ background:#ffffff15;border-radius:50%;right:-35px;top:-35px;
+}
+.category i{font-size:22px;margin-bottom:18px;opacity:.95}
+.category h3{font-size:13px;margin-bottom:7px}
+.category p{font-size:10px;opacity:.9}
+.category .arrow{position:absolute;right:17px;bottom:17px}
+
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.mode-card{
+ padding:18px;border-radius:15px;background:white;
+ border:1px solid var(--line);cursor:pointer;transition:.2s;
+}
+.mode-card:hover{border-color:var(--primary);transform:translateY(-3px)}
+.mode-card i{font-size:20px;color:var(--blue);margin-bottom:12px}
+.mode-card h3{font-size:13px;margin-bottom:7px}
+.mode-card p{font-size:11px;line-height:1.6;color:var(--muted)}
+
+.table-wrap{overflow-x:auto;background:white;border-radius:16px;padding:10px}
+table{border-collapse:collapse;width:100%;min-width:620px}
+th,td{text-align:left;padding:15px 12px;font-size:11px}
+th{color:#8992A5;font-size:10px;font-weight:700}
+td{border-top:1px solid #F0F1F5}
+.status{display:inline-flex;align-items:center;gap:7px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--primary)}
+.pending .dot{background:var(--coral)}
+.download{color:var(--blue);font-weight:700;border:0;background:none}
+
+/* RIGHT PANEL */
+
+.right-panel{
+ background:white;padding:27px 20px;
+ border-left:1px solid var(--line);
+}
+.profile{text-align:center;padding-bottom:25px}
+.avatar{
+ width:85px;height:85px;margin:0 auto 14px;
+ border-radius:50%;display:grid;place-items:center;
+ background:linear-gradient(135deg,#D9E1F8,#FCEDEF);
+ color:var(--blue);font-size:32px;
+ border:5px solid white;box-shadow:0 0 0 5px #E8EDF7;
+}
+.profile h3{font-size:15px}
+.profile p{font-size:11px;color:var(--muted);margin:5px 0 13px}
+.profile .btn{padding:9px 25px;font-size:11px}
+
+.widget{margin-top:20px}
+.widget h3{font-size:14px;margin-bottom:17px}
+.calendar-head{
+ display:flex;justify-content:space-between;align-items:center;
+ font-size:12px;font-weight:700;margin-bottom:16px;
+}
+.calendar-head button{
+ border:0;background:var(--soft);color:var(--blue);
+ width:25px;height:25px;border-radius:8px;
+}
+.calendar-grid{
+ display:grid;grid-template-columns:repeat(7,1fr);
+ gap:5px;text-align:center;
+}
+.calendar-grid span{
+ height:30px;display:grid;place-items:center;
+ font-size:10px;border-radius:8px;
+}
+.calendar-grid .day{color:#9AA1B1;font-weight:700}
+.calendar-grid .event{background:#BAC4E2;color:#2B2D42}
+.calendar-grid .selected{background:var(--coral);color:white;font-weight:800}
+
+.reminder{
+ display:flex;gap:11px;align-items:center;
+ padding:12px 0;border-bottom:1px solid #F0F1F5;
+}
+.reminder-icon{
+ width:35px;height:35px;min-width:35px;
+ background:var(--soft);border-radius:10px;
+ display:grid;place-items:center;color:var(--blue);
+}
+.reminder h4{font-size:10px;margin-bottom:5px}
+.reminder p{font-size:9px;color:var(--muted)}
+
+/* ASSESSMENT */
+
+.overlay{
+ position:fixed;inset:0;background:#22283b99;
+ display:none;align-items:center;justify-content:center;
+ padding:15px;z-index:100;
+}
+.overlay.show{display:flex}
+.modal{
+ background:white;width:min(650px,100%);
+ max-height:90vh;overflow:auto;border-radius:20px;padding:28px;
+}
+.modal-head{display:flex;justify-content:space-between;gap:15px}
+.close{
+ border:0;background:var(--soft);width:32px;height:32px;
+ border-radius:10px;color:var(--blue);
+}
+.progress-track{height:7px;background:#EDF0F5;border-radius:20px;margin:20px 0}
+.progress-fill{height:100%;background:var(--primary);border-radius:20px;width:0}
+.question{font-size:17px;line-height:1.6;margin:20px 0}
+.option{
+ display:block;width:100%;padding:14px;margin:9px 0;
+ text-align:left;border:1px solid var(--line);
+ border-radius:12px;background:white;font-size:12px;
+}
+.option:hover{background:var(--soft)}
+.option.chosen{background:#EDF0F9;border-color:var(--primary);color:var(--blue);font-weight:700}
+.modal-actions{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.result-score{
+ font-size:52px;font-weight:800;color:var(--blue);
+ margin:20px 0 5px;
+}
+.result-level{
+ display:inline-block;padding:9px 15px;
+ border-radius:30px;background:var(--soft);
+ color:var(--blue);font-size:12px;font-weight:800;
+}
+
+/* PRACTICAL */
+
+.sheet{
+ overflow-x:auto;border:1px solid var(--line);border-radius:12px;
+ margin:15px 0;
+}
+.sheet table{min-width:420px}
+.sheet td,.sheet th{border:1px solid var(--line);padding:12px}
+.sheet input{width:100%;border:0;min-width:55px;font-size:12px}
+.task{background:var(--soft);padding:15px;border-radius:12px;font-size:12px;line-height:1.8}
+.field{
+ border:1px solid var(--line);padding:12px;border-radius:10px;
+ width:100%;margin:10px 0;
+}
+.notice{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
+
+/* MOBILE */
+
+.mobile-menu{display:none}
+@media(max-width:1100px){
+ .app{grid-template-columns:205px minmax(0,1fr)}
+ .right-panel{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
+ .right-panel .widget{display:inline-block;vertical-align:top;width:48%;margin-right:1%}
+}
+@media(max-width:720px){
+ .navbar{padding:0 18px}
+ .navlinks{display:none}
+ .hero{grid-template-columns:1fr;padding-top:55px}
+ .hero-art{min-height:260px}
+ .feature-grid{grid-template-columns:1fr}
+ .app{display:block}
+ .sidebar{
+  position:fixed;left:-260px;top:0;bottom:0;width:240px;
+  z-index:90;transition:.25s;box-shadow:var(--shadow);
+ }
+ .sidebar.open{left:0}
+ .mobile-menu{display:block;border:0;background:white;padding:10px 13px;border-radius:10px}
+ .workspace{padding:17px}
+ .topbar{flex-wrap:wrap}
+ .date{display:none}
+ .welcome{padding:22px}
+ .welcome h1{font-size:19px}
+ .welcome-art{width:75px;height:75px;min-width:75px;font-size:30px}
+ .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .category{min-height:145px}
+ .right-panel{padding:22px}
+ .right-panel .widget{display:block;width:100%}
+ .login-card{padding:28px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOMEPAGE -->
+<section id="homePage" class="page">
+ <nav class="navbar">
+  <div class="logo">
+   <div class="logo-icon"><i class="fa-solid fa-chart-simple"></i></div>
+   SkillProof
+  </div>
+  <div class="navlinks">
+   <a href="#features">Features</a>
+   <a href="#how">How it works</a>
+   <button class="btn" onclick="showLogin()">Get Started <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+  <button class="mobile-menu" onclick="showLogin()">Get Started</button>
+ </nav>
+
+ <div class="hero">
+  <div>
+   <div class="eyebrow">Your skills. Your progress. Your proof.</div>
+   <h1>Know your skills.<br><span>Improve your future.</span></h1>
+   <p>
+    Don't just learn blindly. Test what you know, discover your weak areas,
+    improve through guided practice and build a clear picture of your skills.
+   </p>
+   <div class="hero-actions">
+    <button class="btn" onclick="showLogin()">Start Your Journey <i class="fa-solid fa-arrow-right"></i></button>
+    <button class="btn btn-outline" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Explore Features</button>
+   </div>
+   <p style="margin-top:20px;font-size:11px">
+    <i class="fa-solid fa-circle-check" style="color:var(--primary)"></i>
+    Learn at your own pace. Track your improvement.
+   </p>
+  </div>
+  <div class="hero-art">
+   <div class="art-circle"><i class="fa-solid fa-graduation-cap"></i></div>
+   <div class="float-card float-one"><i class="fa-solid fa-chart-line"></i> Skill Progress</div>
+   <div class="float-card float-two"><i class="fa-solid fa-circle-check"></i> Keep Improving</div>
+  </div>
+ </div>
+
+ <section class="features" id="features">
+  <div class="section-title">
+   <div class="eyebrow">Why SkillProof?</div>
+   <h2>Learning with a clear direction.</h2>
+   <p class="muted small">A practical way to understand and improve your skills.</p>
+  </div>
+  <div class="feature-grid">
+   <div class="feature">
+    <div class="feature-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+    <h3>Test Your Skills</h3>
+    <p>Attempt assessments and understand your current knowledge level.</p>
+   </div>
+   <div class="feature">
+    <div class="feature-icon"><i class="fa-solid fa-bullseye"></i></div>
+    <h3>Discover Your Gaps</h3>
+    <p>Identify the topics where you need more practice and attention.</p>
+   </div>
+   <div class="feature">
+    <div class="feature-icon"><i class="fa-solid fa-chart-pie"></i></div>
+    <h3>Track Improvement</h3>
+    <p>See your scores and progress as you continue learning.</p>
+   </div>
+  </div>
+ </section>
+ <footer>© 2026 SkillProof. Test. Learn. Improve. Prove.</footer>
+</section>
+
+<!-- LOGIN PAGE -->
+<section id="loginPage" class="login-wrap hidden">
+ <div class="login-card card">
+  <div class="logo">
+   <div class="logo-icon"><i class="fa-solid fa-chart-simple"></i></div>
+   SkillProof
+  </div>
+  <h1>Welcome to SkillProof.</h1>
+  <p>Start discovering your skills, improving your knowledge and tracking your progress.</p>
+  <button class="login-btn google" onclick="googleLogin()">
+   <i class="fa-brands fa-google"></i> Continue with Google
+  </button>
+  <div class="login-divider">OR</div>
+  <button class="login-btn guest" onclick="guestLogin()">
+   Continue as Guest <i class="fa-solid fa-arrow-right"></i>
+  </button>
+  <p class="notice">Guest progress is stored in this browser. Google login requires the website to be deployed and configured.</p>
+  <button class="menu" style="margin-top:20px" onclick="goHome()"><i class="fa-solid fa-arrow-left"></i> Back to homepage</button>
+ </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboardPage" class="hidden">
+ <div class="app">
+
+  <aside class="sidebar" id="sidebar">
+   <div class="logo">
+    <div class="logo-icon"><i class="fa-solid fa-chart-simple"></i></div>
+    SkillProof
+   </div>
+
+   <div class="nav-label">WORKSPACE</div>
+   <button class="menu active" onclick="showSection('dashboard',this)"><i class="fa-solid fa-house"></i> Dashboard</button>
+   <button class="menu" onclick="showSection('assessments',this)"><i class="fa-solid fa-clipboard-check"></i> Assessments</button>
+   <button class="menu" onclick="showSection('practical',this)"><i class="fa-solid fa-table-cells"></i> Skill Lab</button>
+   <button class="menu" onclick="showSection('profile',this)"><i class="fa-solid fa-chart-line"></i> My Skill Profile</button>
+
+   <div class="nav-label">ACCOUNT</div>
+   <button class="menu" onclick="showSection('reminders',this)"><i class="fa-solid fa-bell"></i> Reminders</button>
+   <button class="menu" onclick="showSection('help',this)"><i class="fa-solid fa-circle-question"></i> Support</button>
+   <button class="menu" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button>
+
+   <div class="support">
+    <div class="support-icon"><i class="fa-solid fa-headset"></i></div>
+    <h4>Need help?</h4>
+    <p>Having trouble using SkillProof? We're here to help.</p>
+    <button class="btn" onclick="showSection('help')">Get Support</button>
+   </div>
+  </aside>
+
+  <main class="workspace">
+   <div class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;width:100%">
+     <button class="mobile-menu" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+     <div class="search">
+      <div class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+      <input id="searchInput" placeholder="Search skills, assessments..." oninput="searchCategories()">
+     </div>
+    </div>
+    <div class="date" id="currentDate"></div>
+   </div>
+
+   <!-- MAIN DASHBOARD -->
+   <div id="section-dashboard">
+    <div class="welcome">
+     <div>
+      <div class="eyebrow">YOUR LEARNING SPACE</div>
+      <h1>Welcome back, <span id="welcomeName">Learner</span>!</h1>
+      <p>Ready to discover what you know and improve what you don't? Your next step starts here.</p>
+      <button class="btn" onclick="showSection('assessments')">Continue Learning <i class="fa-solid fa-arrow-right"></i></button>
+     </div>
+     <div class="welcome-art"><i class="fa-solid fa-book-open"></i></div>
+    </div>
+
+    <div class="section-head">
+     <h2>Learning Categories</h2>
+     <span class="pill">9 Excel Skills</span>
+    </div>
+    <div class="category-grid" id="categoryGrid"></div>
+
+    <div class="section-head"><h2>Choose Your Assessment</h2></div>
+    <div class="mode-grid">
+     <div class="mode-card" onclick="startMixed()">
+      <i class="fa-solid fa-shuffle"></i>
+      <h3>Complete Excel Assessment</h3>
+      <p>10 mixed questions from all 9 Excel categories.</p>
+     </div>
+     <div class="mode-card" onclick="showSection('practical')">
+      <i class="fa-solid fa-table-cells-large"></i>
+      <h3>Practical Skill Lab</h3>
+      <p>Try spreadsheet tasks and check your answers.</p>
+     </div>
+    </div>
+
+    <div class="section-head"><h2>Recent Assessments</h2></div>
+    <div class="table-wrap">
+     <table>
+      <thead><tr><th>ASSESSMENT</th><th>SCORE</th><th>LEVEL</th><th>DATE</th></tr></thead>
+      <tbody id="recentRows"><tr><td colspan="4" class="muted">No assessments attempted yet.</td></tr></tbody>
+     </table>
+    </div>
+   </div>
+
+   <!-- ASSESSMENTS -->
+   <div id="section-assessments" class="hidden">
+    <div class="eyebrow">ASSESSMENT CENTER</div>
+    <h1 style="font-size:25px;margin:12px 0">Choose your skill test</h1>
+    <p class="muted small">Each category contains 10 questions. You can also take a mixed assessment.</p>
+    <div class="section-head"><h2>Excel Categories</h2></div>
+    <div class="category-grid" id="assessmentGrid"></div>
+    <div class="mode-card" style="margin-top:18px" onclick="startMixed()">
+     <h3><i class="fa-solid fa-shuffle"></i> Complete mixed assessment</h3>
+     <p>10 questions selected across all Excel categories.</p>
+    </div>
+   </div>
+
+   <!-- PRACTICAL -->
+   <div id="section-practical" class="hidden">
+    <div class="eyebrow">PRACTICAL SKILL LAB</div>
+    <h1 style="font-size:25px;margin:12px 0">Work with a spreadsheet</h1>
+    <p class="muted small">Use the table and enter the correct results in the answer boxes.</p>
+
+    <div class="card" style="padding:20px;margin-top:20px">
+     <h3 style="font-size:15px">Task 1 — Calculate Total Sales</h3>
+     <div class="sheet">
+      <table>
+       <thead><tr><th>Product</th><th>Quantity</th><th>Price</th><th>Total</th></tr></thead>
+       <tbody>
+        <tr><td>Notebook</td><td>5</td><td>40</td><td>200</td></tr>
+        <tr><td>Pen</td><td>10</td><td>10</td><td>100</td></tr>
+        <tr><td>Bag</td><td>2</td><td>500</td><td>1000</td></tr>
+       </tbody>
+      </table>
+     </div>
+     <div class="task">Find the grand total of all three products. You can calculate using a calculator or Excel.</div>
+     <input class="field" id="task1" type="number" placeholder="Enter grand total">
+     <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+     <h3 style="font-size:15px">Task 2 — Calculate Average Marks</h3>
+     <div class="sheet">
+      <table>
+       <thead><tr><th>Student</th><th>Marks</th></tr></thead>
+       <tbody><tr><td>Rahul</td><td>65</td></tr><tr><td>Priya</td><td>32</td></tr><tr><td>Aman</td><td>48</td></tr></tbody>
+      </table>
+     </div>
+     <div class="task">Calculate the average marks of all three students.</div>
+     <input class="field" id="task2" type="number" step="0.01" placeholder="Enter average marks">
+     <button class="btn" onclick="checkPractical()">Check My Work</button>
+     <div id="practicalResult" class="notice"></div>
+    </div>
+   </div>
+
+   <!-- PROFILE -->
+   <div id="section-profile" class="hidden">
+    <div class="eyebrow">YOUR PROGRESS</div>
+    <h1 style="font-size:25px;margin:12px 0">My Skill Profile</h1>
+    <div class="mode-grid" style="margin-top:20px">
+     <div class="mode-card"><p>Total assessments</p><h1 id="totalTests">0</h1></div>
+     <div class="mode-card"><p>Average score</p><h1 id="averageScore">0%</h1></div>
+    </div>
+    <div class="card" style="padding:22px;margin-top:20px">
+     <h3>Assessment History</h3>
+     <div class="table-wrap" style="margin-top:15px">
+      <table><thead><tr><th>TEST</th><th>SCORE</th><th>LEVEL</th><th>DATE</th></tr></thead><tbody id="historyRows"></tbody></table>
+     </div>
+    </div>
+   </div>
+
+   <!-- REMINDERS -->
+   <div id="section-reminders" class="hidden">
+    <div class="eyebrow">STAY CONSISTENT</div>
+    <h1 style="font-size:25px;margin:12px 0">Practice Reminders</h1>
+    <div class="card" style="padding:20px;margin-top:20px">
+     <div class="reminder"><div class="reminder-icon"><i class="fa-solid fa-bell"></i></div><div><h4>Excel Practice</h4><p>Continue your learning journey.</p></div></div>
+     <div class="reminder"><div class="reminder-icon"><i class="fa-solid fa-clipboard-check"></i></div><div><h4>Take a Mixed Assessment</h4><p>Check your overall understanding.</p></div></div>
+     <div class="reminder"><div class="reminder-icon"><i class="fa-solid fa-table-cells"></i></div><div><h4>Skill Lab</h4><p>Try a practical spreadsheet task.</p></div></div>
+    </div>
+   </div>
+
+   <!-- HELP -->
+   <div id="section-help" class="hidden">
+    <div class="eyebrow">SUPPORT</div>
+    <h1 style="font-size:25px;margin:12px 0">How can we help?</h1>
+    <div class="card" style="padding:25px;margin-top:20px">
+     <i class="fa-solid fa-headset" style="font-size:40px;color:var(--primary)"></i>
+     <h3 style="margin:15px 0 8px">Need assistance?</h3>
+     <p class="muted small">For now, contact the SkillProof team through the support channel provided by the website owner.</p>
+    </div>
+   </div>
+
+  </main>
+
+  <!-- RIGHT PANEL -->
+  <aside class="right-panel">
+   <div class="profile">
+    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+    <h3 id="profileName">Learner</h3>
+    <p>Student</p>
+    <button class="btn" onclick="showSection('profile')">My Profile</button>
+   </div>
+
+   <div class="widget">
+    <h3>Progress Calendar</h3>
+    <div class="calendar-head">
+     <button aria-label="Previous month" onclick="changeMonth(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+     <span id="monthLabel"></span>
+     <button aria-label="Next month" onclick="changeMonth(1)"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+    <div class="calendar-grid" id="calendar"></div>
+   </div>
+
+   <div class="widget">
+    <h3>Reminders</h3>
+    <div class="reminder"><div class="reminder-icon"><i class="fa-solid fa-book"></i></div><div><h4>Excel Practice</h4><p>Keep improving</p></div></div>
+    <div class="reminder"><div class="reminder-icon"><i class="fa-solid fa-chart-line"></i></div><div><h4>Review Your Score</h4><p>Track your progress</p></div></div>
+    <div class="reminder"><div class="reminder-icon"><i class="fa-solid fa-table"></i></div><div><h4>Practical Skill Lab</h4><p>Try a new task</p></div></div>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<!-- TEST MODAL -->
+<div class="overlay" id="testOverlay">
+ <div class="modal">
+  <div class="modal-head">
+   <div>
+    <div class="eyebrow">SKILL ASSESSMENT</div>
+    <h2 id="testTitle" style="font-size:20px;margin-top:8px">Excel Assessment</h2>
+   </div>
+   <button class="close" onclick="closeTest()" aria-label="Close assessment"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="testProgress"></div></div>
+  <div class="small muted" id="questionNumber"></div>
+  <h3 class="question" id="questionText"></h3>
+  <div id="options"></div>
+  <div class="modal-actions">
+   <button class="btn btn-outline" onclick="previousQuestion()">Previous</button>
+   <button class="btn" id="nextButton" onclick="nextQuestion()">Next Question <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+ </div>
+</div>
+
+<script>
+/* SUPABASE CONFIGURATION */
+const SUPABASE_URL = "https://sagivogoqlcjpbmizxaa.supabase.co";
+const SUPABASE_KEY = "sb_publishable_8SF4qDDlF8Tdxl2ZeXY7Kg_vzW-bVUE";
+
+let supabaseClient = null;
+try{
+ if(window.supabase){
+  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ }
+}catch(e){console.log("Supabase not ready",e)}
+
+let currentUser=null;
+let guestMode=false;
+
+function showPage(id){
+ ["homePage","loginPage","dashboardPage"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+function showLogin(){showPage("loginPage")}
+function goHome(){showPage("homePage")}
+
+async function googleLogin(){
+ if(!supabaseClient){
+  alert("Google login needs a deployed website and valid Supabase configuration.");
+  return;
+ }
+ const {error}=await supabaseClient.auth.signInWithOAuth({
+  provider:"google",
+  options:{redirectTo:window.location.origin + window.location.pathname}
+ });
+ if(error)alert(error.message);
+}
+
+function guestLogin(){
+ guestMode=true;
+ currentUser={name:"Guest Learner"};
+ enterDashboard();
+}
+
+async function enterDashboard(){
+ showPage("dashboardPage");
+ const name=currentUser?.user_metadata?.full_name ||
+ currentUser?.user_metadata?.name ||
+ currentUser?.name || "Learner";
+ document.getElementById("welcomeName").textContent=name.split(" ")[0];
+ document.getElementById("profileName").textContent=name;
+ renderCategories();
+ renderCalendar();
+ renderHistory();
+ document.getElementById("currentDate").textContent=
+  new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
+}
+
+async function logout(){
+ if(supabaseClient && !guestMode)await supabaseClient.auth.signOut();
+ currentUser=null;guestMode=false;showPage("homePage");
+}
+
+if(supabaseClient){
+ supabaseClient.auth.getSession().then(({data})=>{
+  if(data.session){
+   currentUser=data.session.user;guestMode=false;enterDashboard();
+  }
+ });
+ supabaseClient.auth.onAuthStateChange((_event,session)=>{
+  if(session && !currentUser){
+   currentUser=session.user;guestMode=false;enterDashboard();
+  }
+ });
+}
+
+/* CATEGORIES */
+const categories=[
+ ["Excel Basics","fa-solid fa-file-excel"],
+ ["Formatting & Data Entry","fa-solid fa-pen-to-square"],
+ ["Formulas & Functions","fa-solid fa-calculator"],
+ ["Logical Functions","fa-solid fa-code-branch"],
+ ["Sorting & Filtering","fa-solid fa-filter"],
+ ["Data Validation","fa-solid fa-list-check"],
+ ["Conditional Formatting","fa-solid fa-palette"],
+ ["Charts & Visualization","fa-solid fa-chart-column"],
+ ["Pivot Tables & Analysis","fa-solid fa-table"]
+];
+
+function renderCategories(){
+ const html=categories.map((c,i)=>`
+ <div class="category" data-name="${c[0].toLowerCase()}" onclick="startCategory(${i})">
+  <i class="${c[1]}"></i>
+  <h3>${c[0]}</h3>
+  <p>10 questions · Excel</p>
+  <i class="fa-solid fa-arrow-right arrow"></i>
+ </div>`).join("");
+ document.getElementById("categoryGrid").innerHTML=html;
+ document.getElementById("assessmentGrid").innerHTML=html;
+}
+function searchCategories(){
+ const value=document.getElementById("searchInput").value.toLowerCase();
+ document.querySelectorAll(".category").forEach(c=>{
+  c.style.display=c.dataset.name.includes(value)?"":"none";
+ });
+}
+
+/* QUESTION BANK */
+const questionBank=[
+[
+["Which symbol starts an Excel formula?",["#","=","@","&"],1],
+["Which function adds numbers?",["COUNT","SUM","MAX","IF"],1],
+["What is a cell?",["A row","A column","Intersection of row and column","A workbook"],2],
+["What is the default file extension of modern Excel?",[".docx",".xlsx",".pptx",".txt"],1],
+["Which key edits the active cell?",["F2","F5","F7","F12"],0],
+["A workbook contains?",["Worksheets","Only charts","Only formulas","Only rows"],0],
+["Which is a column label?",["12","B","Sheet1","A1"],1],
+["Which is a cell address?",["AB","10","B5","Row"],2],
+["Which shortcut saves a workbook?",["Ctrl+P","Ctrl+S","Ctrl+X","Ctrl+Z"],1],
+["How are rows identified?",["Letters","Numbers","Colours","Symbols"],1]
+],
+[
+["Which option changes cell background?",["Font Color","Fill Color","Wrap Text","Sort"],1],
+["What does Merge & Center do?",["Deletes cells","Combines selected cells","Adds numbers","Filters data"],1],
+["Which format displays ₹?",["Currency","Date","Text","Percentage"],0],
+["What does Wrap Text do?",["Hides text","Displays text on multiple lines","Deletes text","Sorts text"],1],
+["Which alignment places text in the middle?",["Left","Right","Center","Top"],2],
+["What does Format Painter copy?",["Cell formatting","Only values","Only formulas","Comments"],0],
+["Which format shows 0.5 as 50%?",["Date","Percentage","General","Text"],1],
+["Which command adjusts column width automatically?",["AutoFit","Freeze","Merge","Filter"],0],
+["What does Ctrl+B do?",["Italic","Underline","Bold","Save"],2],
+["Which is a valid date format?",["12/09/2026","ABC","=SUM","### only"],0]
+],
+[
+["Which function adds values?",["SUM","MIN","LEFT","NOW"],0],
+["Which function finds average?",["COUNT","AVERAGE","MAX","IF"],1],
+["Which function finds the largest value?",["MIN","MAX","SUM","LEN"],1],
+["Which function counts numeric cells?",["COUNT","COUNTA","SUM","ROUND"],0],
+["Which function returns today's date?",["NOWTEXT","TODAY","DATEVALUE","DAY"],1],
+["Which function rounds a number?",["ROUND","COUNT","LEFT","IF"],0],
+["Which function joins text?",["CONCAT","MAX","SUM","MIN"],0],
+["Which function finds the smallest value?",["MAX","MIN","AVERAGE","COUNT"],1],
+["Which function counts non-empty cells?",["COUNT","COUNTA","SUM","ABS"],1],
+["What does A1:A5 represent?",["One cell","A range of cells","A worksheet","A chart"],1]
+],
+[
+["What does IF function do?",["Tests a condition","Adds cells","Sorts rows","Makes a chart"],0],
+["What does AND return when all conditions are true?",["FALSE","TRUE","0 always","Error"],1],
+["What does OR return if at least one condition is true?",["TRUE","FALSE","Blank","Error"],0],
+["Which function checks a condition?",["IF","SUM","MAX","LEFT"],0],
+["What is the output of IF(5>3,\"Yes\",\"No\")?",["No","Yes","5","Error"],1],
+["Which function handles multiple conditions?",["IFS","SUM","MIN","NOW"],0],
+["What does NOT do?",["Reverses logical value","Adds numbers","Counts cells","Sorts values"],0],
+["AND requires?",["All conditions true","Any one condition true","No conditions","Text only"],0],
+["OR requires?",["All false","At least one true","All numbers","A chart"],1],
+["What is TRUE represented as in Excel?",["1","2","10","-1 only"],0]
+],
+[
+["Which command arranges data in order?",["Sort","Merge","Wrap","Format"],0],
+["Which feature shows selected records?",["Filter","Fill","Print","Freeze"],0],
+["Which order is A to Z?",["Descending","Ascending","Random","Custom only"],1],
+["Filter is used to?",["Display matching data","Delete workbook","Create formula","Change font"],0],
+["Which option sorts numbers smallest to largest?",["Largest to Smallest","Smallest to Largest","Z to A","Newest first"],1],
+["Can Excel sort by multiple columns?",["Yes","No","Only two rows","Only text"],0],
+["What does Clear Filter do?",["Restores all records","Deletes data","Deletes sheet","Changes font"],0],
+["Which feature keeps headings visible while scrolling?",["Freeze Panes","Sort","Filter","Merge"],0],
+["What does a filter arrow indicate?",["Filter options","A formula error","A comment","A chart"],0],
+["Sorting dates oldest to newest is?",["Ascending","Descending","Random","Invalid"],0]
+],
+[
+["Data Validation is used to?",["Restrict cell input","Create charts","Delete rows","Change font"],0],
+["Which validation creates a dropdown?",["List","Decimal only","Date only","Text only"],0],
+["Can validation restrict numbers?",["Yes","No","Only text","Only dates"],0],
+["Which tab contains Data Validation?",["Data","Insert","View","Review"],0],
+["Can you set a date range?",["Yes","No","Only with charts","Only with macros"],0],
+["Input Message helps by?",["Showing instructions","Deleting values","Sorting data","Adding formulas"],0],
+["Error Alert appears when?",["Invalid data is entered","Workbook opens","A chart is made","A row is hidden"],0],
+["Can validation allow whole numbers?",["Yes","No","Only text","Only formulas"],0],
+["A dropdown list can use?",["Source values","Pictures only","Charts only","Comments"],0],
+["Can validation be removed later?",["Yes","No","Never","Only by reinstalling"],0]
+],
+[
+["Conditional Formatting changes format based on?",["Rules or conditions","File name","Printer","Sheet colour only"],0],
+["Which rule highlights values above a limit?",["Greater Than","Merge","Wrap","Freeze"],0],
+["Data Bars visually represent?",["Relative values","Dates only","Text length only","Formulas only"],0],
+["Colour Scales show?",["Value ranges using colours","Only borders","Only fonts","Only dates"],0],
+["Icon Sets display?",["Symbols based on rules","Only formulas","Only text","Only images"],0],
+["Can duplicate values be highlighted?",["Yes","No","Only in charts","Only with macros"],0],
+["Conditional formatting can use formulas?",["Yes","No","Never","Only in Word"],0],
+["What happens when a rule is met?",["Selected formatting is applied","Workbook closes","Data is deleted","Nothing always"],0],
+["Can rules be edited?",["Yes","No","Never","Only after printing"],0],
+["Where is Conditional Formatting?",["Home tab","File tab only","View tab only","Help tab"],0]
+],
+[
+["Which chart is suitable for trends over time?",["Line","Pie","Doughnut","Radar"],0],
+["Which chart compares categories?",["Column","Stock only","Surface only","Map only"],0],
+["Which chart shows parts of a whole?",["Pie","Line","Scatter","Area only"],0],
+["What is a chart legend?",["Identifies data series","Deletes data","Changes formulas","Sorts rows"],0],
+["What is the horizontal chart axis often called?",["Category axis","Formula bar","Status bar","Name box"],0],
+["Can charts be based on cell ranges?",["Yes","No","Only text","Only blank cells"],0],
+["Which chart is useful for correlation?",["Scatter","Pie","Doughnut","Radar"],0],
+["What does a chart title describe?",["The chart's subject","The file size","The sheet name only","The formula"],0],
+["Can you change chart colours?",["Yes","No","Only in PDF","Never"],0],
+["Which tab helps insert charts?",["Insert","Review","Data only","Help"],0]
+],
+[
+["A Pivot Table is used to?",["Summarize data","Draw pictures","Write emails","Format paragraphs"],0],
+["Which area holds numeric calculations?",["Values","Filters only","Rows only","Columns only"],0],
+["What can be placed in Rows area?",["Categories","Only pictures","Only formulas","Nothing"],0],
+["Can Pivot Tables group data?",["Yes","No","Never","Only text"],0],
+["What does Refresh do?",["Updates Pivot Table data","Deletes workbook","Changes font","Prints sheet"],0],
+["Can Pivot Tables count records?",["Yes","No","Only sum","Only average"],0],
+["Which feature filters Pivot Table results?",["Filters","WordArt","Mail Merge","Track Changes"],0],
+["Can Pivot Tables summarize sales by product?",["Yes","No","Only by colour","Only by date"],0],
+["What is a slicer?",["Visual filter control","A formula","A chart title","A worksheet"],0],
+["Pivot Tables work best with?",["Structured tabular data","Random shapes","Only pictures","Blank sheets"],0]
+]
+];
+
+let activeQuestions=[];
+let activeAnswers=[];
+let questionIndex=0;
+let testName="";
+let activeCategory=-1;
+
+function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
+function startCategory(index){
+ activeCategory=index;
+ testName=categories[index][0];
+ activeQuestions=questionBank[index];
+ beginTest();
+}
+function startMixed(){
+ activeCategory=-1;
+ testName="Complete Excel Assessment";
+ let all=questionBank.flat();
+ activeQuestions=shuffle(all).slice(0,10);
+ beginTest();
+}
+function beginTest(){
+ activeAnswers=Array(activeQuestions.length).fill(null);
+ questionIndex=0;
+ document.getElementById("testOverlay").classList.add("show");
+ document.getElementById("testTitle").textContent=testName;
+ renderQuestion();
+}
+function renderQuestion(){
+ const q=activeQuestions[questionIndex];
+ document.getElementById("questionNumber").textContent=
+  `QUESTION ${questionIndex+1} OF ${activeQuestions.length}`;
+ document.getElementById("questionText").textContent=q[0];
+ document.getElementById("testProgress").style.width=
+  ((questionIndex+1)/activeQuestions.length*100)+"%";
+ document.getElementById("options").innerHTML=q[1].map((op,i)=>`
+  <button class="option ${activeAnswers[questionIndex]===i?'chosen':''}" onclick="chooseOption(${i})">
+   <b>${String.fromCharCode(65+i)}.</b> ${op}
+  </button>`).join("");
+ document.getElementById("nextButton").innerHTML=
+  questionIndex===activeQuestions.length-1?'Submit Assessment <i class="fa-solid fa-check"></i>':'Next Question <i class="fa-solid fa-arrow-right"></i>';
+}
+function chooseOption(i){
+ activeAnswers[questionIndex]=i;renderQuestion();
+}
+function previousQuestion(){
+ if(questionIndex>0){questionIndex--;renderQuestion()}
+}
+function nextQuestion(){
+ if(activeAnswers[questionIndex]===null){
+  alert("Please select an answer first.");return;
+ }
+ if(questionIndex<activeQuestions.length-1){
+  questionIndex++;renderQuestion();return;
+ }
+ finishTest();
+}
+function finishTest(){
+ let correct=0;
+ activeQuestions.forEach((q,i)=>{if(q[2]===activeAnswers[i])correct++});
+ let score=Math.round(correct/activeQuestions.length*100);
+ let level=score>=85?"Advanced":score>=65?"Proficient":score>=40?"Developing":"Beginner";
+ const record={name:testName,score,level,date:new Date().toLocaleDateString("en-IN")};
+ const history=JSON.parse(localStorage.getItem("sp_history")||"[]");
+ history.unshift(record);
+ localStorage.setItem("sp_history",JSON.stringify(history.slice(0,30)));
+ renderHistory();
+
+ document.querySelector(".modal-head").classList.add("hidden");
+ document.querySelector(".progress-track").classList.add("hidden");
+ document.getElementById("questionNumber").textContent="ASSESSMENT COMPLETED";
+ document.getElementById("questionText").textContent="Your results are ready.";
+ document.getElementById("options").innerHTML=`
+  <div style="text-align:center;padding:15px">
+   <div class="result-score">${score}%</div>
+   <p class="muted small">${correct} correct out of ${activeQuestions.length}</p>
+   <div class="result-level">${level}</div>
+   <p class="notice" style="margin-top:20px">This is a practice assessment result, not an accredited certificate.</p>
+  </div>`;
+ document.querySelector(".modal-actions").innerHTML=`
+  <button class="btn btn-outline" onclick="closeTest()">Close</button>
+  <button class="btn" onclick="closeTest();showSection('profile')">View Skill Profile</button>`;
+}
+function closeTest(){
+ document.getElementById("testOverlay").classList.remove("show");
+ document.querySelector(".modal-head").classList.remove("hidden");
+ document.querySelector(".progress-track").classList.remove("hidden");
+ document.querySelector(".modal-actions").innerHTML=`
+  <button class="btn btn-outline" onclick="previousQuestion()">Previous</button>
+  <button class="btn" id="nextButton" onclick="nextQuestion()">Next Question</button>`;
+}
+
+/* PRACTICAL TASKS */
+function checkPractical(){
+ const a=Number(document.getElementById("task1").value);
+ const b=Number(document.getElementById("task2").value);
+ let score=0;
+ if(a===1300)score++;
+ if(Math.abs(b-48.333333)<0.02)score++;
+ document.getElementById("practicalResult").innerHTML=
+  `You completed ${score}/2 tasks correctly. ${score===2?'Excellent work!':'Review the calculations and try again.'}`;
+}
+
+/* HISTORY */
+function renderHistory(){
+ const history=JSON.parse(localStorage.getItem("sp_history")||"[]");
+ const rows=history.map(x=>`
+  <tr><td>${x.name}</td><td>${x.score}%</td><td>${x.level}</td><td>${x.date}</td></tr>`).join("");
+ document.getElementById("recentRows").innerHTML=rows||'<tr><td colspan="4">No assessments attempted yet.</td></tr>';
+ document.getElementById("historyRows").innerHTML=rows||'<tr><td colspan="4">No history yet.</td></tr>';
+ document.getElementById("totalTests").textContent=history.length;
+ document.getElementById("averageScore").textContent=
+  history.length?Math.round(history.reduce((s,x)=>s+x.score,0)/history.length)+"%":"0%";
+}
+
+/* NAVIGATION */
+function showSection(name,button){
+ document.querySelectorAll('[id^="section-"]').forEach(x=>x.classList.add("hidden"));
+ const target=document.getElementById("section-"+name);
+ if(target)target.classList.remove("hidden");
+ document.querySelectorAll(".sidebar .menu").forEach(x=>x.classList.remove("active"));
+ if(button)button.classList.add("active");
+ document.getElementById("sidebar").classList.remove("open");
+ if(name==="profile")renderHistory();
+}
+function toggleSidebar(){
+ document.getElementById("sidebar").classList.toggle("open");
+}
+
+/* CALENDAR */
+let calendarDate=new Date();
+function changeMonth(n){
+ calendarDate.setMonth(calendarDate.getMonth()+n);
+ renderCalendar();
+}
+function renderCalendar(){
+ const year=calendarDate.getFullYear();
+ const month=calendarDate.getMonth();
+ document.getElementById("monthLabel").textContent=
+  calendarDate.toLocaleDateString("en-IN",{month:"long",year:"numeric"});
+ const first=(new Date(year,month,1).getDay()+6)%7;
+ const days=new Date(year,month+1,0).getDate();
+ let html=["M","T","W","T","F","S","S"].map(x=>`<span class="day">${x}</span>`).join("");
+ for(let i=0;i<first;i++)html+="<span></span>";
+ for(let d=1;d<=days;d++){
+  const cls=d===new Date().getDate()&&month===new Date().getMonth()&&year===new Date().getFullYear()?"selected":[5,12,19,26].includes(d)?"event":"";
+  html+=`<span class="${cls}">${d}</span>`;
+ }
+ document.getElementById("calendar").innerHTML=html;
+}
+</script>
+</body>
+</html>s
