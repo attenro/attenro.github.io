@@ -640,28 +640,10 @@ td{border-top:1px solid #F0F1F5}
 .device-experience-card button:active{transform:scale(.98)}
 @media(prefers-reduced-motion:reduce){#deviceExperienceOverlay,.device-experience-card{transition:none!important}}
 
-
-/* ATTENRO LIQUID SCROLL — light-blue water, reversible with scroll */
-#attenroWaterCanvas{
- position:fixed;inset:0;width:100%;height:100%;z-index:18;
- pointer-events:none;display:block;opacity:1;
-} 
-.water-submerged{
- color:#e9fbff!important;
- text-shadow:0 0 3px rgba(255,255,255,.98),
-             0 0 8px rgba(82,218,255,.98),
-             0 0 17px rgba(0,174,255,.88)!important;
- transition:text-shadow .22s ease,color .22s ease;
-}
-@media(prefers-reduced-motion:reduce){
- #attenroWaterCanvas{display:none!important}
- .water-submerged{color:inherit!important;text-shadow:none!important}
-}
 </style>
 </head>
 
 <body>
-<canvas id="attenroWaterCanvas" aria-hidden="true"></canvas>
 
 <!-- HOMEPAGE -->
 <section id="homePage" class="page">
@@ -1993,85 +1975,5 @@ function escapePlannerText(value){return String(value).replace(/[&<>"']/g,ch=>({
 })();
 </script>
 
-
-<script>
-/* ATTENRO LIQUID SCROLL EFFECT
-   Scroll down: a translucent light-blue water layer rises.
-   Scroll up: the water drains back down. Text below the waterline gets a cyan neon glow.
-   Uses one lightweight canvas and adapts to whichever SPA screen is currently visible.
-*/
-(function(){
- const canvas=document.getElementById('attenroWaterCanvas');
- if(!canvas||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const ctx=canvas.getContext('2d',{alpha:true});
- if(!ctx)return;
- let w=0,h=0,dpr=1,progress=0,target=0,raf=0,lastTextPass=0,phase=0;
- const textSelector='h1,h2,h3,h4,h5,h6,p,a,button,label,li,td,th,strong,small,.eyebrow,.nav-label,.menu,.category,.feature,.faq-item,.welcome,.pill,.section-head,.date,.muted';
- function resize(){
-   dpr=Math.min(window.devicePixelRatio||1,1.5);w=window.innerWidth;h=window.innerHeight;
-   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-   canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
-   updateTarget();
- }
- function updateTarget(){
-   const root=document.documentElement;
-   const max=Math.max(1,root.scrollHeight-window.innerHeight);
-   target=Math.max(0,Math.min(1,(window.scrollY||root.scrollTop)/max));
- }
- function waveY(x,base){
-   return base+Math.sin(x*.010+phase)*5+Math.sin(x*.021-phase*1.35)*2.5+Math.sin(x*.004+phase*.7)*3;
- }
- function drawWater(level){
-   ctx.clearRect(0,0,w,h);
-   if(level<=1)return;
-   const base=h-level;
-   ctx.beginPath();ctx.moveTo(0,waveY(0,base));
-   for(let x=0;x<=w+8;x+=8)ctx.lineTo(x,waveY(x,base));
-   ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();
-   const fill=ctx.createLinearGradient(0,base,0,h);
-   fill.addColorStop(0,'rgba(154,231,255,0.22)');
-   fill.addColorStop(.18,'rgba(112,211,250,0.20)');
-   fill.addColorStop(1,'rgba(91,190,242,0.27)');
-   ctx.fillStyle=fill;ctx.fill();
-   // Thin luminous surface highlight, with a second softer ripple.
-   ctx.beginPath();
-   for(let x=0;x<=w+8;x+=8){const y=waveY(x,base);if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}
-   ctx.strokeStyle='rgba(220,250,255,.92)';ctx.lineWidth=2;ctx.shadowColor='rgba(70,205,255,.9)';ctx.shadowBlur=13;ctx.stroke();ctx.shadowBlur=0;
-   ctx.beginPath();
-   for(let x=0;x<=w+8;x+=10){const y=waveY(x,base+5)+Math.sin(x*.014-phase)*1.4;if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}
-   ctx.strokeStyle='rgba(107,218,255,.32)';ctx.lineWidth=1;ctx.stroke();
-   // A few very subtle moving light bands give the fill depth without obscuring the UI.
-   ctx.save();ctx.globalAlpha=.10;ctx.strokeStyle='#ffffff';ctx.lineWidth=1;
-   for(let i=0;i<5;i++){const y=base+22+i*34+Math.sin(phase+i)*5;if(y<h){ctx.beginPath();ctx.moveTo(0,y);ctx.bezierCurveTo(w*.3,y-7,w*.65,y+8,w,y-2);ctx.stroke();}}
-   ctx.restore();
- }
- function updateSubmerged(level){
-   const waterline=h-level;
-   document.querySelectorAll(textSelector).forEach(el=>{
-     if(!el.isConnected)return;
-     const r=el.getBoundingClientRect();
-     const submerged=r.height>0&&r.bottom>waterline+3&&r.top<h&&r.bottom>0;
-     el.classList.toggle('water-submerged',submerged);
-   });
- }
- function frame(now){
-   raf=0;
-   progress+=(target-progress)*.075;
-   if(Math.abs(target-progress)<.0008)progress=target;
-   phase+=.018;
-   const level=Math.max(0,Math.min(h*.92,progress*h*.92));
-   drawWater(level);
-   if(now-lastTextPass>90){updateSubmerged(level);lastTextPass=now;}
-   if(Math.abs(target-progress)>.0008||level>1){raf=requestAnimationFrame(frame);}
- }
- function requestFrame(){if(!raf)raf=requestAnimationFrame(frame);}
- window.addEventListener('scroll',()=>{updateTarget();requestFrame();},{passive:true});
- window.addEventListener('resize',()=>{resize();requestFrame();},{passive:true});
- // SPA screen changes and dynamically rendered dashboard content.
- const observer=new MutationObserver(()=>{updateTarget();requestFrame();});
- observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style']});
- resize();requestFrame();
-})();
-</script>
 </body>
 </html>
