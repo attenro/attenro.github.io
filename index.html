@@ -265,7 +265,24 @@ footer{
  background:linear-gradient(135deg,#39589E,#5D7BC1);
  transition:.25s;cursor:pointer;
 }
-.category:hover{transform:translateY(-5px)}
+.category{
+  --tilt-x:0deg;--tilt-y:0deg;--shine-x:50%;--shine-y:50%;
+  transform:perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(0);
+  transform-style:preserve-3d;will-change:transform;
+  transition:transform .22s cubic-bezier(.2,.75,.25,1),box-shadow .25s ease;
+  box-shadow:0 10px 24px rgba(25,39,78,.12);
+}
+.category:hover{
+  transform:perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-5px);
+  box-shadow:0 20px 36px rgba(25,39,78,.2);
+}
+.category:before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at var(--shine-x) var(--shine-y),rgba(255,255,255,.34),rgba(255,255,255,.08) 24%,transparent 58%);
+  transition:opacity .2s ease;
+}
+.category.is-tilting:before{opacity:1}
+.category>*{position:relative;z-index:2}
 .category:nth-child(2),.category:nth-child(5),.category:nth-child(8){
  background:linear-gradient(135deg,#5B73B1,#8C9FD1)
 }
@@ -518,7 +535,7 @@ td{border-top:1px solid #F0F1F5}
 .faq-help{position:relative;text-align:center;margin-top:26px;color:var(--muted);font-size:11px}
 .faq-help a{color:var(--blue);font-weight:800;margin-left:4px}
 @media(max-width:720px){.faq-section{margin:0 auto 48px;padding:54px 18px 58px}.faq-heading{margin-bottom:25px}.faq-question{padding:17px 15px;font-size:12px;gap:10px}.faq-number{width:26px;height:26px;flex-basis:26px}.faq-answer{padding-left:54px;padding-right:18px;font-size:11px}.faq-item.is-open .faq-answer{padding-bottom:18px}}
-@media(prefers-reduced-motion:reduce){.faq-item,.faq-answer-wrap,.faq-answer,.faq-toggle,.faq-toggle i{transition:none!important}.faq-item:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.faq-item,.faq-answer-wrap,.faq-answer,.faq-toggle,.faq-toggle i{transition:none!important}.faq-item:hover{transform:none}.category{transition:none!important;transform:none!important;will-change:auto}.category:before{display:none}}
 
 /* MOBILE */
 
@@ -1291,6 +1308,41 @@ function renderCategories(){
  document.getElementById("categoryGrid").innerHTML=html;
  document.getElementById("assessmentGrid").innerHTML=html;
 }
+
+// Lightweight native tilt-card interaction for dynamically rendered skill/topic cards.
+// Kept in vanilla JS so the existing single-file site needs no React or build step.
+(function initAttenroTiltCards(){
+ if(window.__attenroTiltCardsReady)return;
+ window.__attenroTiltCardsReady=true;
+ const finePointer=window.matchMedia("(hover: hover) and (pointer: fine)");
+ const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+ if(!finePointer.matches || reducedMotion.matches)return;
+
+ document.addEventListener("pointermove",event=>{
+  const card=event.target.closest(".category");
+  if(!card)return;
+  const rect=card.getBoundingClientRect();
+  const x=(event.clientX-rect.left)/rect.width;
+  const y=(event.clientY-rect.top)/rect.height;
+  const rotateY=(x-.5)*12;
+  const rotateX=(.5-y)*10;
+  card.style.setProperty("--tilt-x",rotateX.toFixed(2)+"deg");
+  card.style.setProperty("--tilt-y",rotateY.toFixed(2)+"deg");
+  card.style.setProperty("--shine-x",(x*100).toFixed(1)+"%");
+  card.style.setProperty("--shine-y",(y*100).toFixed(1)+"%");
+  card.classList.add("is-tilting");
+ },{passive:true});
+
+ document.addEventListener("pointerout",event=>{
+  const card=event.target.closest(".category");
+  if(!card || card.contains(event.relatedTarget))return;
+  card.style.setProperty("--tilt-x","0deg");
+  card.style.setProperty("--tilt-y","0deg");
+  card.style.setProperty("--shine-x","50%");
+  card.style.setProperty("--shine-y","50%");
+  card.classList.remove("is-tilting");
+ },{passive:true});
+})();
 function searchCategories(){
  const value=document.getElementById("searchInput").value.toLowerCase();
  document.querySelectorAll(".category").forEach(c=>{
