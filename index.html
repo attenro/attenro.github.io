@@ -998,6 +998,30 @@ let adminUsersCache = [];
 function isAttenroAdmin(){
  return !guestMode && String(currentUser?.email || "").trim().toLowerCase() === ATTENRO_ADMIN_EMAIL;
 }
+
+/* SAVE EACH AUTHENTICATED LEARNER TO THE SUPABASE DIRECTORY */
+async function syncUserDirectory(user=currentUser){
+ if(!supabaseClient || !user?.id || !user?.email || guestMode)return;
+ try{
+  const saved=getSavedLearnerProfile();
+  const metadata=user.user_metadata || {};
+  const fullName=String(saved.name || metadata.full_name || metadata.name || user.email.split("@")[0]).trim();
+  const profession=String(saved.role || metadata.profession || metadata.role || "Student").trim();
+  const city=String(saved.city || metadata.city || "").trim() || null;
+  const profile={
+   user_id:user.id,
+   full_name:fullName,
+   email:user.email,
+   profession,
+   city
+  };
+  const {error}=await supabaseClient.from("user_directory").upsert(profile,{onConflict:"user_id"});
+  if(error)throw error;
+  console.info("ATTENRO learner profile synced.");
+ }catch(error){
+  console.error("ATTENRO profile sync failed:",error);
+ }
+}
 function updateAdminNavigation(){
  const nav=document.getElementById("adminNav");
  if(nav)nav.classList.toggle("hidden",!isAttenroAdmin());
@@ -1126,6 +1150,8 @@ function showAdminWelcome(){
 async function enterDashboard(){
  showPage("dashboardPage");
  updateAdminNavigation();
+ // Save/update the signed-in user's directory record; RLS still controls access.
+ if(!guestMode && currentUser?.id)void syncUserDirectory(currentUser);
  const name=currentUser?.user_metadata?.full_name ||
  currentUser?.user_metadata?.name ||
  currentUser?.name || "Learner";
@@ -1506,6 +1532,8 @@ function confirmAssessmentSetup(){
   level:selectedSetupLevel
  };
  localStorage.setItem(profileStorageKey(),JSON.stringify(assessmentSetup));
+ // Keep the directory profile current when the learner edits their name/role.
+ if(!guestMode && currentUser?.id)void syncUserDirectory(currentUser);
  document.getElementById("profileName").textContent=name;
  document.getElementById("setupOverlay").classList.remove("show");
  if(!pendingAssessment)return;
