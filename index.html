@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+ <meta name="google-site-verification" content="WqLE8OLxnWmgxysIzscwqKeSrxMPX-LR7LnHJdIxHt0" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ATTENRO — Test. Learn. Improve. Prove.</title>
@@ -525,6 +526,43 @@ td{border-top:1px solid #F0F1F5}
  .right-panel .widget{display:block;width:100%}
  .login-card{padding:28px}
 }
+
+/* ATTENRO ADMIN CONSOLE */
+.admin-nav{margin:4px 0 14px}
+.admin-nav .menu{background:linear-gradient(110deg,#edf1fb,#fdf0f1);color:#39589E;border:1px solid #dfe5f3}
+.admin-nav .menu:hover,.admin-nav .menu.active{background:linear-gradient(110deg,#dfe7fa,#f9e7eb);color:#263f7b}
+.admin-kicker{display:flex;align-items:center;gap:8px;color:var(--blue);font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.admin-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:12px 0 22px}
+.admin-title-row h1{font-size:27px;letter-spacing:-.8px;margin-bottom:7px}
+.admin-title-row p{font-size:12px;color:var(--muted);line-height:1.7}
+.admin-refresh{display:inline-flex;align-items:center;gap:9px}
+.admin-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.admin-stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:var(--shadow);min-width:0}
+.admin-stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px;font-weight:700}
+.admin-stat-icon{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;background:#edf0f9;color:var(--blue)}
+.admin-stat strong{display:block;font-size:27px;letter-spacing:-1px;margin-top:12px}
+.admin-stat small{display:block;color:#9299a9;font-size:10px;margin-top:4px}
+.admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:25px 0 13px}
+.admin-toolbar h2{font-size:16px}
+.admin-search{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 13px;width:min(300px,100%)}
+.admin-search input{border:0;outline:0;width:100%;font:12px 'Plus Jakarta Sans',sans-serif;color:var(--text)}
+.admin-table-card{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);overflow:hidden}
+.admin-table-card .table-wrap{border-radius:0;padding:7px 13px}
+.admin-table-card table{min-width:680px}
+.admin-table-card th{padding-top:17px;padding-bottom:13px;letter-spacing:.7px}
+.admin-table-card td{padding-top:14px;padding-bottom:14px;font-size:11px}
+.admin-user{display:flex;align-items:center;gap:10px;min-width:150px}
+.admin-user-avatar{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#e5ebfa,#f9e8eb);display:grid;place-items:center;color:var(--blue);font-size:12px;font-weight:800;flex:0 0 32px}
+.admin-user-name{font-weight:800;color:var(--text);font-size:11px}
+.admin-user-email{font-size:10px;color:var(--muted);margin-top:3px}
+.admin-tag{display:inline-flex;padding:6px 9px;border-radius:20px;background:#edf0f9;color:#39589e;font-size:9px;font-weight:800}
+.admin-state{padding:28px 15px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+.admin-state i{display:block;font-size:23px;color:#8b97b4;margin-bottom:10px}
+.admin-footnote{margin-top:13px;padding:13px 15px;border-radius:12px;background:#f4f6fb;color:#69748a;font-size:10px;line-height:1.7}
+.admin-access{display:inline-flex;align-items:center;gap:6px;color:#26805c;background:#eaf7f0;padding:7px 10px;border-radius:20px;font-size:10px;font-weight:800}
+@media(max-width:720px){.admin-stats{grid-template-columns:1fr 1fr}.admin-title-row h1{font-size:23px}.admin-stat{padding:15px}.admin-stat strong{font-size:23px}}
+@media(max-width:420px){.admin-stats{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -650,6 +688,9 @@ td{border-top:1px solid #F0F1F5}
    <button class="menu" onclick="showSection('assessments',this)"><i class="fa-solid fa-clipboard-check"></i> Assessments</button>
    <button class="menu" onclick="showSection('practical',this)"><i class="fa-solid fa-table-cells"></i> Skill Lab</button>
    <button class="menu" onclick="showSection('profile',this)"><i class="fa-solid fa-chart-line"></i> My Skill Profile</button>
+
+   <div class="nav-label">ADMINISTRATION</div>
+   <button class="menu admin-nav hidden" id="adminNav" onclick="showSection('admin',this)"><i class="fa-solid fa-shield-halved"></i> Admin Console</button>
 
    <div class="nav-label">ACCOUNT</div>
    <button class="menu" onclick="showSection('reminders',this)"><i class="fa-solid fa-bell"></i> Reminders</button>
@@ -779,6 +820,24 @@ td{border-top:1px solid #F0F1F5}
       <table><thead><tr><th>TEST</th><th>SCORE</th><th>LEVEL</th><th>DATE</th></tr></thead><tbody id="historyRows"></tbody></table>
      </div>
     </div>
+   </div>
+
+   <!-- ADMIN CONSOLE -->
+   <div id="section-admin" class="hidden">
+    <div class="eyebrow">ATTENRO CONTROL CENTRE</div>
+    <h1 style="font-size:27px;margin:12px 0 6px">Admin Console</h1>
+    <p style="color:var(--muted);margin:0 0 22px">Manage and review learner registrations.</p>
+    <div class="admin-stats">
+     <div class="admin-stat"><span>Registered profiles</span><strong id="adminTotalUsers">—</strong></div>
+     <div class="admin-stat"><span>Student profiles</span><strong id="adminStudentCount">—</strong></div>
+     <div class="admin-stat"><span>Directory status</span><strong id="adminDirectoryStatus">Not loaded</strong></div>
+    </div>
+    <div class="card admin-directory-card">
+     <div class="admin-directory-head"><div><h3>Learner directory</h3><p id="adminLastUpdated">Review registered learner profiles</p></div><button class="btn" onclick="loadAdminUsers()"><i class="fa-solid fa-rotate"></i> Refresh</button></div>
+     <input class="field" id="adminUserSearch" type="search" placeholder="Search name, email, profession or location" oninput="renderAdminUsers(adminUsersCache)" style="margin:14px 0">
+     <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Profession</th><th>Joined</th></tr></thead><tbody id="adminUserRows"><tr><td colspan="4">Open Admin Console to load records.</td></tr></tbody></table></div>
+    </div>
+    <p class="admin-security-note"><i class="fa-solid fa-lock"></i> Admin visibility is restricted in the interface. Supabase Row Level Security must also restrict database access.</p>
    </div>
 
    <!-- REMINDERS -->
@@ -912,6 +971,92 @@ try{
 let currentUser=null;
 let guestMode=false;
 
+
+/* ATTENRO ADMIN ACCESS + DIRECTORY */
+const ATTENRO_ADMIN_EMAIL = "singhdaksh2212@gmail.com";
+let adminUsersCache = [];
+
+function isAttenroAdmin(){
+ return !guestMode && String(currentUser?.email || "").trim().toLowerCase() === ATTENRO_ADMIN_EMAIL;
+}
+function updateAdminNavigation(){
+ const nav=document.getElementById("adminNav");
+ if(nav)nav.classList.toggle("hidden",!isAttenroAdmin());
+ if(!isAttenroAdmin()){
+  const adminSection=document.getElementById("section-admin");
+  if(adminSection)adminSection.classList.add("hidden");
+ }
+}
+function escapeAdminHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function adminValue(row,keys){
+ for(const key of keys){
+  if(row && row[key]!==undefined && row[key]!==null && String(row[key]).trim()!=="")return row[key];
+ }
+ return "";
+}
+function formatAdminDate(value){
+ if(!value)return "—";
+ const d=new Date(value);
+ return Number.isNaN(d.getTime()) ? escapeAdminHTML(value) : d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
+}
+function renderAdminUsers(rows){
+ const tbody=document.getElementById("adminUserRows");
+ const query=(document.getElementById("adminUserSearch")?.value||"").trim().toLowerCase();
+ const filtered=rows.filter(row=>{
+  const fields=[adminValue(row,["name","full_name","username","display_name"]),adminValue(row,["email","gmail"]),adminValue(row,["profession","role","occupation"]),adminValue(row,["location","city","country"])].join(" ").toLowerCase();
+  return fields.includes(query);
+ });
+ document.getElementById("adminTotalUsers").textContent=rows.length;
+ document.getElementById("adminStudentCount").textContent=rows.filter(r=>String(adminValue(r,["profession","role","occupation"])).toLowerCase().includes("student")).length;
+ if(!filtered.length){
+  tbody.innerHTML='<tr><td colspan="4"><div class="admin-state"><i class="fa-solid fa-user-slash"></i>'+(rows.length?'No learners match your search.':'No learner profiles found in the directory yet.')+'</div></td></tr>';
+  return;
+ }
+ tbody.innerHTML=filtered.map(row=>{
+  const name=adminValue(row,["name","full_name","username","display_name"]) || "Unnamed learner";
+  const email=adminValue(row,["email","gmail"]) || "Email not available";
+  const profession=adminValue(row,["profession","role","occupation"]) || "—";
+  const location=adminValue(row,["location","city","country"]) || "—";
+  const joined=adminValue(row,["created_at","joined_at","createdAt"]);
+  const initial=String(name).trim().charAt(0).toUpperCase() || "U";
+  return '<tr><td><div class="admin-user"><span class="admin-user-avatar">'+escapeAdminHTML(initial)+'</span><div><div class="admin-user-name">'+escapeAdminHTML(name)+'</div><div class="admin-user-email">'+escapeAdminHTML(email)+'</div></div></div></td><td><span class="admin-tag">'+escapeAdminHTML(profession)+'</span></td><td>'+escapeAdminHTML(location)+'</td><td>'+formatAdminDate(joined)+'</td></tr>';
+ }).join("");
+}
+function filterAdminUsers(){renderAdminUsers(adminUsersCache);}
+async function loadAdminUsers(){
+ if(!isAttenroAdmin()){
+  updateAdminNavigation();
+  return;
+ }
+ const tbody=document.getElementById("adminUserRows");
+ document.getElementById("adminDirectoryStatus").textContent="Loading";
+ document.getElementById("adminLastUpdated").textContent="Connecting to Supabase";
+ tbody.innerHTML='<tr><td colspan="4"><div class="admin-state"><i class="fa-solid fa-spinner fa-spin"></i>Loading learner directory...</div></td></tr>';
+ if(!supabaseClient){
+  document.getElementById("adminDirectoryStatus").textContent="Offline";
+  tbody.innerHTML='<tr><td colspan="4"><div class="admin-state"><i class="fa-solid fa-cloud-slash"></i>Supabase connection is unavailable.</div></td></tr>';
+  return;
+ }
+ try{
+  const {data,error}=await supabaseClient.from("user_directory").select("*").limit(500);
+  if(error)throw error;
+  adminUsersCache=Array.isArray(data)?data:[];
+  document.getElementById("adminDirectoryStatus").textContent="Connected";
+  document.getElementById("adminLastUpdated").textContent="Updated "+new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
+  renderAdminUsers(adminUsersCache);
+ }catch(error){
+  console.error("ATTENRO admin directory:",error);
+  adminUsersCache=[];
+  document.getElementById("adminTotalUsers").textContent="—";
+  document.getElementById("adminStudentCount").textContent="—";
+  document.getElementById("adminDirectoryStatus").textContent="Needs setup";
+  document.getElementById("adminLastUpdated").textContent="Directory query was not successful";
+  tbody.innerHTML='<tr><td colspan="4"><div class="admin-state"><i class="fa-solid fa-database"></i>Could not load the learner directory.<br><strong>Check that public.user_directory exists and that its SELECT policy allows only the admin account.</strong><br><span style="font-size:10px">Open the browser console for the technical error.</span></div></td></tr>';
+ }
+}
+
 function showPage(id){
  ["homePage","loginPage","dashboardPage"].forEach(x=>document.getElementById(x).classList.add("hidden"));
  document.getElementById(id).classList.remove("hidden");
@@ -940,6 +1085,7 @@ function guestLogin(){
 
 async function enterDashboard(){
  showPage("dashboardPage");
+ updateAdminNavigation();
  const name=currentUser?.user_metadata?.full_name ||
  currentUser?.user_metadata?.name ||
  currentUser?.name || "Learner";
@@ -966,6 +1112,8 @@ if(supabaseClient){
  supabaseClient.auth.onAuthStateChange((_event,session)=>{
   if(session && !currentUser){
    currentUser=session.user;guestMode=false;enterDashboard();
+  }else if(!session && currentUser){
+   currentUser=null;guestMode=false;updateAdminNavigation();
   }
  });
 }
@@ -1518,6 +1666,11 @@ function renderHistory(){
 
 /* NAVIGATION */
 function showSection(name,button){
+ if(name==="admin" && !isAttenroAdmin()){
+  updateAdminNavigation();
+  alert("Admin access is restricted.");
+  return;
+ }
  document.querySelectorAll('[id^="section-"]').forEach(x=>x.classList.add("hidden"));
  const target=document.getElementById("section-"+name);
  if(target)target.classList.remove("hidden");
@@ -1525,6 +1678,7 @@ function showSection(name,button){
  if(button)button.classList.add("active");
  document.getElementById("sidebar").classList.remove("open");
  if(name==="profile")renderHistory();
+ if(name==="admin")loadAdminUsers();
 }
 function toggleSidebar(){
  document.getElementById("sidebar").classList.toggle("open");
@@ -1550,4 +1704,4 @@ function escapePlannerText(value){return String(value).replace(/[&<>"']/g,ch=>({
 
 </script>
 </body>
-</html>s
+</html>
