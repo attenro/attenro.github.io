@@ -563,6 +563,25 @@ td{border-top:1px solid #F0F1F5}
 @media(max-width:720px){.admin-stats{grid-template-columns:1fr 1fr}.admin-title-row h1{font-size:23px}.admin-stat{padding:15px}.admin-stat strong{font-size:23px}}
 @media(max-width:420px){.admin-stats{grid-template-columns:1fr}}
 
+
+/* ADMIN LOGIN WELCOME */
+#adminWelcomeScreen{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 38%,#fff 0%,#f2f5fc 52%,#e7ebf6 100%);opacity:0;transition:opacity .35s ease;overflow:hidden}
+#adminWelcomeScreen.show{display:flex;opacity:1}
+.admin-welcome-content{width:min(520px,100%);text-align:center;position:relative;z-index:1}
+.admin-welcome-orbit{width:104px;height:104px;margin:0 auto 25px;border-radius:30px;display:grid;place-items:center;background:linear-gradient(135deg,#39589E,#7385B5 60%,#EE858B);box-shadow:0 22px 60px #39589e38;animation:adminWelcomePop .75s cubic-bezier(.2,.8,.2,1) both,adminWelcomeFloat 1.7s ease-in-out .75s infinite}
+.admin-welcome-orbit svg{width:65px;height:65px;filter:drop-shadow(0 4px 8px #182b5a44)}
+.admin-welcome-kicker{font-size:11px;font-weight:800;letter-spacing:3px;color:#5b70a6;opacity:0;animation:adminWelcomeText .55s .25s ease forwards}
+.admin-welcome-title{font-size:clamp(27px,6vw,42px);font-weight:800;letter-spacing:-1.5px;color:#252d43;margin:12px 0 4px;opacity:0;animation:adminWelcomeText .6s .45s ease forwards}
+.admin-welcome-name{font-size:clamp(36px,8vw,58px);font-weight:800;letter-spacing:4px;background:linear-gradient(90deg,#39589E,#8B8EC7,#EE858B);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;animation:adminWelcomeText .65s .65s ease forwards}
+.admin-welcome-sub{font-size:12px;color:#758099;margin-top:13px;letter-spacing:.4px;opacity:0;animation:adminWelcomeText .55s .85s ease forwards}
+.admin-welcome-line{height:3px;width:190px;max-width:60vw;border-radius:20px;background:#dfe5f1;margin:27px auto 0;overflow:hidden;opacity:0;animation:adminWelcomeText .4s .8s ease forwards}
+.admin-welcome-line span{display:block;height:100%;width:40%;border-radius:20px;background:linear-gradient(90deg,#39589E,#8B8EC7,#EE858B);animation:adminWelcomeProgress 1.6s ease-in-out infinite}
+@keyframes adminWelcomePop{0%{opacity:0;transform:translateY(20px) scale(.72)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes adminWelcomeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes adminWelcomeText{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes adminWelcomeProgress{from{transform:translateX(-120%)}to{transform:translateX(280%)}}
+@media(prefers-reduced-motion:reduce){#adminWelcomeScreen *{animation:none!important;transition:none!important}.admin-welcome-kicker,.admin-welcome-title,.admin-welcome-name,.admin-welcome-sub,.admin-welcome-line{opacity:1}}
+
 </style>
 </head>
 
@@ -869,7 +888,7 @@ td{border-top:1px solid #F0F1F5}
    <div class="profile">
     <div class="avatar"><i class="fa-solid fa-user"></i></div>
     <h3 id="profileName">Learner</h3>
-    <p>Student</p>
+    <p id="profileRole">Student</p>
     <button class="btn" onclick="showSection('profile')">My Profile</button>
    </div>
 
@@ -1070,17 +1089,38 @@ async function googleLogin(){
   alert("Google login needs a deployed website and valid Supabase configuration.");
   return;
  }
- const {error}=await supabaseClient.auth.signInWithOAuth({
-  provider:"google",
-  options:{redirectTo:window.location.origin + window.location.pathname}
- });
- if(error)alert(error.message);
+ try{
+  sessionStorage.setItem("attenro_admin_login_pending","1");
+  const {error}=await supabaseClient.auth.signInWithOAuth({
+   provider:"google",
+   options:{redirectTo:window.location.origin + window.location.pathname}
+  });
+  if(error){
+   sessionStorage.removeItem("attenro_admin_login_pending");
+   alert(error.message);
+  }
+ }catch(error){
+  sessionStorage.removeItem("attenro_admin_login_pending");
+  alert(error.message || "Google login could not be started.");
+ }
 }
 
 function guestLogin(){
  guestMode=true;
  currentUser={name:"Guest Learner"};
  enterDashboard();
+}
+
+let adminWelcomeTimer=null;
+function showAdminWelcome(){
+ const screen=document.getElementById("adminWelcomeScreen");
+ if(!screen)return;
+ if(adminWelcomeTimer)clearTimeout(adminWelcomeTimer);
+ screen.classList.add("show");
+ adminWelcomeTimer=setTimeout(()=>{
+  screen.classList.remove("show");
+  adminWelcomeTimer=null;
+ },2600);
 }
 
 async function enterDashboard(){
@@ -1091,21 +1131,31 @@ async function enterDashboard(){
  currentUser?.name || "Learner";
  document.getElementById("welcomeName").textContent=name.split(" ")[0];
  document.getElementById("profileName").textContent=name;
+ const role=document.getElementById("profileRole");
+ if(role)role.textContent=isAttenroAdmin()?"Administrator":"Student";
  renderCategories();
  renderCalendar();
  renderHistory();
  document.getElementById("currentDate").textContent=
   new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
+ let adminLoginPending=false;
+ try{
+  adminLoginPending=sessionStorage.getItem("attenro_admin_login_pending")==="1";
+  sessionStorage.removeItem("attenro_admin_login_pending");
+ }catch(_){}
+ if(isAttenroAdmin() && adminLoginPending)showAdminWelcome();
 }
 
 async function logout(){
  if(supabaseClient && !guestMode)await supabaseClient.auth.signOut();
- currentUser=null;guestMode=false;showPage("homePage");
+ currentUser=null;guestMode=false;
+ const role=document.getElementById("profileRole");if(role)role.textContent="Student";
+ showPage("homePage");
 }
 
 if(supabaseClient){
  supabaseClient.auth.getSession().then(({data})=>{
-  if(data.session){
+  if(data.session && !currentUser){
    currentUser=data.session.user;guestMode=false;enterDashboard();
   }
  });
@@ -1703,5 +1753,20 @@ function renderPlannerTasks(){const dateObj=new Date(selectedCalendarDate+"T00:0
 function escapePlannerText(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 
 </script>
+
+<!-- ADMIN LOGIN WELCOME -->
+<div id="adminWelcomeScreen" aria-live="polite" aria-label="Welcome administrator">
+ <div class="admin-welcome-content">
+  <div class="admin-welcome-orbit">
+   <svg viewBox="0 0 64 64" role="img" aria-label="ATTENRO"><path d="M9 54 26 13.5Q32 1 38 13.5L55 54H43L32 26 21 54H9Z" fill="#fff"/><path d="M23 39H41L45 48H19L23 39Z" fill="#dfe7ff"/></svg>
+  </div>
+  <div class="admin-welcome-kicker">ATTENRO CONTROL CENTRE</div>
+  <div class="admin-welcome-title">WELCOME ADMIN</div>
+  <div class="admin-welcome-name">DAKSH</div>
+  <div class="admin-welcome-sub">Your workspace is ready.</div>
+  <div class="admin-welcome-line"><span></span></div>
+ </div>
+</div>
+
 </body>
 </html>
