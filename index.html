@@ -640,6 +640,32 @@ td{border-top:1px solid #F0F1F5}
 .device-experience-card button:active{transform:scale(.98)}
 @media(prefers-reduced-motion:reduce){#deviceExperienceOverlay,.device-experience-card{transition:none!important}}
 
+
+/* ACADEMIC CLASS / SUBJECT / CHAPTER FLOW */
+.academic-welcome{margin-bottom:24px}
+.academic-stepbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0}
+.academic-step{display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:30px;background:#fff;color:#8b93a6;font-size:11px;font-weight:800;border:1px solid var(--line)}
+.academic-step b{font-weight:700}
+.academic-step.active{background:#e9eefb;color:var(--blue);border-color:#d6def4}
+.academic-panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow);margin-bottom:22px}
+.academic-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.academic-choice{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:9px;min-height:155px;padding:21px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#fff,#f7f8fc);color:var(--text);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.academic-choice:hover{transform:translateY(-3px);border-color:#aab9df;box-shadow:0 12px 25px rgba(43,45,66,.08)}
+.academic-choice strong{font-size:16px}.academic-choice small{font-size:11px;color:var(--muted);line-height:1.5}
+.academic-choice>i:last-child{position:absolute;right:18px;bottom:18px;color:var(--blue)}
+.academic-icon{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#e8edf9,#fcebed);display:grid;place-items:center;color:var(--blue);font-size:18px}
+.academic-stream-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.academic-actions{display:flex;justify-content:flex-end;margin-top:20px}
+.academic-details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.academic-details-grid label{display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:800;color:var(--muted)}
+.academic-details-grid input,.academic-details-grid select{width:100%;border:1px solid var(--line);border-radius:11px;padding:13px;background:#fff;color:var(--text);font:inherit;font-size:13px}
+.academic-summary{padding:15px;border-radius:13px;background:#f3f5fb;color:var(--text);font-size:12px;line-height:1.8;margin:15px 0}
+.academic-note{font-size:11px;line-height:1.7;color:var(--muted);margin-top:14px;max-width:720px}
+.academic-note i{color:var(--blue);margin-right:5px}
+@media(max-width:850px){.academic-card-grid,.academic-stream-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.academic-panel{padding:17px}.academic-card-grid,.academic-stream-grid,.academic-details-grid{grid-template-columns:1fr}.academic-choice{min-height:125px}.academic-stepbar{gap:6px}.academic-step{padding:8px 10px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.academic-choice{transition:none}.academic-choice:hover{transform:none}}
+
 </style>
 </head>
 
@@ -793,8 +819,8 @@ td{border-top:1px solid #F0F1F5}
    </div>
 
    <div class="nav-label">WORKSPACE</div>
-   <button class="menu active" onclick="showSection('dashboard',this)"><i class="fa-solid fa-house"></i> Dashboard</button>
-   <button class="menu" onclick="showSection('assessments',this)"><i class="fa-solid fa-clipboard-check"></i> Assessments</button>
+   <button class="menu active" onclick="showSection('dashboard',this)"><i class="fa-solid fa-house"></i> Subjects & Classes</button>
+   <button class="menu" onclick="showSection('dashboard',this)"><i class="fa-solid fa-clipboard-check"></i> Assessment Setup</button>
    <button class="menu" onclick="showSection('practical',this)"><i class="fa-solid fa-table-cells"></i> Skill Lab</button>
    <button class="menu" onclick="showSection('profile',this)"><i class="fa-solid fa-chart-line"></i> My Skill Profile</button>
 
@@ -826,47 +852,67 @@ td{border-top:1px solid #F0F1F5}
     <div class="date" id="currentDate"></div>
    </div>
 
-   <!-- MAIN DASHBOARD -->
+
+   <!-- ACADEMIC LEARNING DASHBOARD -->
    <div id="section-dashboard">
-    <div class="welcome">
+    <div class="welcome academic-welcome">
      <div>
-      <div class="eyebrow">YOUR LEARNING SPACE</div>
-      <h1>Welcome back, <span id="welcomeName">Learner</span>!</h1>
-      <p>Ready to discover what you know and improve what you don't? Your next step starts here.</p>
-      <button class="btn" onclick="showSection('assessments')">Continue Learning <i class="fa-solid fa-arrow-right"></i></button>
+      <div class="eyebrow">CBSE LEARNING SPACE · CLASSES 10–12</div>
+      <h1>Build your knowledge, one chapter at a time.</h1>
+      <p>Select your class, choose a subject and chapter, then set up your assessment. Your existing ATTENRO account and learning tools remain available.</p>
      </div>
-     <div class="welcome-art"><i class="fa-solid fa-book-open"></i></div>
+     <div class="welcome-art"><i class="fa-solid fa-graduation-cap"></i></div>
     </div>
 
-    <div class="section-head">
-     <h2>Learning Categories</h2>
-     <span class="pill">9 Excel Skills</span>
-    </div>
-    <div class="category-grid" id="categoryGrid"></div>
-
-    <div class="section-head"><h2>Choose Your Assessment</h2></div>
-    <div class="mode-grid">
-     <div class="mode-card" onclick="startMixed()">
-      <i class="fa-solid fa-shuffle"></i>
-      <h3>Complete Excel Assessment</h3>
-      <p>10 mixed questions from all 9 Excel categories.</p>
-     </div>
-     <div class="mode-card" onclick="showSection('practical')">
-      <i class="fa-solid fa-table-cells-large"></i>
-      <h3>Practical Skill Lab</h3>
-      <p>Try spreadsheet tasks and check your answers.</p>
-     </div>
+    <div class="academic-stepbar" aria-label="Assessment setup steps">
+     <span class="academic-step active" id="stepBadge1">1 <b>Class</b></span>
+     <span class="academic-step" id="stepBadge2">2 <b>Subject</b></span>
+     <span class="academic-step" id="stepBadge3">3 <b>Chapter</b></span>
+     <span class="academic-step" id="stepBadge4">4 <b>Details</b></span>
     </div>
 
-    <div class="section-head"><h2>Recent Assessments</h2></div>
-    <div class="table-wrap">
-     <table>
-      <thead><tr><th>ASSESSMENT</th><th>SCORE</th><th>LEVEL</th><th>DATE</th></tr></thead>
-      <tbody id="recentRows"><tr><td colspan="4" class="muted">No assessments attempted yet.</td></tr></tbody>
-     </table>
-    </div>
+    <section class="academic-panel" id="academicClassPanel">
+     <div class="section-head"><div><div class="eyebrow">STEP 01</div><h2>Choose your class</h2></div><span class="pill">CBSE · Classes 10–12</span></div>
+     <div class="academic-card-grid">
+      <button class="academic-choice" onclick="academicChooseClass('10')"><span class="academic-icon"><i class="fa-solid fa-book-open"></i></span><strong>Class 10</strong><small>Secondary</small><i class="fa-solid fa-arrow-right"></i></button>
+      <button class="academic-choice" onclick="academicChooseClass('11')"><span class="academic-icon"><i class="fa-solid fa-graduation-cap"></i></span><strong>Class 11</strong><small>Senior Secondary · XI</small><i class="fa-solid fa-arrow-right"></i></button>
+      <button class="academic-choice" onclick="academicChooseClass('12')"><span class="academic-icon"><i class="fa-solid fa-award"></i></span><strong>Class 12</strong><small>Senior Secondary · XII</small><i class="fa-solid fa-arrow-right"></i></button>
+     </div>
+    </section>
+
+    <section class="academic-panel hidden" id="academicStreamPanel">
+     <div class="section-head"><div><div class="eyebrow">STREAM</div><h2>Choose your stream</h2></div><button class="btn btn-outline" onclick="academicBack(1)">Back</button></div>
+     <div class="academic-card-grid academic-stream-grid">
+      <button class="academic-choice" onclick="academicChooseStream('Commerce')"><span class="academic-icon"><i class="fa-solid fa-chart-line"></i></span><strong>Commerce</strong><small>Business, accounts & economics</small><i class="fa-solid fa-arrow-right"></i></button>
+      <button class="academic-choice" onclick="academicChooseStream('Science')"><span class="academic-icon"><i class="fa-solid fa-atom"></i></span><strong>Science</strong><small>Physics, chemistry & more</small><i class="fa-solid fa-arrow-right"></i></button>
+      <button class="academic-choice" onclick="academicChooseStream('Humanities')"><span class="academic-icon"><i class="fa-solid fa-landmark"></i></span><strong>Humanities</strong><small>Social sciences & humanities</small><i class="fa-solid fa-arrow-right"></i></button>
+     </div>
+    </section>
+
+    <section class="academic-panel hidden" id="academicSubjectPanel">
+     <div class="section-head"><div><div class="eyebrow">STEP 02</div><h2>Choose a subject</h2><p class="muted small" id="academicContext"></p></div><button class="btn btn-outline" onclick="academicBack(academicState.class==='10'?1:2)">Back</button></div>
+     <div class="academic-card-grid" id="academicSubjectGrid"></div>
+    </section>
+
+    <section class="academic-panel hidden" id="academicChapterPanel">
+     <div class="section-head"><div><div class="eyebrow">STEP 03</div><h2>Choose a chapter</h2><p class="muted small" id="academicSubjectContext"></p></div><button class="btn btn-outline" onclick="academicBack(academicState.class==='10'?1:2)">Back</button></div>
+     <div class="academic-card-grid" id="academicChapterGrid"></div>
+     <div class="academic-actions"><button class="btn" onclick="academicContinueDetails()">Continue to assessment details <i class="fa-solid fa-arrow-right"></i></button></div>
+    </section>
+
+    <section class="academic-panel hidden" id="academicDetailsPanel">
+     <div class="section-head"><div><div class="eyebrow">STEP 04</div><h2>Assessment details</h2><p class="muted small">Set up the practice session you want to take.</p></div><button class="btn btn-outline" onclick="academicBack(3)">Back</button></div>
+     <div class="academic-details-grid">
+      <label>Assessment title<input id="academicTestTitle" maxlength="70" placeholder="e.g. Chapter revision test"></label>
+      <label>Difficulty<select id="academicDifficulty"><option>Mixed</option><option>Easy</option><option>Moderate</option><option>Challenging</option></select></label>
+      <label>Number of questions<select id="academicQuestionCount"><option>10</option><option>15</option><option>20</option><option>25</option></select></label>
+      <label>Time limit<select id="academicTimeLimit"><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option></select></label>
+     </div>
+     <div class="academic-summary" id="academicSummary"></div>
+     <button class="btn" onclick="academicStartAssessment()">Create assessment <i class="fa-solid fa-arrow-right"></i></button>
+     <p class="academic-note"><i class="fa-solid fa-circle-info"></i> Academic question banks are being prepared. This setup saves your selected class, subject and chapter; it will not launch a test until verified questions are available.</p>
+    </section>
    </div>
-
    <!-- ASSESSMENTS -->
    <div id="section-assessments" class="hidden">
     <div class="eyebrow">ASSESSMENT CENTER</div>
@@ -1283,6 +1329,70 @@ if(supabaseClient){
   }
  });
 }
+
+
+/* CBSE academic selection flow — deliberately separate from the legacy Excel Skill Lab. */
+const academicState={class:null,stream:null,subject:null,chapters:[]};
+const academicSubjects={
+ "10":[
+  ["Mathematics","fa-solid fa-calculator",["Real Numbers","Polynomials","Pair of Linear Equations in Two Variables","Quadratic Equations","Arithmetic Progressions","Triangles","Coordinate Geometry","Introduction to Trigonometry","Some Applications of Trigonometry","Circles","Areas Related to Circles","Surface Areas and Volumes","Statistics","Probability"]],
+  ["Science","fa-solid fa-flask",["Chemical Reactions and Equations","Acids, Bases and Salts","Metals and Non-metals","Carbon and its Compounds","Life Processes","Control and Coordination","How do Organisms Reproduce?","Heredity","Light – Reflection and Refraction","The Human Eye and the Colourful World","Electricity","Magnetic Effects of Electric Current","Our Environment"]],
+  ["Social Science","fa-solid fa-earth-asia",["History","Geography","Political Science","Economics"]],
+  ["English","fa-solid fa-book",["Reading","Writing and Grammar","First Flight","Footprints Without Feet"]],
+  ["Hindi","fa-solid fa-language",["Reading","Writing and Grammar","Literature"]]
+ ],
+ "11":{
+  "Commerce":[["Accountancy","fa-solid fa-calculator",["Introduction to Accounting","Theory Base of Accounting","Recording of Transactions","Bank Reconciliation Statement","Depreciation, Provisions and Reserves","Trial Balance and Rectification of Errors","Financial Statements"]],
+   ["Business Studies","fa-solid fa-briefcase",["Nature and Purpose of Business","Forms of Business Organisations","Private, Public and Global Enterprises","Business Services","Emerging Modes of Business","Social Responsibility of Business","Formation of a Company","Sources of Business Finance","Small Business","Internal Trade","International Business"]],
+   ["Economics","fa-solid fa-chart-line",["Statistics for Economics","Introduction","Collection of Data","Organisation of Data","Presentation of Data","Statistical Tools and Interpretation","Introduction to Microeconomics","Consumer's Equilibrium","Producer Behaviour and Supply","Forms of Market"]],
+   ["English","fa-solid fa-book",["Reading","Writing","Hornbill","Snapshots"]],["Physical Education","fa-solid fa-person-running",["Changing Trends and Careers","Olympic Value Education","Yoga","Physical Education and Sports for CWSN"]]],
+  "Science":[["Physics","fa-solid fa-atom",["Units and Measurements","Motion in a Straight Line","Motion in a Plane","Laws of Motion","Work, Energy and Power","System of Particles and Rotational Motion","Gravitation","Properties of Matter","Thermodynamics","Kinetic Theory","Oscillations","Waves"]],["Chemistry","fa-solid fa-flask",["Some Basic Concepts of Chemistry","Structure of Atom","Classification of Elements","Chemical Bonding","States of Matter","Thermodynamics","Equilibrium","Redox Reactions","Organic Chemistry Basics","Hydrocarbons"]],["Mathematics","fa-solid fa-calculator",["Sets","Relations and Functions","Trigonometric Functions","Complex Numbers","Linear Inequalities","Permutations and Combinations","Binomial Theorem","Sequences and Series","Straight Lines","Conic Sections","Limits and Derivatives","Statistics","Probability"]],["Biology","fa-solid fa-dna",["The Living World","Biological Classification","Plant Kingdom","Animal Kingdom","Morphology of Flowering Plants","Cell: The Unit of Life","Biomolecules","Cell Cycle and Cell Division"]],["English","fa-solid fa-book",["Reading","Writing","Hornbill","Snapshots"]]],
+  "Humanities":[["History","fa-solid fa-landmark",["Writing and City Life","An Empire Across Three Continents","Nomadic Empires","The Three Orders","Changing Cultural Traditions"]],["Political Science","fa-solid fa-scale-balanced",["Constitution","Rights","Election and Representation","Legislature","Executive","Judiciary","Federalism"]],["Geography","fa-solid fa-earth-asia",["Geography as a Discipline","The Origin and Evolution of the Earth","Interior of the Earth","Distribution of Oceans and Continents","Climate"]],["Economics","fa-solid fa-chart-line",["Statistics for Economics","Introduction to Microeconomics","Consumer's Equilibrium","Producer Behaviour and Supply"]],["English","fa-solid fa-book",["Reading","Writing","Hornbill","Snapshots"]]]
+ },
+ "12":{
+  "Commerce":[["Accountancy","fa-solid fa-calculator",["Accounting for Partnership Firms","Change in Profit Sharing Ratio","Admission of a Partner","Retirement and Death of a Partner","Dissolution of Partnership Firm","Accounting for Share Capital","Issue and Redemption of Debentures","Financial Statements of a Company","Analysis of Financial Statements","Cash Flow Statement"]],
+   ["Business Studies","fa-solid fa-briefcase",["Nature and Significance of Management","Principles of Management","Business Environment","Planning","Organising","Staffing","Directing","Controlling","Financial Management","Financial Markets","Marketing Management","Consumer Protection"]],
+   ["Economics","fa-solid fa-chart-line",["National Income and Related Aggregates","Money and Banking","Determination of Income and Employment","Government Budget and the Economy","Balance of Payments","Development Experience","Economic Reforms","Current Challenges Facing Indian Economy"]],
+   ["English","fa-solid fa-book",["Reading","Writing","Flamingo","Vistas"]],["Physical Education","fa-solid fa-person-running",["Management of Sporting Events","Children and Women in Sports","Yoga as Preventive Measure","Physical Education and Sports for CWSN"]]],
+  "Science":[["Physics","fa-solid fa-atom",["Electric Charges and Fields","Electrostatic Potential and Capacitance","Current Electricity","Moving Charges and Magnetism","Magnetism and Matter","Electromagnetic Induction","Alternating Current","Electromagnetic Waves","Ray Optics","Wave Optics","Dual Nature of Radiation and Matter","Atoms","Nuclei","Semiconductor Electronics"]],["Chemistry","fa-solid fa-flask",["Solutions","Electrochemistry","Chemical Kinetics","d- and f-Block Elements","Coordination Compounds","Haloalkanes and Haloarenes","Alcohols, Phenols and Ethers","Aldehydes, Ketones and Carboxylic Acids","Amines","Biomolecules"]],["Mathematics","fa-solid fa-calculator",["Relations and Functions","Inverse Trigonometric Functions","Matrices","Determinants","Continuity and Differentiability","Applications of Derivatives","Integrals","Applications of Integrals","Differential Equations","Vector Algebra","Three Dimensional Geometry","Linear Programming","Probability"]],["Biology","fa-solid fa-dna",["Sexual Reproduction in Flowering Plants","Human Reproduction","Reproductive Health","Principles of Inheritance","Molecular Basis of Inheritance","Evolution","Human Health and Disease","Microbes in Human Welfare","Biotechnology","Organisms and Populations","Ecosystem","Biodiversity"]],["English","fa-solid fa-book",["Reading","Writing","Flamingo","Vistas"]]],
+  "Humanities":[["History","fa-solid fa-landmark",["Bricks, Beads and Bones","Kings, Farmers and Towns","Kinship, Caste and Class","Thinkers, Beliefs and Buildings","Through the Eyes of Travellers","Bhakti-Sufi Traditions","An Imperial Capital: Vijayanagara","Peasants, Zamindars and the State","Colonialism and the Countryside","Rebels and the Raj","Mahatma Gandhi and the Nationalist Movement","Framing the Constitution"]],["Political Science","fa-solid fa-scale-balanced",["The End of Bipolarity","Contemporary Centres of Power","Contemporary South Asia","International Organisations","Security in the Contemporary World","Environment and Natural Resources","Globalisation","Challenges of Nation Building","Era of One-Party Dominance","Politics of Planned Development","India's External Relations","The Crisis of Democratic Order"]],["Geography","fa-solid fa-earth-asia",["Human Geography","The World Population","Human Development","Primary Activities","Secondary Activities","Tertiary and Quaternary Activities","Transport and Communication","International Trade","Resources and Development","Water Resources","Mineral and Energy Resources","Planning and Sustainable Development"]],["Economics","fa-solid fa-chart-line",["National Income and Related Aggregates","Money and Banking","Determination of Income and Employment","Government Budget and the Economy","Balance of Payments","Indian Economy on the Eve of Independence","Indian Economy 1950–1990","Economic Reforms Since 1991"]],["English","fa-solid fa-book",["Reading","Writing","Flamingo","Vistas"]]]
+ }
+};
+function academicSetStep(n){
+ for(let i=1;i<=4;i++){const b=document.getElementById("stepBadge"+i);if(b)b.classList.toggle("active",i===n);}
+}
+function academicShowPanel(id,step){
+ ["academicClassPanel","academicStreamPanel","academicSubjectPanel","academicChapterPanel","academicDetailsPanel"].forEach(x=>document.getElementById(x)?.classList.add("hidden"));
+ document.getElementById(id)?.classList.remove("hidden");academicSetStep(step);
+}
+function academicChooseClass(c){academicState.class=c;academicState.stream=null;academicState.subject=null;academicState.chapters=[];
+ if(c==="10"){academicRenderSubjects();academicShowPanel("academicSubjectPanel",2);}
+ else academicShowPanel("academicStreamPanel",2);
+}
+function academicChooseStream(s){academicState.stream=s;academicRenderSubjects();academicShowPanel("academicSubjectPanel",2);}
+function academicGetSubjects(){return academicState.class==="10"?academicSubjects["10"]:academicSubjects[academicState.class]?.[academicState.stream]||[];}
+function academicRenderSubjects(){
+ const list=academicGetSubjects();document.getElementById("academicContext").textContent="Class "+academicState.class+(academicState.stream?" · "+academicState.stream:"")+" · CBSE";
+ document.getElementById("academicSubjectGrid").innerHTML=list.map((s,i)=>`<button class="academic-choice" onclick="academicChooseSubject(${i})"><span class="academic-icon"><i class="${s[1]}"></i></span><strong>${s[0]}</strong><small>${s[2].length} chapter groups listed</small><i class="fa-solid fa-arrow-right"></i></button>`).join("");
+}
+function academicChooseSubject(i){academicState.subject=academicGetSubjects()[i];academicState.chapters=[];document.getElementById("academicSubjectContext").textContent="Class "+academicState.class+(academicState.stream?" · "+academicState.stream:"")+" · "+academicState.subject[0];
+ document.getElementById("academicChapterGrid").innerHTML=academicState.subject[2].map((c,i)=>`<label class="academic-choice" style="min-height:90px;flex-direction:row;align-items:center"><input type="checkbox" value="${i}" onchange="academicToggleChapter(this)" style="accent-color:var(--blue);width:17px;height:17px"><strong style="font-size:13px">${c}</strong></label>`).join("");
+ academicShowPanel("academicChapterPanel",3);
+}
+function academicToggleChapter(el){const i=Number(el.value),name=academicState.subject[2][i];if(el.checked){if(!academicState.chapters.includes(name))academicState.chapters.push(name);}else academicState.chapters=academicState.chapters.filter(x=>x!==name);}
+function academicBack(step){if(step===1)academicShowPanel("academicClassPanel",1);else if(step===2){if(academicState.class==="10")academicShowPanel("academicClassPanel",1);else academicShowPanel("academicStreamPanel",2);}else academicShowPanel("academicChapterPanel",3);}
+function academicContinueDetails(){if(!academicState.chapters.length){alert("Please select at least one chapter.");return;}
+ document.getElementById("academicSummary").innerHTML=`<strong>Class:</strong> ${academicState.class}<br><strong>Stream:</strong> ${academicState.stream||"General"}<br><strong>Subject:</strong> ${academicState.subject[0]}<br><strong>Chapters:</strong> ${academicState.chapters.join(", ")}`;
+ document.getElementById("academicTestTitle").value=`Class ${academicState.class} ${academicState.subject[0]} practice`;
+ academicShowPanel("academicDetailsPanel",4);
+}
+function academicStartAssessment(){
+ const title=document.getElementById("academicTestTitle").value.trim();if(!title){alert("Please enter an assessment title.");return;}
+ const setup={board:"CBSE",class:academicState.class,stream:academicState.stream,subject:academicState.subject[0],chapters:academicState.chapters,title,difficulty:document.getElementById("academicDifficulty").value,questions:Number(document.getElementById("academicQuestionCount").value),minutes:Number(document.getElementById("academicTimeLimit").value),createdAt:new Date().toISOString()};
+ const key="attenro_academic_assessment_drafts_"+(currentUser?.id||"guest");let saved=[];try{saved=JSON.parse(localStorage.getItem(key)||"[]");}catch(e){}saved.unshift(setup);localStorage.setItem(key,JSON.stringify(saved.slice(0,20)));
+ alert("Assessment setup saved on this device. The academic question bank is not connected yet, so a test has not been started.");
+}
+
 
 /* CATEGORIES */
 const categories=[
