@@ -183,8 +183,8 @@ footer{
 /* DASHBOARD */
 
 .app{
- display:grid;grid-template-columns:240px minmax(0,1fr) 300px;
- min-height:100vh;
+ display:grid;grid-template-columns:var(--att-left,240px) 7px minmax(360px,var(--att-center,1fr)) 7px var(--att-right,300px);
+ min-height:100vh;position:relative;
 }
 .sidebar{
  background:white;padding:27px 18px;
@@ -317,6 +317,19 @@ td{border-top:1px solid #F0F1F5}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--primary)}
 .pending .dot{background:var(--coral)}
 .download{color:var(--blue);font-weight:700;border:0;background:none}
+
+
+/* Excel-like resizing: normal dashboard layout stays unchanged until a divider is dragged */
+.app{--att-left:240px;--att-right:300px;grid-template-columns:var(--att-left) minmax(0,1fr) var(--att-right)}
+.att-col-resizer{position:absolute;top:0;bottom:0;width:24px;z-index:30;cursor:col-resize;touch-action:none;background:transparent;display:flex;align-items:center;justify-content:center;transform:translateX(-50%);outline:none}
+.att-resize-left{left:var(--att-left)}
+.att-resize-right{right:var(--att-right);transform:translateX(50%)}
+.att-col-resizer:after{content:"";width:2px;height:42px;border-radius:5px;background:transparent;transition:all .16s}
+.att-col-resizer:hover:after,.att-col-resizer:focus-visible:after,.att-col-resizer.dragging:after{width:4px;height:70px;background:linear-gradient(#8c6ce8,#df8be8);box-shadow:0 0 13px #a77ce977}
+.att-col-resizer:hover,.att-col-resizer:focus-visible,.att-col-resizer.dragging{background:linear-gradient(90deg,transparent,#8b6be51a,transparent)}
+@media (pointer:coarse){.att-col-resizer{width:30px}.att-col-resizer:after{width:3px;height:34px;background:#a78be855;border:0}}
+@media(max-width:1100px){.app{grid-template-columns:205px minmax(0,1fr)}.right-panel{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.att-resize-left{left:205px}.att-resize-right{display:none}}
+@media(max-width:720px){.app{display:block}.att-col-resizer{display:none}}
 
 /* RIGHT PANEL */
 
@@ -797,6 +810,16 @@ td{border-top:1px solid #F0F1F5}
 @media(max-width:900px){.att-nav{height:70px}.att-nav-note{display:none}.att-hero{grid-template-columns:1fr;padding-top:75px}.att-hero-visual{min-height:400px}.att-hero-copy{max-width:750px}.att-story-grid,.att-scope-grid,.att-promise-grid,.att-faq-grid{grid-template-columns:1fr;gap:45px}.att-values{grid-template-columns:1fr}.att-values-orb{height:300px}.att-problem-cards{grid-template-columns:1fr 1fr}.att-flow{grid-template-columns:1fr 1fr;row-gap:45px}.att-flow-line{display:none}}
 @media(max-width:620px){.att-nav{padding:0 18px}.att-navlinks{gap:12px}.att-navlinks a{font-size:9px}.att-navlinks a:nth-child(2),.att-navlinks a:nth-child(4){display:none}.att-brand{font-size:14px}.att-hero{padding:65px 22px 95px;min-height:auto}.att-hero h1{font-size:clamp(40px,12vw,58px);letter-spacing:-2.5px}.att-hero-visual{min-height:340px;margin-top:5px}.att-glass-panel{min-height:280px;padding:20px}.att-visual-title{font-size:27px;margin:28px 0 20px}.att-orbit{width:300px;height:300px}.orbit-b{width:350px;height:350px}.chip-one{left:-2%;top:7%}.chip-two{right:-2%;bottom:5%}.att-float-chip{font-size:8px;padding:10px}.att-scene{padding:100px 22px 85px}.att-section-index{top:35px;left:22px}.att-home h2{font-size:clamp(34px,10vw,48px);letter-spacing:-1.8px}.att-story-grid{gap:25px}.att-story-copy{padding-left:20px}.att-story-ribbon{margin-top:45px;font-size:7px;letter-spacing:1px}.att-problem-cards{grid-template-columns:1fr}.att-problem-card{min-height:190px}.att-diff-head{display:block}.att-diff-head>p{margin-top:20px}.att-diff-row{grid-template-columns:27px 42px 1fr;gap:12px;padding:19px 0}.att-diff-icon{width:40px;height:40px;font-size:15px}.att-diff-row>b{display:none}.att-flow{grid-template-columns:1fr 1fr;gap:35px 17px;margin-top:50px}.att-flow-icon{width:58px;height:58px;border-radius:18px}.att-flow-step h3{font-size:12px}.att-flow-step p{font-size:10px}.att-class-card{padding:14px}.att-class-card>span{font-size:28px}.att-values-orb{height:260px}.att-orb-ring{width:230px;height:230px}.att-orb-core{width:145px;height:145px}.att-orb-core b{font-size:50px}.att-price-card{padding:22px}.att-final-scene{min-height:550px;padding-top:95px}.att-final-brand{margin-top:65px;flex-wrap:wrap}.att-final-brand small{width:100%;margin:0}.att-footer{flex-wrap:wrap;font-size:8px}}
 @media(prefers-reduced-motion:reduce){.att-home *{animation:none!important;scroll-behavior:auto!important;transition:none!important}.att-reveal{opacity:1;transform:none;filter:none}}
+
+
+/* Button-led exploration and prominent free-access message */
+.att-free-highlight{display:flex;align-items:center;gap:13px;width:max-content;max-width:100%;margin-top:25px;padding:12px 16px;border:1px solid #f0a1ed78;border-radius:15px;background:linear-gradient(105deg,#9b3cbf45,#ffffff0b);box-shadow:0 10px 35px #08031355,inset 0 1px #ffffff25;backdrop-filter:blur(12px)}
+.att-free-spark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,#f1a4ed,#a64bd4);color:#321044;font-size:17px;box-shadow:0 0 22px #e984e866}
+.att-free-highlight div{display:flex;flex-direction:column;gap:4px}.att-free-highlight b{font-size:10px;letter-spacing:1.5px;color:#fff}.att-free-highlight small{font-size:9px;color:#e4d1ef}.att-free-pill{font-size:8px;font-weight:900;letter-spacing:1px;color:#210c31;background:#f2a5ed;border-radius:30px;padding:6px 9px;margin-left:8px}
+.att-explore-label{margin-top:27px;margin-bottom:11px;font-size:8px;letter-spacing:2px;font-weight:800;color:#d6b6e8}
+.att-explore-buttons{display:flex;flex-wrap:wrap;gap:8px;max-width:580px}.att-explore-buttons button{display:flex;align-items:center;gap:10px;border:1px solid #ffffff35;border-radius:30px;padding:11px 14px;background:#241139b8;color:#f7eaff;font-size:10px;font-weight:700;backdrop-filter:blur(10px);transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}.att-explore-buttons button i{font-size:9px;color:#f0a0ec;transition:transform .25s}.att-explore-buttons button:hover{transform:translateY(-3px);border-color:#f0a0ec;background:#71309a80;box-shadow:0 8px 24px #b54dc544}.att-explore-buttons button:hover i{transform:translateY(3px)}
+.att-navlinks a.is-current{color:#ffb5f5;position:relative}.att-navlinks a.is-current:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;border-radius:3px;background:linear-gradient(90deg,#e77ee7,#9f65ef);box-shadow:0 0 10px #e77ee7}
+@media(max-width:620px){.att-free-highlight{padding:10px 12px;gap:9px}.att-free-highlight small{font-size:8px}.att-explore-buttons{gap:7px}.att-explore-buttons button{font-size:9px;padding:10px 12px}}
 
 </style>
 <style>
@@ -1344,8 +1367,16 @@ button,a,.card,.academic-choice,.faq-item{transition:background-color .25s,borde
    <div class="att-kicker"><span class="att-kicker-dot"></span> A clearer way to prepare</div>
    <h1>Test what you know.<br><em>Discover what’s next.</em></h1>
    <p>ATTENRO brings learning, practice and progress into one focused space — so you can move forward with clarity, one chapter at a time.</p>
-   <div class="att-hero-tags"><span>Classes 10–12</span><span>CBSE-focused</span><span>Free to use</span></div>
-   <div class="att-scroll-cue"><span class="att-scroll-wheel"></span><span>SCROLL TO EXPLORE</span><i class="fa-solid fa-arrow-down"></i></div>
+   <div class="att-hero-tags"><span>Classes 10–12</span><span>CBSE-focused</span><span>Student-first</span></div>
+   <div class="att-free-highlight"><span class="att-free-spark">✦</span><div><b>100% FREE TO USE</b><small>No subscription. No payment to get started.</small></div><span class="att-free-pill">FREE</span></div>
+   <div class="att-explore-label">CHOOSE WHAT YOU WANT TO EXPLORE</div>
+   <div class="att-explore-buttons">
+    <button type="button" onclick="attGoTo('attStory')">Our Story <i class="fa-solid fa-arrow-down"></i></button>
+    <button type="button" onclick="attGoTo('attDifference')">Why ATTENRO <i class="fa-solid fa-arrow-down"></i></button>
+    <button type="button" onclick="attGoTo('attHow')">How it works <i class="fa-solid fa-arrow-down"></i></button>
+    <button type="button" onclick="attGoTo('attScope')">Classes & Subjects <i class="fa-solid fa-arrow-down"></i></button>
+    <button type="button" onclick="attGoTo('attPromise')">Free promise <i class="fa-solid fa-arrow-down"></i></button>
+   </div>
   </div>
   <div class="att-hero-visual" aria-label="Abstract learning progress illustration">
    <div class="att-orbit orbit-a"></div><div class="att-orbit orbit-b"></div>
@@ -1424,8 +1455,8 @@ button,a,.card,.academic-choice,.faq-item{transition:background-color .25s,borde
  <section class="att-scene att-promise" id="attPromise">
   <div class="att-section-index">07 — ACCESS & THE FUTURE</div>
   <div class="att-promise-grid">
-   <div><p class="att-overline">OUR PROMISE TODAY</p><h2>Free to begin.<br><em>Easy to access.</em></h2><p>ATTENRO is free to use right now. We want students to explore the learning experience without a payment barrier.</p></div>
-   <div class="att-price-card"><div class="att-price-top"><span>RIGHT NOW</span><i class="fa-solid fa-unlock-keyhole"></i></div><strong>₹0</strong><h3>Free access</h3><p>Explore the available learning and assessment features without paying.</p><div class="att-price-divider"></div><span class="att-future-label">IF PAID FEATURES ARRIVE IN FUTURE</span><h3>Fair and reasonable pricing</h3><p>If running and improving the platform requires paid plans later, we aim to keep pricing affordable and explain clearly what is included. No surprise charges.</p></div>
+   <div><p class="att-overline">OUR PROMISE TODAY</p><h2>100% FREE.<br><em>Not a trial. Not a demo.</em></h2><p>ATTENRO is free to use right now. We want students to explore the learning experience without a payment barrier.</p></div>
+   <div class="att-price-card"><div class="att-price-top"><span>RIGHT NOW · FREE FOR EVERYONE</span><i class="fa-solid fa-unlock-keyhole"></i></div><strong>₹0</strong><h3>Free access</h3><p>Explore the available learning and assessment features without paying.</p><div class="att-price-divider"></div><span class="att-future-label">IF PAID FEATURES ARRIVE IN FUTURE</span><h3>Fair and reasonable pricing</h3><p>If running and improving the platform requires paid plans later, we aim to keep pricing affordable and explain clearly what is included. No surprise charges.</p></div>
   </div>
  </section>
 
@@ -1517,6 +1548,7 @@ button,a,.card,.academic-choice,.faq-item{transition:background-color .25s,borde
    </div>
   </aside>
 
+  <div class="att-col-resizer att-resize-left" role="separator" aria-orientation="vertical" aria-label="Resize navigation panel" tabindex="0" title="Drag to resize · double-click to reset"></div>
   <main class="workspace">
    <div class="topbar">
     <div style="display:flex;align-items:center;gap:12px;width:100%">
@@ -1651,6 +1683,7 @@ button,a,.card,.academic-choice,.faq-item{transition:background-color .25s,borde
 
   </main>
 
+  <div class="att-col-resizer att-resize-right" role="separator" aria-orientation="vertical" aria-label="Resize planner panel" tabindex="0" title="Drag to resize · double-click to reset"></div>
   <!-- RIGHT PANEL -->
   <aside class="right-panel">
    <div class="profile">
@@ -2293,7 +2326,11 @@ document.addEventListener('DOMContentLoaded', function(){
 
 
 <script>
-/* Scroll-led reveal choreography: compositor-friendly transforms, no forced frame-rate claims. */
+/* Button-led section navigation plus scroll reveals. */
+function attGoTo(id){
+ const target=document.getElementById(id);
+ if(target) target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}
 (function(){
  const root=document.getElementById('homePage');
  if(!root)return;
@@ -2314,6 +2351,53 @@ document.addEventListener('DOMContentLoaded', function(){
   const target=document.querySelector(a.getAttribute('href'));
   if(target){e.preventDefault();target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
  }));
+ const navLinks=[...root.querySelectorAll('.att-navlinks a')];
+ const navTargets=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ if('IntersectionObserver' in window){
+  const navObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting) navLinks.forEach(a=>a.classList.toggle('is-current',a.getAttribute('href')==='#'+entry.target.id));
+  }),{rootMargin:'-25% 0px -60% 0px',threshold:0});
+  navTargets.forEach(section=>navObserver.observe(section));
+ }
+})();
+</script>
+
+
+<script>
+/* Optional Excel-style panel resizing; untouched default layout remains the original 240/1fr/300 */
+(function(){
+ const app=document.querySelector('#dashboardPage .app');
+ if(!app)return;
+ const left=app.querySelector('.att-resize-left'),right=app.querySelector('.att-resize-right');
+ const key='attenro_dashboard_column_widths_v1';
+ const defaults={left:240,right:300};
+ let saved={...defaults};
+ try{saved={...defaults,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}
+ function clamp(){saved.left=Math.max(180,Math.min(420,Number(saved.left)||defaults.left));saved.right=Math.max(220,Math.min(480,Number(saved.right)||defaults.right))}
+ function apply(){
+  clamp();
+  const compact=window.innerWidth<=1100;
+  app.style.setProperty('--att-left',(compact?205:saved.left)+'px');
+  app.style.setProperty('--att-right',saved.right+'px');
+  app.style.gridTemplateColumns=compact?'205px minmax(0,1fr)':'var(--att-left) minmax(0,1fr) var(--att-right)';
+  if(left)left.style.display=compact||window.innerWidth<=720?'none':'flex';
+  if(right)right.style.display=compact||window.innerWidth<=720?'none':'flex';
+ }
+ function persist(){try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}}
+ function setup(handle,side){
+  if(!handle)return;
+  handle.addEventListener('pointerdown',e=>{
+   if(window.innerWidth<=1100)return;
+   e.preventDefault();handle.setPointerCapture(e.pointerId);handle.classList.add('dragging');
+   const startX=e.clientX,start=side==='left'?saved.left:saved.right;
+   const move=ev=>{const delta=ev.clientX-startX;if(side==='left')saved.left=start+delta;else saved.right=start-delta;apply()};
+   const stop=()=>{handle.classList.remove('dragging');persist();handle.removeEventListener('pointermove',move);handle.removeEventListener('pointerup',stop);handle.removeEventListener('pointercancel',stop)};
+   handle.addEventListener('pointermove',move);handle.addEventListener('pointerup',stop);handle.addEventListener('pointercancel',stop);
+  });
+  handle.addEventListener('dblclick',()=>{saved[side]=defaults[side];apply();persist()});
+  handle.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const n=e.shiftKey?30:10;if(side==='left')saved.left+=e.key==='ArrowRight'?n:-n;else saved.right+=e.key==='ArrowLeft'?n:-n;apply();persist()});
+ }
+ setup(left,'left');setup(right,'right');apply();window.addEventListener('resize',apply);
 })();
 </script>
 
