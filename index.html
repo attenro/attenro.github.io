@@ -483,7 +483,7 @@ td{border-top:1px solid #F0F1F5}
 }
 .notice{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
 
-/* PRACTICAL SPREADSHEET QUESTION + WORKSPACE */
+/* REMOVED LEGACY PRACTICAL MODULE */
 .practical-prompt{margin:22px 0;padding:22px 24px;border:1px solid #DCE4F2;border-radius:20px;background:linear-gradient(120deg,#F3F6FC,#FBF1F2);}
 .practical-prompt .task-kicker{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#39589E;text-transform:uppercase}
 .practical-prompt p{font-size:14px;line-height:1.8;margin:10px 0 16px;color:#39445E}
@@ -821,7 +821,6 @@ td{border-top:1px solid #F0F1F5}
    <div class="nav-label">WORKSPACE</div>
    <button class="menu active" onclick="showSection('dashboard',this)"><i class="fa-solid fa-house"></i> Subjects & Classes</button>
    <button class="menu" onclick="showSection('dashboard',this)"><i class="fa-solid fa-clipboard-check"></i> Assessment Setup</button>
-   <button class="menu" onclick="showSection('practical',this)"><i class="fa-solid fa-table-cells"></i> Skill Lab</button>
    <button class="menu" onclick="showSection('profile',this)"><i class="fa-solid fa-chart-line"></i> My Skill Profile</button>
 
    <div class="nav-label">ADMINISTRATION</div>
@@ -846,7 +845,7 @@ td{border-top:1px solid #F0F1F5}
      <button class="mobile-menu" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
      <div class="search">
       <div class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
-      <input id="searchInput" placeholder="Search skills, assessments..." oninput="searchCategories()">
+      <input id="searchInput" placeholder="Search subjects and chapters..." oninput="searchCategories()">
      </div>
     </div>
     <div class="date" id="currentDate"></div>
@@ -910,55 +909,8 @@ td{border-top:1px solid #F0F1F5}
      </div>
      <div class="academic-summary" id="academicSummary"></div>
      <button class="btn" onclick="academicStartAssessment()">Create assessment <i class="fa-solid fa-arrow-right"></i></button>
-     <p class="academic-note"><i class="fa-solid fa-circle-info"></i> Academic question banks are being prepared. This setup saves your selected class, subject and chapter; it will not launch a test until verified questions are available.</p>
+     <p class="academic-note"><i class="fa-solid fa-circle-info"></i> CBSE 2026–27 class, stream, subject and chapter catalogue is included. The complete chapter-wise verified question bank is not yet populated; this version saves assessment setup but does not invent questions or start an empty test.</p>
     </section>
-   </div>
-   <!-- ASSESSMENTS -->
-   <div id="section-assessments" class="hidden">
-    <div class="eyebrow">ASSESSMENT CENTER</div>
-    <h1 style="font-size:25px;margin:12px 0">Choose your skill test</h1>
-    <p class="muted small">Each category contains 10 questions. You can also take a mixed assessment.</p>
-    <div class="section-head"><h2>Excel Categories</h2></div>
-    <div class="category-grid" id="assessmentGrid"></div>
-    <div class="mode-card" style="margin-top:18px" onclick="startMixed()">
-     <h3><i class="fa-solid fa-shuffle"></i> Complete mixed assessment</h3>
-     <p>10 questions selected across all Excel categories.</p>
-    </div>
-   </div>
-
-   <!-- PRACTICAL -->
-   <div id="section-practical" class="hidden">
-    <div class="eyebrow">PRACTICAL SKILL LAB</div>
-    <h1 style="font-size:25px;margin:12px 0">Work with a spreadsheet</h1>
-    <p class="muted small">Use the table and enter the correct results in the answer boxes.</p>
-
-    <div class="card" style="padding:20px;margin-top:20px">
-     <h3 style="font-size:15px">Task 1 — Calculate Total Sales</h3>
-     <div class="sheet">
-      <table>
-       <thead><tr><th>Product</th><th>Quantity</th><th>Price</th><th>Total</th></tr></thead>
-       <tbody>
-        <tr><td>Notebook</td><td>5</td><td>40</td><td>200</td></tr>
-        <tr><td>Pen</td><td>10</td><td>10</td><td>100</td></tr>
-        <tr><td>Bag</td><td>2</td><td>500</td><td>1000</td></tr>
-       </tbody>
-      </table>
-     </div>
-     <div class="task">Find the grand total of all three products. You can calculate using a calculator or Excel.</div>
-     <input class="field" id="task1" type="number" placeholder="Enter grand total">
-     <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
-     <h3 style="font-size:15px">Task 2 — Calculate Average Marks</h3>
-     <div class="sheet">
-      <table>
-       <thead><tr><th>Student</th><th>Marks</th></tr></thead>
-       <tbody><tr><td>Rahul</td><td>65</td></tr><tr><td>Priya</td><td>32</td></tr><tr><td>Aman</td><td>48</td></tr></tbody>
-      </table>
-     </div>
-     <div class="task">Calculate the average marks of all three students.</div>
-     <input class="field" id="task2" type="number" step="0.01" placeholder="Enter average marks">
-     <button class="btn" onclick="checkPractical()">Check My Work</button>
-     <div id="practicalResult" class="notice"></div>
-    </div>
    </div>
 
    <!-- PROFILE -->
@@ -1000,9 +952,9 @@ td{border-top:1px solid #F0F1F5}
     <div class="eyebrow">STAY CONSISTENT</div>
     <h1 style="font-size:25px;margin:12px 0">Practice Reminders</h1>
     <div class="card" style="padding:20px;margin-top:20px">
-     <div class="reminder"><div class="reminder-icon"><i class="fa-solid fa-bell"></i></div><div><h4>Excel Practice</h4><p>Continue your learning journey.</p></div></div>
-     <div class="reminder"><div class="reminder-icon"><i class="fa-solid fa-clipboard-check"></i></div><div><h4>Take a Mixed Assessment</h4><p>Check your overall understanding.</p></div></div>
-     <div class="reminder"><div class="reminder-icon"><i class="fa-solid fa-table-cells"></i></div><div><h4>Skill Lab</h4><p>Try a practical spreadsheet task.</p></div></div>
+     <div class="reminder"><div class="reminder-icon"><i class="fa-solid fa-bell"></i></div><div><h4>Study Practice</h4><p>Continue your learning journey.</p></div></div>
+     <div class="reminder"><div class="reminder-icon"><i class="fa-solid fa-clipboard-check"></i></div><div><h4>Choose a Subject</h4><p>Check your overall understanding.</p></div></div>
+     <div class="reminder"><div class="reminder-icon"><i class="fa-solid fa-book-open"></i></div><div><h4>Chapter Practice</h4><p>Choose a chapter and prepare an assessment.</p></div></div>
     </div>
    </div>
 
@@ -1042,42 +994,8 @@ td{border-top:1px solid #F0F1F5}
  </div>
 </section>
 
-<!-- PERSONALIZED ASSESSMENT SETUP -->
-<div class="overlay" id="setupOverlay" aria-modal="true" role="dialog" aria-labelledby="setupTitle">
- <div class="modal setup-modal">
-  <div class="setup-intro">
-   <div><div class="eyebrow">YOUR PERSONAL LEARNING PLAN</div><h2 id="setupTitle">Let's set up your assessment</h2><p class="muted small">A few details help ATTENRO organise your practice.</p></div>
-   <button class="close" onclick="closeSetup()" aria-label="Close setup"><i class="fa-solid fa-xmark"></i></button>
-  </div>
-  <div class="setup-grid">
-   <div class="setup-field"><label for="setupName">YOUR NAME</label><input id="setupName" type="text" maxlength="70" placeholder="Enter your name" autocomplete="name" required></div>
-   <div class="setup-field"><label for="setupRole">I AM A</label><select id="setupRole"><option value="Student">Student</option><option value="College student">College / University student</option><option value="Working professional">Working professional</option><option value="Job seeker">Job seeker</option><option value="Independent learner">Independent learner</option><option value="Other">Other</option></select></div>
-   <div class="setup-field"><label for="setupPurpose">MY PURPOSE</label><select id="setupPurpose"><option value="Personal practice">Personal practice</option><option value="School learning">School learning</option><option value="College coursework">College coursework</option><option value="Job preparation">Job preparation</option><option value="Internship preparation">Internship preparation</option><option value="Professional development">Professional development</option></select></div>
-   <div class="setup-field"><label for="setupGoal">MY LEARNING GOAL</label><select id="setupGoal"><option value="Build strong basics">Build strong basics</option><option value="Improve practical skills">Improve practical skills</option><option value="Prepare for an exam">Prepare for an exam</option><option value="Prepare for work">Prepare for work</option><option value="Check my current level">Check my current level</option></select></div>
-  </div>
-  <div style="margin-top:20px"><div class="setup-field"><label>CHOOSE YOUR CURRENT LEVEL</label>
-   <div class="choice-group" role="group" aria-label="Choose difficulty level">
-    <button type="button" class="choice-card selected" data-level="Beginner" onclick="selectSetupLevel('Beginner',this)"><strong>Beginner</strong><span>I'm starting out or need to revise the basics.</span></button>
-    <button type="button" class="choice-card" data-level="Intermediate" onclick="selectSetupLevel('Intermediate',this)"><strong>Intermediate</strong><span>I know the basics and can apply them.</span></button>
-    <button type="button" class="choice-card" data-level="Advanced" onclick="selectSetupLevel('Advanced',this)"><strong>Advanced</strong><span>I'm comfortable with complex tasks.</span></button>
-   </div>
-  </div></div>
-  <div class="setup-note"><i class="fa-solid fa-circle-info"></i> Your name and learning preferences are saved in this browser for convenience. You can change your choices before each assessment.</div>
-  <div class="setup-actions"><button class="btn btn-outline" onclick="closeSetup()">Cancel</button><button class="btn" onclick="confirmAssessmentSetup()">Continue to assessment <i class="fa-solid fa-arrow-right"></i></button></div>
- </div>
-</div>
-
 
 <!-- ATTENRO LOADING TRANSITION -->
-<div id="assessmentLoader" aria-live="polite" aria-label="Preparing your assessment">
- <div class="loader-content">
-  <div class="loader-mark" aria-hidden="true">A</div>
-  <div class="loader-brand">ATTENRO</div>
-  <div class="loader-tagline">Your next skill starts here.</div>
-  <div class="loader-track" aria-hidden="true"><span></span></div>
-  <div class="loader-caption">Preparing your assessment</div>
- </div>
-</div>
 
 <!-- TEST MODAL -->
 <div class="overlay" id="testOverlay">
@@ -1085,7 +1003,7 @@ td{border-top:1px solid #F0F1F5}
   <div class="modal-head">
    <div>
     <div class="eyebrow">SKILL ASSESSMENT</div>
-    <h2 id="testTitle" style="font-size:20px;margin-top:8px">Excel Assessment</h2>
+    <h2 id="testTitle" style="font-size:20px;margin-top:8px">Academic Assessment</h2>
    </div>
    <button class="close" onclick="closeTest()" aria-label="Close assessment"><i class="fa-solid fa-xmark"></i></button>
   </div>
@@ -1100,16 +1018,6 @@ td{border-top:1px solid #F0F1F5}
  </div>
 </div>
 
-<!-- EXCEL PRACTICE WORKSPACE -->
-<div class="sheet-workspace" id="sheetWorkspace" aria-modal="true" role="dialog" aria-labelledby="sheetTitle">
- <div class="sheet-window">
-  <div class="sheet-top"><div><div class="eyebrow">ATTENRO SKILL LAB · EXCEL PRACTICE</div><h3 id="sheetTitle">Solve it in the spreadsheet</h3><p class="sheet-sub" id="sheetSubtitle">Enter your answer in the highlighted cell. It will be evaluated with your final results.</p></div><button class="close" onclick="closeSheetWorkspace()" aria-label="Close spreadsheet"><i class="fa-solid fa-xmark"></i></button></div>
-  <div class="sheet-toolbar"><span class="sheet-name" id="sheetCellName">E2</span><span style="font-weight:800;color:#7D879B">fx</span><input class="sheet-formula" id="sheetFormula" aria-label="Formula bar" placeholder="Type a formula, e.g. =SUM(B2:B4)" oninput="syncSheetTarget(this.value)"></div>
-  <div class="sheet-grid-wrap"><table class="sheet-grid" id="practiceSheet"></table></div>
-  <div class="sheet-instructions" id="sheetInstructions"></div>
-  <div class="sheet-actions"><span class="sheet-feedback" id="sheetFeedback">Tip: Start formulas with =</span><div style="display:flex;gap:9px"><button class="btn btn-outline" onclick="resetSheetWorkspace()">Reset</button><button class="btn" onclick="saveSheetAnswer()">Save answer & return <i class="fa-solid fa-check"></i></button></div></div>
- </div>
-</div>
 
 <script>
 /* SUPABASE CONFIGURATION */
@@ -1331,7 +1239,7 @@ if(supabaseClient){
 }
 
 
-/* CBSE academic selection flow — deliberately separate from the legacy Excel Skill Lab. */
+/* CBSE academic selection flow. */
 const academicState={class:null,stream:null,subject:null,chapters:[]};
 const academicSubjects={
  "10":[
@@ -1394,587 +1302,15 @@ function academicStartAssessment(){
 }
 
 
-/* CATEGORIES */
-const categories=[
- ["Excel Basics","fa-solid fa-file-excel"],
- ["Formatting & Data Entry","fa-solid fa-pen-to-square"],
- ["Formulas & Functions","fa-solid fa-calculator"],
- ["Logical Functions","fa-solid fa-code-branch"],
- ["Sorting & Filtering","fa-solid fa-filter"],
- ["Data Validation","fa-solid fa-list-check"],
- ["Conditional Formatting","fa-solid fa-palette"],
- ["Charts & Visualization","fa-solid fa-chart-column"],
- ["Pivot Tables & Analysis","fa-solid fa-table"]
-];
-
-function renderCategories(){
- const html=categories.map((c,i)=>`
- <div class="category" data-name="${c[0].toLowerCase()}" onclick="startCategory(${i})">
-  <i class="${c[1]}"></i>
-  <h3>${c[0]}</h3>
-  <p>10 questions · Excel</p>
-  <i class="fa-solid fa-arrow-right arrow"></i>
- </div>`).join("");
- document.getElementById("categoryGrid").innerHTML=html;
- document.getElementById("assessmentGrid").innerHTML=html;
-}
-
-// Lightweight native tilt-card interaction for dynamically rendered skill/topic cards.
-// Kept in vanilla JS so the existing single-file site needs no React or build step.
-(function initAttenroTiltCards(){
- if(window.__attenroTiltCardsReady)return;
- window.__attenroTiltCardsReady=true;
- const finePointer=window.matchMedia("(hover: hover) and (pointer: fine)");
- const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
- if(!finePointer.matches || reducedMotion.matches)return;
-
- document.addEventListener("pointermove",event=>{
-  const card=event.target.closest(".category");
-  if(!card)return;
-  const rect=card.getBoundingClientRect();
-  const x=(event.clientX-rect.left)/rect.width;
-  const y=(event.clientY-rect.top)/rect.height;
-  const rotateY=(x-.5)*12;
-  const rotateX=(.5-y)*10;
-  card.style.setProperty("--tilt-x",rotateX.toFixed(2)+"deg");
-  card.style.setProperty("--tilt-y",rotateY.toFixed(2)+"deg");
-  card.style.setProperty("--shine-x",(x*100).toFixed(1)+"%");
-  card.style.setProperty("--shine-y",(y*100).toFixed(1)+"%");
-  card.classList.add("is-tilting");
- },{passive:true});
-
- document.addEventListener("pointerout",event=>{
-  const card=event.target.closest(".category");
-  if(!card || card.contains(event.relatedTarget))return;
-  card.style.setProperty("--tilt-x","0deg");
-  card.style.setProperty("--tilt-y","0deg");
-  card.style.setProperty("--shine-x","50%");
-  card.style.setProperty("--shine-y","50%");
-  card.classList.remove("is-tilting");
- },{passive:true});
-})();
-function searchCategories(){
- const value=document.getElementById("searchInput").value.toLowerCase();
- document.querySelectorAll(".category").forEach(c=>{
-  c.style.display=c.dataset.name.includes(value)?"":"none";
- });
-}
-
-/* QUESTION BANK */
-const questionBank=[
-[
-["Which symbol starts an Excel formula?",["#","=","@","&"],1],
-["Which function adds numbers?",["COUNT","SUM","MAX","IF"],1],
-["What is a cell?",["A row","A column","Intersection of row and column","A workbook"],2],
-["What is the default file extension of modern Excel?",[".docx",".xlsx",".pptx",".txt"],1],
-["Which key edits the active cell?",["F2","F5","F7","F12"],0],
-["A workbook contains?",["Worksheets","Only charts","Only formulas","Only rows"],0],
-["Which is a column label?",["12","B","Sheet1","A1"],1],
-["Which is a cell address?",["AB","10","B5","Row"],2],
-["Which shortcut saves a workbook?",["Ctrl+P","Ctrl+S","Ctrl+X","Ctrl+Z"],1],
-["How are rows identified?",["Letters","Numbers","Colours","Symbols"],1]
-],
-[
-["Which option changes cell background?",["Font Color","Fill Color","Wrap Text","Sort"],1],
-["What does Merge & Center do?",["Deletes cells","Combines selected cells","Adds numbers","Filters data"],1],
-["Which format displays ₹?",["Currency","Date","Text","Percentage"],0],
-["What does Wrap Text do?",["Hides text","Displays text on multiple lines","Deletes text","Sorts text"],1],
-["Which alignment places text in the middle?",["Left","Right","Center","Top"],2],
-["What does Format Painter copy?",["Cell formatting","Only values","Only formulas","Comments"],0],
-["Which format shows 0.5 as 50%?",["Date","Percentage","General","Text"],1],
-["Which command adjusts column width automatically?",["AutoFit","Freeze","Merge","Filter"],0],
-["What does Ctrl+B do?",["Italic","Underline","Bold","Save"],2],
-["Which is a valid date format?",["12/09/2026","ABC","=SUM","### only"],0]
-],
-[
-["Which function adds values?",["SUM","MIN","LEFT","NOW"],0],
-["Which function finds average?",["COUNT","AVERAGE","MAX","IF"],1],
-["Which function finds the largest value?",["MIN","MAX","SUM","LEN"],1],
-["Which function counts numeric cells?",["COUNT","COUNTA","SUM","ROUND"],0],
-["Which function returns today's date?",["NOWTEXT","TODAY","DATEVALUE","DAY"],1],
-["Which function rounds a number?",["ROUND","COUNT","LEFT","IF"],0],
-["Which function joins text?",["CONCAT","MAX","SUM","MIN"],0],
-["Which function finds the smallest value?",["MAX","MIN","AVERAGE","COUNT"],1],
-["Which function counts non-empty cells?",["COUNT","COUNTA","SUM","ABS"],1],
-["What does A1:A5 represent?",["One cell","A range of cells","A worksheet","A chart"],1]
-],
-[
-["What does IF function do?",["Tests a condition","Adds cells","Sorts rows","Makes a chart"],0],
-["What does AND return when all conditions are true?",["FALSE","TRUE","0 always","Error"],1],
-["What does OR return if at least one condition is true?",["TRUE","FALSE","Blank","Error"],0],
-["Which function checks a condition?",["IF","SUM","MAX","LEFT"],0],
-["What is the output of IF(5>3,\"Yes\",\"No\")?",["No","Yes","5","Error"],1],
-["Which function handles multiple conditions?",["IFS","SUM","MIN","NOW"],0],
-["What does NOT do?",["Reverses logical value","Adds numbers","Counts cells","Sorts values"],0],
-["AND requires?",["All conditions true","Any one condition true","No conditions","Text only"],0],
-["OR requires?",["All false","At least one true","All numbers","A chart"],1],
-["What is TRUE represented as in Excel?",["1","2","10","-1 only"],0]
-],
-[
-["Which command arranges data in order?",["Sort","Merge","Wrap","Format"],0],
-["Which feature shows selected records?",["Filter","Fill","Print","Freeze"],0],
-["Which order is A to Z?",["Descending","Ascending","Random","Custom only"],1],
-["Filter is used to?",["Display matching data","Delete workbook","Create formula","Change font"],0],
-["Which option sorts numbers smallest to largest?",["Largest to Smallest","Smallest to Largest","Z to A","Newest first"],1],
-["Can Excel sort by multiple columns?",["Yes","No","Only two rows","Only text"],0],
-["What does Clear Filter do?",["Restores all records","Deletes data","Deletes sheet","Changes font"],0],
-["Which feature keeps headings visible while scrolling?",["Freeze Panes","Sort","Filter","Merge"],0],
-["What does a filter arrow indicate?",["Filter options","A formula error","A comment","A chart"],0],
-["Sorting dates oldest to newest is?",["Ascending","Descending","Random","Invalid"],0]
-],
-[
-["Data Validation is used to?",["Restrict cell input","Create charts","Delete rows","Change font"],0],
-["Which validation creates a dropdown?",["List","Decimal only","Date only","Text only"],0],
-["Can validation restrict numbers?",["Yes","No","Only text","Only dates"],0],
-["Which tab contains Data Validation?",["Data","Insert","View","Review"],0],
-["Can you set a date range?",["Yes","No","Only with charts","Only with macros"],0],
-["Input Message helps by?",["Showing instructions","Deleting values","Sorting data","Adding formulas"],0],
-["Error Alert appears when?",["Invalid data is entered","Workbook opens","A chart is made","A row is hidden"],0],
-["Can validation allow whole numbers?",["Yes","No","Only text","Only formulas"],0],
-["A dropdown list can use?",["Source values","Pictures only","Charts only","Comments"],0],
-["Can validation be removed later?",["Yes","No","Never","Only by reinstalling"],0]
-],
-[
-["Conditional Formatting changes format based on?",["Rules or conditions","File name","Printer","Sheet colour only"],0],
-["Which rule highlights values above a limit?",["Greater Than","Merge","Wrap","Freeze"],0],
-["Data Bars visually represent?",["Relative values","Dates only","Text length only","Formulas only"],0],
-["Colour Scales show?",["Value ranges using colours","Only borders","Only fonts","Only dates"],0],
-["Icon Sets display?",["Symbols based on rules","Only formulas","Only text","Only images"],0],
-["Can duplicate values be highlighted?",["Yes","No","Only in charts","Only with macros"],0],
-["Conditional formatting can use formulas?",["Yes","No","Never","Only in Word"],0],
-["What happens when a rule is met?",["Selected formatting is applied","Workbook closes","Data is deleted","Nothing always"],0],
-["Can rules be edited?",["Yes","No","Never","Only after printing"],0],
-["Where is Conditional Formatting?",["Home tab","File tab only","View tab only","Help tab"],0]
-],
-[
-["Which chart is suitable for trends over time?",["Line","Pie","Doughnut","Radar"],0],
-["Which chart compares categories?",["Column","Stock only","Surface only","Map only"],0],
-["Which chart shows parts of a whole?",["Pie","Line","Scatter","Area only"],0],
-["What is a chart legend?",["Identifies data series","Deletes data","Changes formulas","Sorts rows"],0],
-["What is the horizontal chart axis often called?",["Category axis","Formula bar","Status bar","Name box"],0],
-["Can charts be based on cell ranges?",["Yes","No","Only text","Only blank cells"],0],
-["Which chart is useful for correlation?",["Scatter","Pie","Doughnut","Radar"],0],
-["What does a chart title describe?",["The chart's subject","The file size","The sheet name only","The formula"],0],
-["Can you change chart colours?",["Yes","No","Only in PDF","Never"],0],
-["Which tab helps insert charts?",["Insert","Review","Data only","Help"],0]
-],
-[
-["A Pivot Table is used to?",["Summarize data","Draw pictures","Write emails","Format paragraphs"],0],
-["Which area holds numeric calculations?",["Values","Filters only","Rows only","Columns only"],0],
-["What can be placed in Rows area?",["Categories","Only pictures","Only formulas","Nothing"],0],
-["Can Pivot Tables group data?",["Yes","No","Never","Only text"],0],
-["What does Refresh do?",["Updates Pivot Table data","Deletes workbook","Changes font","Prints sheet"],0],
-["Can Pivot Tables count records?",["Yes","No","Only sum","Only average"],0],
-["Which feature filters Pivot Table results?",["Filters","WordArt","Mail Merge","Track Changes"],0],
-["Can Pivot Tables summarize sales by product?",["Yes","No","Only by colour","Only by date"],0],
-["What is a slicer?",["Visual filter control","A formula","A chart title","A worksheet"],0],
-["Pivot Tables work best with?",["Structured tabular data","Random shapes","Only pictures","Blank sheets"],0]
-]
-];
-
-
-const extraQuestionBank=[
-[
-["Which command inserts a new worksheet?",["Home","Plus (+) beside sheet tabs","Save As","Format Painter"],1],
-["What does Ctrl+Z do?",["Undo","Redo","Save","Print"],0],
-["Which part identifies a worksheet cell?",["Cell address","File name","Chart title","Ribbon tab"],0],
-["What is the intersection of column C and row 7?",["C7","7C","C:7","Row C"],0],
-["Which view is useful for checking printed pages?",["Page Break Preview","Formula View","Data Form","Outline only"],0]
-],
-[
-["Which tool copies formatting from one cell to another?",["Format Painter","AutoSum","Filter","Find"],0],
-["Which number format displays 0.25 as 25%?",["Percentage","Currency","Date","Text"],0],
-["What does Increase Indent do?",["Moves content inward","Adds a column","Changes formula","Sorts cells"],0],
-["Which command makes long text visible on multiple lines?",["Wrap Text","Merge Cells","Freeze Panes","Flash Fill"],0],
-["Which feature applies a preset visual style to a table?",["Format as Table","Goal Seek","Name Manager","Subtotal"],0]
-],
-[
-["What does MAX(C2:C8) return?",["Largest value in the range","Smallest value","Average","Number of text cells"],0],
-["Which function counts all non-empty cells?",["COUNTA","COUNT","SUM","MAX"],0],
-["Which function returns the remainder after division?",["MOD","ROUND","LEN","LEFT"],0],
-["What does =MIN(4,9,2) return?",["2","4","9","15"],0],
-["Which function can add values that meet one condition?",["SUMIF","COUNT","LOWER","NOW"],0]
-],
-[
-["What does IFERROR help do?",["Return an alternative when a formula errors","Sort a range","Join text","Create a chart"],0],
-["Which function tests whether a cell is blank?",["ISBLANK","SUM","AVERAGE","LEFT"],0],
-["What does AND(2>1,5>3) return?",["TRUE","FALSE","2","Error"],0],
-["Which function can test several conditions in sequence?",["IFS","MIN","COUNT","CONCAT"],0],
-["What does OR(FALSE,TRUE) return?",["TRUE","FALSE","Blank","Error"],0]
-],
-[
-["Which sort option places Z before A?",["Descending","Ascending","Custom list only","Random"],0],
-["What should be selected before applying a filter?",["A data range with headers","A blank cell only","A chart title","A worksheet tab"],0],
-["Which feature removes repeated records from a dataset?",["Remove Duplicates","Wrap Text","Freeze Panes","Format Painter"],0],
-["What does Freeze Top Row do?",["Keeps the top row visible while scrolling","Locks the workbook","Hides row one","Sorts row one"],0],
-["Can a filter show values greater than a chosen number?",["Yes","No","Only text","Only dates"],0]
-],
-[
-["Which validation setting restricts entries to a whole number?",["Whole number","List only","Text length only","Custom colour"],0],
-["What is the purpose of a Stop error alert?",["Prevents invalid entry","Highlights duplicates","Sorts values","Creates a dropdown"],0],
-["Can a dropdown list be created from a cell range?",["Yes","No","Only from images","Only with macros"],0],
-["Which validation type restricts entries to dates?",["Date","Decimal","Text length","List"],0],
-["What does Ignore blank allow?",["Blank entries to be accepted","All errors to be ignored","Duplicates to be removed","Cells to be hidden"],0]
-],
-[
-["Which rule can highlight the top 10 values?",["Top/Bottom Rules","Text to Columns","Remove Duplicates","Flash Fill"],0],
-["What does a colour scale help show?",["Relative high and low values","Formula syntax","Cell addresses","Workbook size"],0],
-["Can conditional formatting be applied to duplicate values?",["Yes","No","Only charts","Only blank cells"],0],
-["What happens when the cell value changes?",["Formatting can update based on the rule","The workbook closes","The value is deleted","Nothing can change"],0],
-["Which feature can highlight dates occurring this week?",["Date-based conditional formatting","Merge & Center","Sort A to Z","AutoFit"],0]
-],
-[
-["Which chart is useful for showing parts of a whole?",["Doughnut","Scatter","Line","Stock"],0],
-["What does a data series represent?",["A set of related data points","The workbook password","A worksheet tab","A cell comment"],0],
-["Which chart type is often used to compare categories side by side?",["Bar chart","Pie chart","Radar chart","Surface chart"],0],
-["What does the chart axis scale control?",["The values shown along an axis","The workbook name","The sheet order","The formula bar"],0],
-["Can a chart title be linked to a cell?",["Yes","No","Only in PDFs","Never"],0]
-],
-[
-["Which PivotTable area is commonly used for totals?",["Values","Rows only","Filters only","Legend only"],0],
-["What does grouping dates in a PivotTable help do?",["Summarize by months or years","Delete dates","Change source values","Create formulas in source"],0],
-["What is the PivotTable source data?",["The original table or range being summarized","The chart colour","The workbook theme","The print area"],0],
-["What does a slicer provide?",["Clickable visual filtering","A calculation formula","A worksheet rename","A cell border"],0],
-["Why refresh a PivotTable?",["To include updated source data","To change font size","To delete duplicates","To lock cells"],0]
-]
-];
-
-
-const extraQuestionBank2=[
-[
-["Which shortcut creates a new workbook?",["Ctrl+N","Ctrl+P","Ctrl+F","Ctrl+H"],0],
-["What does the Name Box display?",["Active cell address or named range","Workbook password","Chart type","Page number"],0],
-["Which command changes worksheet tab name?",["Rename","Wrap Text","AutoSum","Filter"],0],
-["What does Ctrl+F open?",["Find","Format Cells","Font dialog","Print"],0],
-["Which option duplicates a worksheet?",["Move or Copy Sheet","Freeze Panes","Data Validation","Sort"],0]
-],
-[
-["Which command applies borders to selected cells?",["Borders","Sort","Filter","Flash Fill"],0],
-["What does Shrink to Fit do?",["Reduces text size to fit a cell","Deletes overflow","Changes row order","Adds a formula"],0],
-["Which alignment rotates text?",["Orientation","Wrap Text","AutoSum","Format Painter"],0],
-["What is the purpose of cell styles?",["Apply coordinated formatting","Calculate totals","Remove duplicates","Import data"],0],
-["Which format is appropriate for 15 March 2026?",["Date","Percentage","Accounting","Scientific"],0]
-],
-[
-["Which function returns the number of characters in text?",["LEN","LEFT","SUM","MAX"],0],
-["What does COUNTBLANK count?",["Empty cells","Numeric cells","Text characters","Worksheets"],0],
-["Which function returns the current date?",["TODAY","TIMEVALUE","MONTH","YEARFRAC"],0],
-["What does ROUND(12.567,1) return?",["12.6","12.5","13","12.56"],0],
-["Which function extracts characters from the left side of text?",["LEFT","RIGHT","MID","TRIM"],0]
-],
-[
-["What does IF(10=10,\"OK\",\"No\") return?",["OK","No","10","FALSE"],0],
-["Which function returns TRUE if a value is a number?",["ISNUMBER","ISTEXT","ISBLANK","IFERROR"],0],
-["What does XOR return TRUE for?",["An odd number of TRUE arguments","All arguments FALSE only","Every argument TRUE","Text only"],0],
-["Which function can replace an error with a chosen value?",["IFERROR","AND","OR","NOT"],0],
-["What does NOT(TRUE) return?",["FALSE","TRUE","0","Blank"],0]
-],
-[
-["Which option sorts text alphabetically A to Z?",["Sort A to Z","Sort Largest to Smallest","Filter by Colour","Subtotal"],0],
-["What is a benefit of using an Excel Table?",["Automatic filter buttons and structured expansion","It prevents all errors","It replaces formulas","It hides worksheets"],0],
-["Which command splits text from one column into multiple columns?",["Text to Columns","Freeze Panes","Goal Seek","Consolidate"],0],
-["What does Advanced Filter support?",["More complex criteria filtering","Only font formatting","Only chart labels","Only printing"],0],
-["Why should a dataset have one header row?",["It helps Excel identify field names","It changes workbook format","It locks the data","It creates formulas automatically"],0]
-],
-[
-["Which validation type limits the number of characters?",["Text length","Whole number","Date","List"],0],
-["What does a validation input message do?",["Guides the user before entry","Changes the cell formula","Deletes invalid rows","Sorts the list"],0],
-["Can a custom formula be used in Data Validation?",["Yes","No","Only with charts","Only for dates"],0],
-["Which validation setting allows values between two decimals?",["Decimal between","List","Text length","Date before"],0],
-["What should you do to test a dropdown list?",["Select the cell and open its dropdown arrow","Refresh a PivotTable","Insert a chart","Rename the workbook"],0]
-],
-[
-["Which conditional formatting rule can highlight cells containing text?",["Text that Contains","Top 10 Items only","Data Table","Subtotal"],0],
-["What do icon sets add to cells?",["Visual indicators based on values","New worksheet tabs","Formula names","Data validation lists"],0],
-["Can conditional formatting use a formula that references another cell?",["Yes","No","Only in charts","Only in print view"],0],
-["What does Manage Rules allow?",["Edit, delete and reorder rules","Rename workbook","Create PivotTables","Sort worksheets"],0],
-["Which rule can highlight values below the average?",["Below Average","Duplicate Values only","Between Dates","Text to Columns"],0]
-],
-[
-["Which chart is best for showing the relationship between two numeric variables?",["Scatter","Pie","Doughnut","Stacked area only"],0],
-["What does a chart data label show?",["A value or category on a data point","Workbook file path","Cell formula only","Sheet tab colour"],0],
-["Which chart element explains colours or patterns for series?",["Legend","Axis title","Gridline","Plot area"],0],
-["What is a combo chart?",["A chart combining two or more chart types","A chart with no data","A PivotTable filter","A worksheet theme"],0],
-["Can a chart be moved to its own chart sheet?",["Yes","No","Only as an image","Never"],0]
-],
-[
-["Which PivotTable area is used to filter the entire report?",["Filters","Values only","Rows only","Columns only"],0],
-["What is a calculated field in a PivotTable?",["A field using a formula based on source fields","A worksheet tab","A chart legend","A cell comment"],0],
-["What does Show Values As do?",["Displays values as percentages, differences or running totals","Changes source data","Deletes fields","Renames the workbook"],0],
-["Can a PivotTable summarize both count and sum?",["Yes","No","Only count","Only sum"],0],
-["What does expanding a grouped PivotTable item do?",["Shows more detail within the group","Deletes source records","Changes number format","Locks the sheet"],0]
-]
-];
-
-const practicalTasks=[
- {title:"Calculate the sales total",prompt:"A small store recorded sales of ₹450, ₹320 and ₹530. Use a spreadsheet formula to calculate the total in cell E2.",subtitle:"Enter a SUM formula in E2.",cell:"E2",headers:["Item","Sales (₹)","Notes","","Total"],rows:[["Notebook",450,"Stationery","",""],["Pen",320,"Stationery","",""],["Folder",530,"Stationery","",""]],targetRow:1,targetCol:5,formula:"=SUM(B2:B4)",instruction:"Select the highlighted E2 cell and enter =SUM(B2:B4). You can type in the formula bar or directly in the cell."},
- {title:"Find the average score",prompt:"Three students scored 68, 82 and 74. Calculate the average score in cell E2 using an Excel formula.",subtitle:"Enter an AVERAGE formula in E2.",cell:"E2",headers:["Student","Score","Class","","Average"],rows:[["Aarav",68,"12A","",""],["Meera",82,"12A","",""],["Kabir",74,"12A","",""]],targetRow:1,targetCol:5,formula:"=AVERAGE(B2:B4)",instruction:"Use the AVERAGE function for the three scores in B2:B4 and place the formula in E2."},
- {title:"Create a pass / review result",prompt:"A learner scored 72 marks. Use IF to show Pass when the score is 50 or more, otherwise show Review. Enter the formula in C2.",subtitle:"Enter an IF formula in C2.",cell:"C2",headers:["Learner","Score","Result","",""],rows:[["Student 1",72,"","",""]],targetRow:1,targetCol:3,formula:'=IF(B2>=50,"Pass","Review")',instruction:'In C2, use =IF(B2>=50,"Pass","Review"). This practice sheet checks the formula structure you enter.'}
- ,
- {title:"Calculate revised sales",prompt:"A shop sold items worth ₹275, ₹425 and ₹300. Calculate the combined sales in E2.",subtitle:"Use SUM in E2.",cell:"E2",headers:["Item","Sales (₹)","Type","","Total"],rows:[["File",275,"Office","",""],["Marker",425,"Office","",""],["Pad",300,"Office","",""]],targetRow:1,targetCol:5,formula:"=SUM(B2:B4)",instruction:"Enter a SUM formula that adds B2 through B4."},
- {title:"Find the highest mark",prompt:"Scores are 56, 91 and 78. Find the highest score in E2.",subtitle:"Use MAX in E2.",cell:"E2",headers:["Student","Score","Group","","Highest"],rows:[["A",56,"A","",""],["B",91,"A","",""],["C",78,"A","",""]],targetRow:1,targetCol:5,formula:"=MAX(B2:B4)",instruction:"Use MAX to return the largest score in B2:B4."},
- {title:"Count completed entries",prompt:"Three tasks are marked Done, Pending and Done. Count the non-empty status cells in E2.",subtitle:"Use COUNTA in E2.",cell:"E2",headers:["Task","Status","Owner","","Count"],rows:[["Report","Done","A","",""],["Budget","Pending","B","",""],["Plan","Done","C","",""]],targetRow:1,targetCol:5,formula:"=COUNTA(B2:B4)",instruction:"Use COUNTA to count non-empty cells in B2:B4."},
- {title:"Calculate a discount",prompt:"An item costs ₹800 and the discount rate is 10%. Calculate the discounted price in D2.",subtitle:"Calculate discounted price in D2.",cell:"D2",headers:["Item","Price","Discount","Final Price",""],rows:[["Bag",800,0.1,"",""]],targetRow:1,targetCol:4,formula:"=B2-(B2*C2)",instruction:"Use the price and discount cells to calculate the final price."},
- {title:"Join first and last name",prompt:"Join the first name in A2 and last name in B2 with a space in C2.",subtitle:"Use CONCAT in C2.",cell:"C2",headers:["First name","Last name","Full name","",""],rows:[["Riya","Sharma","","",""]],targetRow:1,targetCol:3,formula:'=CONCAT(A2," ",B2)',instruction:'Use CONCAT to join A2, a space, and B2.'},
- {title:"Calculate remaining stock",prompt:"Opening stock is 120 and units sold are 35. Calculate remaining stock in D2.",subtitle:"Subtract sold units from opening stock.",cell:"D2",headers:["Product","Opening","Sold","Remaining",""],rows:[["Pens",120,35,"",""]],targetRow:1,targetCol:4,formula:"=B2-C2",instruction:"Enter a formula that subtracts C2 from B2."}
-];
-let currentPracticalTask=null;
-let activeQuestions=[];
-let activeAnswers=[];
-let questionIndex=0;
-let testName="";
-let activeCategory=-1;
-let pendingAssessment=null;
-let selectedSetupLevel="Beginner";
-let assessmentSetup={};
-
-function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
-function profileStorageKey(){
- const id=currentUser?.id || currentUser?.email || (guestMode?"guest":"visitor");
- return "attenro_learner_profile_"+id;
-}
-function getSavedLearnerProfile(){
- try{return JSON.parse(localStorage.getItem(profileStorageKey())||"{}")}catch(e){return {}}
-}
-function openAssessmentSetup(){
- const saved=getSavedLearnerProfile();
- const accountName=currentUser?.user_metadata?.full_name || currentUser?.user_metadata?.name || currentUser?.name || "";
- document.getElementById("setupName").value=saved.name || accountName;
- document.getElementById("setupRole").value=saved.role || "Student";
- document.getElementById("setupPurpose").value=saved.purpose || "Personal practice";
- document.getElementById("setupGoal").value=saved.goal || "Build strong basics";
- selectSetupLevel(saved.level || "Beginner",document.querySelector('.choice-card[data-level="'+(saved.level||"Beginner")+'"]') || document.querySelector('.choice-card[data-level="Beginner"]'));
- document.getElementById("setupOverlay").classList.add("show");
-}
-function selectSetupLevel(level,button){
- // The chosen track is stored with the profile and gets its own non-repeat history.
-
- selectedSetupLevel=level;
- document.querySelectorAll(".choice-card").forEach(x=>x.classList.toggle("selected",x.dataset.level===level));
-}
-function closeSetup(){
- document.getElementById("setupOverlay").classList.remove("show");
- pendingAssessment=null;
-}
-function confirmAssessmentSetup(){
- const name=document.getElementById("setupName").value.trim();
- if(!name){alert("Please enter your name to continue.");document.getElementById("setupName").focus();return;}
- assessmentSetup={
-  name,
-  role:document.getElementById("setupRole").value,
-  purpose:document.getElementById("setupPurpose").value,
-  goal:document.getElementById("setupGoal").value,
-  level:selectedSetupLevel
- };
- localStorage.setItem(profileStorageKey(),JSON.stringify(assessmentSetup));
- // Keep the directory profile current when the learner edits their name/role.
- if(!guestMode && currentUser?.id)void syncUserDirectory(currentUser);
- document.getElementById("profileName").textContent=name;
- document.getElementById("setupOverlay").classList.remove("show");
- if(!pendingAssessment)return;
- const task=pendingAssessment;pendingAssessment=null;
- activeCategory=task.category;
- testName=task.name;
- activeQuestions=addPracticalQuestions(getFreshQuestions(task.category,assessmentSetup.level));
- const loader=document.getElementById("assessmentLoader");
- loader.classList.add("show");
- window.setTimeout(()=>{
-  loader.classList.remove("show");
-  beginTest();
- },6000);
-}
-function addPracticalQuestions(questions){
- const result=[];
- const practicalSlots=[2,5,8];
- const pickedTasks=shuffle(practicalTasks).slice(0,3);
- let taskIndex=0;
- questions.forEach((q,i)=>{
-  result.push(q);
-  if(practicalSlots.includes(i) && taskIndex<3){
-   const task=pickedTasks[taskIndex++];
-   result.push([task.title,[],null,{type:"practical",task}]);
-  }
- });
- return result;
-}
-function getFreshQuestions(category,level="Beginner"){
- const base=category===-1?questionBank.flat().concat(extraQuestionBank.flat(),extraQuestionBank2.flat()):questionBank[category].concat(extraQuestionBank[category],extraQuestionBank2[category]);
- // Keep attempts fresh independently for each difficulty track.
- const key="attenro_recent_q_"+category+"_"+level.toLowerCase();
- let previous=[];
- try{previous=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
- let fresh=base.filter(q=>!previous.includes(q[0]));
- // Advanced mode prioritises application-oriented items where the bank marks them.
- if(level==="Advanced"){
-  const advanced=fresh.filter(q=>q[3]&&q[3].difficulty==="Advanced");
-  if(advanced.length>=10)fresh=advanced;
- }
- const pool=fresh.length>=10?fresh:base;
- const selected=shuffle(pool).slice(0,10);
- localStorage.setItem(key,JSON.stringify(selected.map(q=>q[0])));
- return selected;
-}
-function openSheetWorkspace(){
- const q=activeQuestions[questionIndex];
- if(!q || !q[3] || q[3].type!=="practical")return;
- currentPracticalTask=q[3].task;
- document.getElementById("sheetTitle").textContent=currentPracticalTask.title;
- document.getElementById("sheetSubtitle").textContent=currentPracticalTask.subtitle;
- document.getElementById("sheetCellName").textContent=currentPracticalTask.cell;
- document.getElementById("sheetInstructions").textContent=currentPracticalTask.instruction;
- document.getElementById("sheetFeedback").textContent="Tip: Start formulas with =";
- document.getElementById("sheetWorkspace").classList.add("show");
- resetSheetWorkspace();
-}
-function renderPracticeGrid(){
- const task=currentPracticalTask; if(!task)return;
- const letters=["A","B","C","D","E"];
- let html='<thead><tr><th></th>'+letters.map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>';
- const rows=[task.headers,...task.rows];
- rows.forEach((row,ri)=>{
-  html+=`<tr><td class="rowhead">${ri===0?"":ri}</td>`;
-  for(let ci=0;ci<5;ci++){
-   const target=(ri===task.targetRow && ci+1===task.targetCol);
-   const value=row[ci]??"";
-   html+=`<td class="${target?'target-cell':''}">${target?`<input id="sheetTargetInput" aria-label="${task.cell}" value="${escapeSheetValue(document.getElementById('sheetFormula').value)}" oninput="syncSheetFormula(this.value)" placeholder="Enter formula">`:escapeSheetValue(String(value))}</td>`;
-  }
-  html+='</tr>';
- });
- html+='</tbody>';
- document.getElementById("practiceSheet").innerHTML=html;
-}
-function escapeSheetValue(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function syncSheetTarget(value){const el=document.getElementById("sheetTargetInput");if(el)el.value=value;}
-function syncSheetFormula(value){document.getElementById("sheetFormula").value=value;}
-function resetSheetWorkspace(){document.getElementById("sheetFormula").value="";renderPracticeGrid();document.getElementById("sheetFeedback").textContent="Tip: Start formulas with =";}
-function saveSheetAnswer(){
- const entered=(document.getElementById("sheetFormula").value||document.getElementById("sheetTargetInput")?.value||"").trim();
- activeAnswers[questionIndex]=entered;
- document.getElementById("sheetFeedback").textContent="Answer saved. It will be checked with your assessment results.";
- document.getElementById("sheetFeedback").style.color="#39589E";
- closeSheetWorkspace();
- renderQuestion();
-}
-function closeSheetWorkspace(){
- if(document.getElementById("sheetWorkspace").classList.contains("show")){
-  const entered=(document.getElementById("sheetFormula").value||document.getElementById("sheetTargetInput")?.value||"").trim();
-  activeAnswers[questionIndex]=entered;
- }
- document.getElementById("sheetWorkspace").classList.remove("show");
-}
-
-function startCategory(index){
- pendingAssessment={category:index,name:categories[index][0]};
- openAssessmentSetup();
-}
-function startMixed(){
- pendingAssessment={category:-1,name:"Complete Excel Assessment"};
- openAssessmentSetup();
-}
-function beginTest(){
- activeAnswers=Array(activeQuestions.length).fill(null);
- questionIndex=0;
- document.getElementById("testOverlay").classList.add("show");
- document.getElementById("testTitle").textContent=testName;
- document.getElementById("questionNumber").textContent="";
- renderQuestion();
-}
-function renderQuestion(){
- const q=activeQuestions[questionIndex];
- const isPractical=!!(q[3] && q[3].type==="practical");
- document.getElementById("questionNumber").textContent=
-  `QUESTION ${questionIndex+1} OF ${activeQuestions.length} · ${assessmentSetup.level.toUpperCase()} TRACK${isPractical?" · PRACTICAL TASK":""}`;
- document.getElementById("questionText").textContent=isPractical?q[3] && q[3].task.prompt:q[0];
- document.getElementById("testProgress").style.width=((questionIndex+1)/activeQuestions.length*100)+"%";
- const options=document.getElementById("options");
- if(isPractical){
-  const task=q[3].task;
-  options.innerHTML=`<div class="practical-prompt"><div class="task-kicker"><i class="fa-solid fa-table-cells-large"></i> Spreadsheet challenge · ${task.subtitle}</div><p>${task.instruction}</p><button class="open-sheet-btn" type="button" onclick="openSheetWorkspace()"><i class="fa-solid fa-file-excel"></i> Open spreadsheet to solve <i class="fa-solid fa-arrow-up-right-from-square"></i></button><div class="notice">Enter your answer and save it. ATTENRO checks all practical answers together when you submit the assessment.</div></div>`;
- }else{
-  const choices=Array.isArray(q[1])?q[1]:[];
-  options.innerHTML=choices.map((op,i)=>`<button type="button" class="option ${activeAnswers[questionIndex]===i?'chosen':''}" onclick="chooseOption(${i})"><b>${String.fromCharCode(65+i)}.</b> <span>${String(op ?? "")}</span></button>`).join("");
- }
- document.getElementById("nextButton").innerHTML=questionIndex===activeQuestions.length-1?'Submit Assessment <i class="fa-solid fa-check"></i>':'Next Question <i class="fa-solid fa-arrow-right"></i>';
-}
-
-function chooseOption(i){
- activeAnswers[questionIndex]=i;renderQuestion();
-}
-function previousQuestion(){
- if(questionIndex>0){questionIndex--;renderQuestion()}
-}
-function nextQuestion(){
- if(activeAnswers[questionIndex]===null){
-  alert(activeQuestions[questionIndex][3]?.type==="practical"?"Open the spreadsheet and save your answer first.":"Please select an answer first.");return;
- }
- if(questionIndex<activeQuestions.length-1){
-  questionIndex++;renderQuestion();return;
- }
- finishTest();
-}
-function finishTest(){
- let correct=0;
- activeQuestions.forEach((q,i)=>{
-  if(q[3]?.type==="practical"){
-   const submitted=String(activeAnswers[i]??"").replace(/\\s+/g,"").toUpperCase();
-   const expected=String(q[3].task.formula).replace(/\\s+/g,"").toUpperCase();
-   if(submitted===expected)correct++;
-  }else if(q[2]===activeAnswers[i])correct++;
- });
- let score=Math.round(correct/activeQuestions.length*100);
- let level=score>=85?"Advanced":score>=65?"Proficient":score>=40?"Developing":"Beginner";
- const record={name:testName,score,level,date:new Date().toLocaleDateString("en-IN"),createdAt:new Date().toISOString(),learnerName:assessmentSetup.name,role:assessmentSetup.role,purpose:assessmentSetup.purpose,goal:assessmentSetup.goal,selectedLevel:assessmentSetup.level};
- const history=JSON.parse(localStorage.getItem("sp_history")||"[]");
- history.unshift(record);
- localStorage.setItem("sp_history",JSON.stringify(history.slice(0,30)));
- renderHistory();
-
- document.querySelector(".modal-head").classList.add("hidden");
- document.querySelector(".progress-track").classList.add("hidden");
- document.getElementById("questionNumber").textContent="ASSESSMENT COMPLETED";
- document.getElementById("questionText").textContent="Your results are ready.";
- document.getElementById("options").innerHTML=`
-  <div style="text-align:center;padding:15px">
-   <div class="result-score">${score}%</div>
-   <p class="muted small">${correct} correct out of ${activeQuestions.length}</p>
-   <div class="result-level">${level}</div>
-   <p class="notice" style="margin-top:20px">Your selected track: ${assessmentSetup.level}. This score reflects the current practice question bank; level-specific question sets are a separate content upgrade. This is not an accredited certificate.</p>
-  </div>`;
- document.querySelector(".modal-actions").innerHTML=`
-  <button class="btn btn-outline" onclick="closeTest()">Close</button>
-  <button class="btn" onclick="closeTest();showSection('profile')">View Skill Profile</button>`;
-}
-function closeTest(){
- closeSheetWorkspace();
- document.getElementById("testOverlay").classList.remove("show");
- document.querySelector(".modal-head").classList.remove("hidden");
- document.querySelector(".progress-track").classList.remove("hidden");
- document.querySelector(".modal-actions").innerHTML=`
-  <button class="btn btn-outline" onclick="previousQuestion()">Previous</button>
-  <button class="btn" id="nextButton" onclick="nextQuestion()">Next Question</button>`;
-}
-
-/* PRACTICAL TASKS */
-function checkPractical(){
- const a=Number(document.getElementById("task1").value);
- const b=Number(document.getElementById("task2").value);
- let score=0;
- if(a===1300)score++;
- if(Math.abs(b-48.333333)<0.02)score++;
- document.getElementById("practicalResult").innerHTML=
-  `You completed ${score}/2 tasks correctly. ${score===2?'Excellent work!':'Review the calculations and try again.'}`;
-}
-
-/* HISTORY */
+/* OLD SKILLS ASSESSMENT ENGINE REMOVED. Academic assessments use the CBSE selector above. */
+function renderCategories(){}
 function renderHistory(){
- const history=JSON.parse(localStorage.getItem("sp_history")||"[]");
- const rows=history.map(x=>`
-  <tr><td>${x.name}</td><td>${x.score}%</td><td>${x.level}</td><td>${x.date}</td></tr>`).join("");
- document.getElementById("recentRows").innerHTML=rows||'<tr><td colspan="4">No assessments attempted yet.</td></tr>';
- document.getElementById("historyRows").innerHTML=rows||'<tr><td colspan="4">No history yet.</td></tr>';
- document.getElementById("totalTests").textContent=history.length;
- document.getElementById("averageScore").textContent=
-  history.length?Math.round(history.reduce((s,x)=>s+x.score,0)/history.length)+"%":"0%";
+ const history=[];
+ const rows=history.map(x=>`<tr><td>${x.name}</td><td>${x.score}%</td><td>${x.level}</td><td>${x.date}</td></tr>`).join("");
+ const recent=document.getElementById("recentRows"); if(recent)recent.innerHTML=rows||'<tr><td colspan="4" class="muted">No academic assessments attempted yet.</td></tr>';
+ const hist=document.getElementById("historyRows"); if(hist)hist.innerHTML=rows||'<tr><td colspan="4" class="muted">No history yet.</td></tr>';
+ const total=document.getElementById("totalTests"); if(total)total.textContent=history.length;
+ const avg=document.getElementById("averageScore"); if(avg)avg.textContent="0%";
 }
 
 /* NAVIGATION */
