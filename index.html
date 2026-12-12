@@ -671,6 +671,17 @@ td{border-top:1px solid #F0F1F5}
 @media(prefers-reduced-motion:reduce){#deviceExperienceOverlay,.device-experience-card{transition:none!important}}
 
 
+/* Student-friendly assessment discovery tools */
+.academic-picker-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 18px}
+.academic-picker-search{display:flex;align-items:center;gap:10px;min-width:min(100%,280px);flex:1;max-width:430px;border:1px solid var(--line);border-radius:12px;padding:0 13px;background:#fff;color:var(--muted)}
+.academic-picker-search input{width:100%;min-width:0;border:0;outline:0;padding:12px 0;background:transparent;color:var(--text);font:inherit;font-size:12px}
+.academic-picker-count{font-size:10px;color:var(--muted);font-weight:700}
+.academic-picker-actions{display:flex;gap:7px;flex-wrap:wrap}
+.academic-picker-actions .btn{font-size:10px;padding:9px 12px}
+.academic-choice[hidden]{display:none!important}
+.academic-details-grid label:has(#academicSessionMode){grid-column:1/-1}
+@media(max-width:560px){.academic-picker-tools{align-items:stretch}.academic-picker-search{max-width:none}.academic-picker-actions{width:100%}.academic-picker-actions .btn{flex:1}}
+
 /* ACADEMIC CLASS / SUBJECT / CHAPTER FLOW */
 .academic-welcome{margin-bottom:24px}
 .academic-stepbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0}
@@ -1759,11 +1770,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 
     <section class="academic-panel hidden" id="academicSubjectPanel">
      <div class="section-head"><div><div class="eyebrow">STEP 02</div><h2>Choose a subject</h2><p class="muted small" id="academicContext"></p></div><button class="btn btn-outline" onclick="academicBack()">Back</button></div>
+     <div class="academic-picker-tools"><label class="academic-picker-search"><i class="fa-solid fa-magnifying-glass"></i><input id="academicSubjectSearch" type="search" placeholder="Find a subject…" oninput="academicFilterSubjects()"></label><span id="academicSubjectCount" class="academic-picker-count">Choose your learning area</span></div>
      <div class="academic-card-grid" id="academicSubjectGrid"></div>
     </section>
 
     <section class="academic-panel hidden" id="academicChapterPanel">
      <div class="section-head"><div><div class="eyebrow">STEP 03</div><h2>Choose a chapter</h2><p class="muted small" id="academicSubjectContext"></p></div><button class="btn btn-outline" onclick="academicBack()">Back</button></div>
+     <div class="academic-picker-tools"><label class="academic-picker-search"><i class="fa-solid fa-magnifying-glass"></i><input id="academicChapterSearch" type="search" placeholder="Search chapters…" oninput="academicFilterChapters()"></label><div class="academic-picker-actions"><button type="button" class="btn btn-outline" onclick="academicSelectAvailableChapters()">Select available</button><button type="button" class="btn btn-outline" onclick="academicClearChapters()">Clear</button></div></div>
      <div class="academic-card-grid" id="academicChapterGrid"></div>
      <div class="academic-actions"><button class="btn" onclick="academicContinueDetails()">Continue to assessment details <i class="fa-solid fa-arrow-right"></i></button></div>
     </section>
@@ -1773,9 +1786,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
      <div class="academic-details-grid">
       <label>Student name<input id="academicStudentName" maxlength="50" autocomplete="name" placeholder="Enter your name" required></label>
       <label>Assessment title<input id="academicTestTitle" maxlength="70" placeholder="e.g. Chapter revision test"></label>
-      <label>Difficulty<select id="academicDifficulty"><option>Mixed</option><option>Easy</option><option>Moderate</option><option>Challenging</option></select></label>
-      <label>Number of questions<select id="academicQuestionCount"><option>10</option><option>15</option><option>20</option><option>25</option></select></label>
-      <label>Time limit<select id="academicTimeLimit"><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option></select></label>
+      <label>How do you want to practise?<select id="academicSessionMode"><option value="exam">Exam simulation · No hints</option><option value="learn">Learn as you go · Instant explanations</option><option value="quick">Quick revision · 5 questions</option></select></label>
+      <label>Question level<select id="academicDifficulty"><option value="Mixed">All available levels</option><option value="Moderate">Concept & understanding</option><option value="Application">Application-based</option></select></label>
+      <label>Number of questions<select id="academicQuestionCount"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>25</option></select></label>
+      <label>Time limit<select id="academicTimeLimit"><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option></select></label>
      </div>
      <div class="academic-detail-heading"><span class="academic-icon"><i class="fa-solid fa-clipboard-list"></i></span><div><div class="eyebrow">YOUR TEST BLUEPRINT</div><h3 style="font-size:17px;margin-top:4px">Review assessment details</h3></div></div>
      <div class="academic-summary" id="academicSummary"></div>
@@ -2213,13 +2227,22 @@ function academicChooseStream(s){academicState.stream=s;academicRenderSubjects()
 function academicGetSubjects(){return academicState.class==="10"?academicSubjects["10"]:academicSubjects[academicState.class]?.[academicState.stream]||[];}
 function academicRenderSubjects(){
  const list=academicGetSubjects();document.getElementById("academicContext").textContent="Class "+academicState.class+(academicState.stream?" · "+academicState.stream:"")+" · CBSE";
- document.getElementById("academicSubjectGrid").innerHTML=list.map((s,i)=>`<button class="academic-choice" style="--card-index:${i}" onclick="academicChooseSubject(${i})"><span class="academic-icon"><i class="${s[1]}"></i></span><strong>${s[0]}</strong><small>${s[2].length} chapter groups listed</small><i class="fa-solid fa-arrow-right"></i></button>`).join("");
+ const grid=document.getElementById("academicSubjectGrid");
+ grid.innerHTML=list.map((s,i)=>{const qs=ATTENRO_QUESTION_BANK.filter(q=>q.className===String(academicState.class)&&q.subject===s[0]).length;const ready=new Set(ATTENRO_QUESTION_BANK.filter(q=>q.className===String(academicState.class)&&q.subject===s[0]).map(q=>q.chapter)).size;return `<button class="academic-choice" data-subject-name="${escapeAcademicText(s[0].toLowerCase())}" style="--card-index:${i}" onclick="academicChooseSubject(${i})"><span class="academic-icon"><i class="${s[1]}"></i></span><strong>${escapeAcademicText(s[0])}</strong><small>${ready} chapters with questions · ${qs} practice questions</small><i class="fa-solid fa-arrow-right"></i></button>`}).join("");
+ const search=document.getElementById("academicSubjectSearch");if(search)search.value="";
+ const count=document.getElementById("academicSubjectCount");if(count)count.textContent=`${list.length} subjects available`;
 }
+function academicFilterSubjects(){const term=(document.getElementById("academicSubjectSearch")?.value||"").trim().toLowerCase();let shown=0;document.querySelectorAll("#academicSubjectGrid .academic-choice").forEach(card=>{const match=card.dataset.subjectName.includes(term);card.hidden=!match;if(match)shown++;});const count=document.getElementById("academicSubjectCount");if(count)count.textContent=`${shown} matching subject${shown===1?"":"s"}`;}
+function academicFilterChapters(){const term=(document.getElementById("academicChapterSearch")?.value||"").trim().toLowerCase();document.querySelectorAll("#academicChapterGrid .chapter-choice").forEach(card=>{card.hidden=!card.textContent.toLowerCase().includes(term);});}
+function academicSelectAvailableChapters(){document.querySelectorAll("#academicChapterGrid .chapter-choice input").forEach(input=>{if(input.parentElement.querySelector(".chapter-bank-status")?.textContent.includes("available"))input.checked=true;});academicSyncChapters();}
+function academicClearChapters(){document.querySelectorAll("#academicChapterGrid .chapter-choice input").forEach(input=>input.checked=false);academicSyncChapters();}
+function academicSyncChapters(){academicState.chapters=[];document.querySelectorAll("#academicChapterGrid .chapter-choice input:checked").forEach(input=>{const name=academicState.subject[2][Number(input.value)];if(name)academicState.chapters.push(name);});academicUpdateAvailability();}
 function academicChooseSubject(i){academicState.subject=academicGetSubjects()[i];academicState.chapters=[];document.getElementById("academicSubjectContext").textContent="Class "+academicState.class+(academicState.stream?" · "+academicState.stream:"")+" · "+academicState.subject[0];
  document.getElementById("academicChapterGrid").innerHTML=academicState.subject[2].map((c,i)=>{
   const count=ATTENRO_QUESTION_BANK.filter(q=>q.className===String(academicState.class)&&q.subject===academicState.subject[0]&&q.chapter===c).length;
   return `<label class="academic-choice chapter-choice" style="--card-index:${i};min-height:90px;flex-direction:row;align-items:center"><input type="checkbox" value="${i}" onchange="academicToggleChapter(this)" style="accent-color:var(--blue);width:17px;height:17px"><span class="chapter-choice-copy"><strong style="font-size:13px">${escapeAcademicText(c)}</strong><small class="chapter-bank-status">${count?"Practice set available":"Coming soon"}</small></span></label>`;
  }).join("");
+ const chapterSearch=document.getElementById("academicChapterSearch");if(chapterSearch)chapterSearch.value="";
  academicUpdateAvailability();
  academicShowPanel("academicChapterPanel",3);
 }
@@ -2296,15 +2319,18 @@ function academicStartAssessment(){
  if(!academicState.class||!academicState.subject||!academicState.chapters.length){alert("Please complete class, subject and chapter selection first.");return;}
  if(!available.length){academicUpdateAvailability();alert("There are no published questions for the selected chapter(s) yet. Please choose a chapter marked ‘Questions available’.");return;}
  const requested=Number(document.getElementById("academicQuestionCount").value)||10;
- const count=Math.min(requested,available.length);
  const difficulty=document.getElementById("academicDifficulty").value;
- const pool=[...available];
+ const mode=document.getElementById("academicSessionMode")?.value||"exam";
+ const levelPool=difficulty==="Mixed"?[...available]:available.filter(q=>q.difficulty===difficulty);
+ if(!levelPool.length){alert("No questions at this level are published for the selected chapters yet. Choose ‘All available levels’ or another level.");return;}
+ const count=Math.min(mode==="quick"?5:requested,levelPool.length);
+ const pool=[...levelPool];
  // Randomize question order without changing source metadata.
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
- const setup={board:"CBSE",studentName,class:clsSafe(academicState.class),stream:academicState.stream,subject:academicState.subject[0],chapters:[...academicState.chapters],title,difficulty,requestedQuestions:requested,questions:count,minutes:Number(document.getElementById("academicTimeLimit").value),createdAt:new Date().toISOString()};
+ const setup={board:"CBSE",studentName,class:clsSafe(academicState.class),stream:academicState.stream,subject:academicState.subject[0],chapters:[...academicState.chapters],title,difficulty,mode,requestedQuestions:requested,questions:count,minutes:mode==="quick"?10:Number(document.getElementById("academicTimeLimit").value),createdAt:new Date().toISOString()};
  attenroQuiz={items:pool.slice(0,count),index:0,answers:{},startedAt:Date.now(),seconds:setup.minutes*60,setup};
  document.getElementById("quizTitle").textContent=title;
- document.getElementById("quizMeta").textContent=`CBSE · ${setup.stream||"General"} · IMPORTANT PRACTICE`;
+ document.getElementById("quizMeta").textContent=`CBSE · ${mode==="learn"?"LEARNING MODE":mode==="quick"?"QUICK REVISION":"EXAM SIMULATION"} · IMPORTANT PRACTICE`;
  document.getElementById("quizIdentity").textContent=`Class ${setup.class}  /  ${setup.subject}  /  ${setup.chapters.join(" · ")}  /  ${count} questions  /  ${setup.minutes} minutes`;
  document.getElementById("quizTimer").textContent=String(setup.minutes).padStart(2,"0")+":00";
  document.getElementById("academicQuizOverlay").classList.add("show");
@@ -2329,6 +2355,12 @@ function academicQuizAnswer(i){
  const q=attenroQuiz.items[attenroQuiz.index];if(!q||!Number.isInteger(i)||i<0||i>=q.options.length)return;
  /* Single-answer MCQs store one scalar index, never an array of simultaneous choices. */
  attenroQuiz.answers[attenroQuiz.index]=i;academicQuizRender();
+ if(attenroQuiz.setup?.mode==="learn"){
+  const feedback=document.getElementById("quizFeedback");
+  const correct=i===q.answer;
+  feedback.innerHTML=`<strong style="color:${correct?"#20845a":"#b34b55"}">${correct?"Correct — well done!":"Not quite. Keep learning."}</strong><p style="margin:7px 0 0">${escapeAcademicText(q.explanation||"Review this concept before moving on.")}</p><small style="display:block;margin-top:7px;color:var(--muted)">Correct answer: ${escapeAcademicText(q.options[q.answer])}</small>`;
+  feedback.classList.remove("hidden");
+ }
 }
 function academicQuizMove(direction){
  const next=attenroQuiz.index+direction;
