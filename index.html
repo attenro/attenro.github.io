@@ -1424,6 +1424,40 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 @keyframes pGlow{50%{box-shadow:0 0 0 7px rgba(237,134,232,.12),0 18px 50px rgba(190,60,200,.45)}}
 @media(prefers-reduced-motion:reduce){.att-hero h1,.att-hero h1 em,.att-home h2 em,.att-join-btn,#homePage,#loginPage,#dashboardPage,.login-card,.academic-choice{animation:none!important}.att-reveal h2{opacity:1;transform:none;filter:none;transition:none}.att-tilt,.att-float-chip,.att-orbit{transition:none}}
 </style>
+<style id="attenro-flex">
+/* ATTENRO FLEX — cinematic reveal and collectible cards */
+#fxRoot{position:fixed;inset:0;z-index:9000;display:none;overflow:hidden;touch-action:none;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;background:rgba(4,3,8,.96);isolation:isolate}
+#fxRoot.show{display:block}#fxRoot.out{opacity:0;transition:opacity .4s}
+.fx-vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(20,14,5,.45),rgba(0,0,0,.97));opacity:0;transition:opacity 1s}
+#fxRoot.on .fx-vig{opacity:1}
+.fx-gold-glow{position:absolute;inset:0;background:#ffca45;opacity:0;pointer-events:none}
+#fxRoot.g .fx-gold-glow{animation:fxGoldFlash 1.05s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fxGoldFlash{0%{opacity:0}18%{opacity:1}36%{opacity:.94}100%{opacity:0}}
+.fx-stage{position:absolute;inset:0 0 95px;display:grid;place-items:center;perspective:1400px;cursor:grab}
+.fx-stage:active{cursor:grabbing}.fx-tilt,.fx-card{transform-style:preserve-3d}
+.fx-pop{opacity:0;transform:translateY(30px) scale(.78);transition:opacity .55s,transform .75s cubic-bezier(.16,1,.3,1)}
+#fxRoot.c .fx-pop{opacity:1;transform:translateY(0) scale(1)}
+.fx-card{position:relative;width:min(310px,76vw,calc(64vh*5/7));aspect-ratio:5/7;will-change:transform;touch-action:none;transition:box-shadow .3s}
+.fx-face{position:absolute;inset:0;border-radius:23px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 28px 85px rgba(0,0,0,.48),inset 0 0 0 1px rgba(255,255,255,.45)}
+.fx-front{background:var(--fx-bg,#d9aa39);color:var(--fx-ink,#33230a)}
+.fx-front:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,rgba(255,255,255,.48),transparent 28%,rgba(0,0,0,.12) 100%),repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 1px,transparent 1px 5px)}
+.fx-inner{position:absolute;inset:12px;border:1px solid var(--fx-border,rgba(0,0,0,.28));border-radius:15px;padding:20px 15px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+.fx-brand{font-size:10px;font-weight:900;letter-spacing:.38em}.fx-emblem{width:58px;height:58px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:900;background:rgba(255,255,255,.18)}
+.fx-word{font-size:clamp(29px,9vw,43px);line-height:1.08;font-weight:900;letter-spacing:-.04em;max-width:100%;overflow-wrap:anywhere}
+.fx-score{font-size:38px;font-weight:900;line-height:1}.fx-meta{font-size:10px;font-weight:800;line-height:1.55;margin-top:9px;max-width:220px;overflow-wrap:anywhere}.fx-date{font-size:9px;font-weight:700;margin-top:5px;opacity:.8}.fx-learner{font-size:13px;font-weight:900;max-width:100%;overflow-wrap:anywhere}
+.fx-back{transform:rotateY(180deg);background:linear-gradient(145deg,#17131d,#08070b);color:#f6e7bc}.fx-back .fx-inner{justify-content:center;gap:18px;border-color:#c7a65e}.fx-soon{font-size:27px;font-weight:900;letter-spacing:.06em}.fx-sub{font-size:11px;line-height:1.7;max-width:210px;color:#cfc5ac}
+.fx-sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.36) 48%,transparent 62%);mix-blend-mode:soft-light}
+.fx-ui{position:absolute;left:12px;right:12px;bottom:max(17px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .4s}.fx-ui button{pointer-events:auto}
+#fxRoot.c .fx-ui{opacity:1}.fx-tag{font-size:10px;font-weight:900;letter-spacing:.2em;color:#f1d48c}.fx-hint{font-size:10px;color:#c8bfd1}.fx-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.fx-btn{border:1px solid #ffffff55;background:#ffffff12;color:#fff;border-radius:30px;padding:10px 15px;font:700 11px 'Plus Jakarta Sans',sans-serif;cursor:pointer}.fx-btn.main{background:#f0c75e;color:#251a06;border-color:#f0c75e}.fx-snd{position:absolute;right:15px;top:max(15px,env(safe-area-inset-top));opacity:0}#fxRoot.on .fx-snd{opacity:1}
+.fx-share{background:#fff;color:#21182b;border:0;border-radius:10px;padding:8px 11px;font:800 10px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.fx-collection-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.fx-collection-item{border:1px solid rgba(210,180,245,.18);border-radius:17px;padding:13px;background:linear-gradient(145deg,rgba(42,27,61,.96),rgba(20,14,34,.98));color:#fff;min-width:0}
+.fx-collection-preview{height:155px;border-radius:12px;padding:15px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);background:var(--bg);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 0 0 4px rgba(255,255,255,.15)}
+.fx-collection-preview strong{font-size:10px;letter-spacing:.2em}.fx-collection-preview b{font-size:19px;line-height:1.1;overflow-wrap:anywhere}.fx-collection-preview span{font-size:23px;font-weight:900}.fx-collection-item p{font-size:10px;color:#d1c4df;line-height:1.5;margin:10px 0}.fx-collection-actions{display:flex;gap:7px;flex-wrap:wrap}.fx-collection-actions button{border:1px solid #ffffff33;background:#ffffff0c;color:#fff;border-radius:20px;padding:7px 10px;font-size:10px;font-weight:800;cursor:pointer}
+@media(max-width:600px){.fx-card{width:min(285px,78vw,calc(57vh*5/7))}.fx-stage{inset:0 0 120px}.fx-inner{padding:16px 12px}.fx-word{font-size:clamp(25px,8vw,36px)}}
+@media(prefers-reduced-motion:reduce){.fx-vig,.fx-pop,.fx-ui{transition:none!important}.fx-gold-glow{animation-duration:.01ms!important}}
+</style>
 </head>
 
 <body>
@@ -1615,6 +1649,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
    <button class="menu active" onclick="showSection('dashboard',this)"><i class="fa-solid fa-house"></i> Subjects & Classes</button>
    <button class="menu" onclick="showSection('dashboard',this)"><i class="fa-solid fa-clipboard-check"></i> Assessment Setup</button>
    <button class="menu" onclick="showSection('profile',this)"><i class="fa-solid fa-chart-line"></i> My Skill Profile</button>
+   <button class="menu" onclick="showSection('flex',this)"><i class="fa-solid fa-layer-group"></i> My FLEX Collection</button>
 
    <div class="nav-label">ADMINISTRATION</div>
    <button class="menu admin-nav hidden" id="adminNav" onclick="showSection('admin',this)"><i class="fa-solid fa-shield-halved"></i> Admin Console</button>
@@ -1696,6 +1731,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
     <section class="academic-panel hidden" id="academicDetailsPanel">
      <div class="section-head"><div><div class="eyebrow">STEP 04</div><h2>Assessment details</h2><p class="muted small">Set up the practice session you want to take.</p></div><button class="btn btn-outline" onclick="academicBack()">Back</button></div>
      <div class="academic-details-grid">
+      <label>Student name<input id="academicStudentName" maxlength="50" autocomplete="name" placeholder="Enter your name" required></label>
       <label>Assessment title<input id="academicTestTitle" maxlength="70" placeholder="e.g. Chapter revision test"></label>
       <label>Difficulty<select id="academicDifficulty"><option>Mixed</option><option>Easy</option><option>Moderate</option><option>Challenging</option></select></label>
       <label>Number of questions<select id="academicQuestionCount"><option>10</option><option>15</option><option>20</option><option>25</option></select></label>
@@ -1723,6 +1759,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
       <table><thead><tr><th>TEST</th><th>SCORE</th><th>LEVEL</th><th>DATE</th></tr></thead><tbody id="historyRows"></tbody></table>
      </div>
     </div>
+   </div>
+
+   <!-- FLEX COLLECTION -->
+   <div id="section-flex" class="hidden">
+    <div class="eyebrow">YOUR COLLECTIBLES</div>
+    <h1 style="font-size:25px;margin:12px 0 8px">My FLEX Collection</h1>
+    <p class="muted small">Every completed assessment earns a card. Your collection stays here.</p>
+    <div id="flexCollectionGrid" class="fx-collection-grid" style="margin-top:22px"></div>
    </div>
 
    <!-- ADMIN CONSOLE -->
@@ -2205,6 +2249,8 @@ function academicAvailableQuestions(){
 }
 function academicStartAssessment(){
  const title=document.getElementById("academicTestTitle").value.trim();
+ const studentName=document.getElementById("academicStudentName").value.trim();
+ if(!studentName){alert("Please enter the student name.");document.getElementById("academicStudentName").focus();return;}
  if(!title){alert("Please enter an assessment title.");return;}
  const available=academicAvailableQuestions();
  if(!academicState.class||!academicState.subject||!academicState.chapters.length){alert("Please complete class, subject and chapter selection first.");return;}
@@ -2215,7 +2261,7 @@ function academicStartAssessment(){
  const pool=[...available];
  // Randomize question order without changing source metadata.
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
- const setup={board:"CBSE",class:clsSafe(academicState.class),stream:academicState.stream,subject:academicState.subject[0],chapters:[...academicState.chapters],title,difficulty,requestedQuestions:requested,questions:count,minutes:Number(document.getElementById("academicTimeLimit").value),createdAt:new Date().toISOString()};
+ const setup={board:"CBSE",studentName,class:clsSafe(academicState.class),stream:academicState.stream,subject:academicState.subject[0],chapters:[...academicState.chapters],title,difficulty,requestedQuestions:requested,questions:count,minutes:Number(document.getElementById("academicTimeLimit").value),createdAt:new Date().toISOString()};
  attenroQuiz={items:pool.slice(0,count),index:0,answers:{},startedAt:Date.now(),seconds:setup.minutes*60,setup};
  document.getElementById("quizTitle").textContent=title;
  document.getElementById("quizMeta").textContent=`CBSE · ${setup.stream||"General"} · IMPORTANT PRACTICE`;
@@ -2239,7 +2285,11 @@ function academicQuizRender(){
  document.getElementById("quizNext").textContent=idx===attenroQuiz.items.length-1?"Submit assessment":"Next";
 }
 function escapeAcademicText(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function academicQuizAnswer(i){attenroQuiz.answers[attenroQuiz.index]=i;academicQuizRender();}
+function academicQuizAnswer(i){
+ const q=attenroQuiz.items[attenroQuiz.index];if(!q||!Number.isInteger(i)||i<0||i>=q.options.length)return;
+ /* Single-answer MCQs store one scalar index, never an array of simultaneous choices. */
+ attenroQuiz.answers[attenroQuiz.index]=i;academicQuizRender();
+}
 function academicQuizMove(direction){
  const next=attenroQuiz.index+direction;
  if(next<0)return;
@@ -2281,12 +2331,13 @@ function academicCloseQuiz(){
 /* OLD SKILLS ASSESSMENT ENGINE REMOVED. Academic assessments use the CBSE selector above. */
 function renderCategories(){}
 function renderHistory(){
- const history=[];
- const rows=history.map(x=>`<tr><td>${x.name}</td><td>${x.score}%</td><td>${x.level}</td><td>${x.date}</td></tr>`).join("");
+ const key="attenro_academic_results_"+(currentUser?.id||"guest");let history=[];
+ try{history=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
+ const rows=history.map(x=>`<tr><td>${escapeAcademicText(x.title||"Assessment")}</td><td>${Number(x.score)||0}%</td><td>${escapeAcademicText(x.subject||"—")}</td><td>${x.createdAt?new Date(x.createdAt).toLocaleDateString("en-IN"):"—"}</td></tr>`).join("");
  const recent=document.getElementById("recentRows"); if(recent)recent.innerHTML=rows||'<tr><td colspan="4" class="muted">No academic assessments attempted yet.</td></tr>';
  const hist=document.getElementById("historyRows"); if(hist)hist.innerHTML=rows||'<tr><td colspan="4" class="muted">No history yet.</td></tr>';
  const total=document.getElementById("totalTests"); if(total)total.textContent=history.length;
- const avg=document.getElementById("averageScore"); if(avg)avg.textContent="0%";
+ const avg=document.getElementById("averageScore"); if(avg)avg.textContent=(history.length?Math.round(history.reduce((n,x)=>n+(Number(x.score)||0),0)/history.length):0)+"%";
 }
 
 /* NAVIGATION */
@@ -2303,6 +2354,7 @@ function showSection(name,button){
  if(button)button.classList.add("active");
  document.getElementById("sidebar").classList.remove("open");
  if(name==="profile")renderHistory();
+ if(name==="flex")renderFlexCollection();
  if(name==="admin")loadAdminUsers();
 }
 function toggleSidebar(){
@@ -2559,6 +2611,58 @@ function attGoTo(id){
   });
  }
  addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+<script id="attenro-flex-js">
+/* ATTENRO FLEX — local-first collection with optional Supabase sync */
+(function(){
+ 'use strict';
+ const tiers=[
+  {min:1,max:10,name:'UFF',color:'#c93442',ink:'#fff7f7',border:'#7e1824'},
+  {min:11,max:20,name:'OUCH',color:'#f4f2ed',ink:'#29252a',border:'#c9c4bb'},
+  {min:21,max:30,name:'UMMM',color:'#e99ab9',ink:'#54243a',border:'#b95b84'},
+  {min:31,max:40,name:'HMMM',color:'#e98a3c',ink:'#43220c',border:'#a94e17'},
+  {min:41,max:50,name:'CAN DO BETTER NAA',color:'#7650b9',ink:'#fff',border:'#4a2a82'},
+  {min:51,max:60,name:'OKAY OKAY',color:'#3978d5',ink:'#fff',border:'#1d4b9a'},
+  {min:61,max:70,name:'NOICEE!!',color:'#f2d34f',ink:'#3c3000',border:'#b18b13'},
+  {min:71,max:80,name:'WOWWW!',color:'#c7cbd2',ink:'#252a33',border:'#858c98'},
+  {min:81,max:90,name:'SUPERBBBB!',color:'#29966a',ink:'#fff',border:'#176342'},
+  {min:91,max:100,name:'SUPERCALIFRAGILISTICEXPIALIDOCIOUS',color:'#d6a83f',ink:'#342306',border:'#8d6419'}
+ ];
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let root=null,card=null,tilt=null,audioCtx=null,gain=null,sound=true,activeCard=null,busy=false,rotation={x:-5,y:0,vx:0,vy:0,drag:false,last:0,x0:0,y0:0,t0:0,raf:0};
+ try{sound=localStorage.getItem('attenro_flex_sound')!=='0'}catch(e){}
+ function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ function storageKey(){return 'attenro_flex_collection_'+(currentUser?.id||'guest')}
+ function getCards(){try{return JSON.parse(localStorage.getItem(storageKey())||'[]')}catch(e){return []}}
+ function tierFor(pct){return tiers.find(t=>pct>=t.min&&pct<=t.max)||{min:0,max:0,name:'NO TIER',color:'#777985',ink:'#fff',border:'#4b4e58'}}
+ function makeCard(info){const pct=Number(info.pct);const tier=tierFor(pct);return {id:'fx_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),studentName:String(info.studentName||'Student').trim(),title:String(info.title||'Assessment'),className:String(info.cls||''),subject:String(info.subject||'Assessment'),pct, tier:tier.name,color:tier.color,ink:tier.ink,border:tier.border,completedAt:info.completedAt||new Date().toISOString(),assessmentId:info.assessmentId||null}}
+ function persist(c){const all=getCards();if(all.some(x=>x.assessmentId&&x.assessmentId===c.assessmentId))return all.find(x=>x.assessmentId===c.assessmentId);all.unshift(c);try{localStorage.setItem(storageKey(),JSON.stringify(all))}catch(e){console.warn('FLEX local save failed',e)}
+  if(supabaseClient&&!guestMode&&currentUser?.id){supabaseClient.from('attenro_flex_cards').insert({id:c.id,user_id:currentUser.id,student_name:c.studentName,assessment_title:c.title,class_name:c.className,subject:c.subject,percentage:c.pct,tier:c.tier,card_color:c.color,completed_at:c.completedAt,assessment_id:c.assessmentId}).then(({error})=>{if(error)console.warn('FLEX cloud sync unavailable; local copy retained.',error.message)}).catch(e=>console.warn('FLEX cloud sync unavailable',e));}
+  return c;
+ }
+ function audio(){if(!sound)return null;if(!audioCtx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{audioCtx=new C();gain=audioCtx.createGain();gain.gain.value=.4;gain.connect(audioCtx.destination)}catch(e){return null}}if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});return audioCtx}
+ function playReveal(){const a=audio();if(!a)return;const t=a.currentTime;const o=a.createOscillator(),g=a.createGain(),f=a.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(720,t+.8);f.type='lowpass';f.frequency.setValueAtTime(220,t);f.frequency.exponentialRampToValueAtTime(4200,t+.85);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.72);g.gain.exponentialRampToValueAtTime(.0001,t+1);o.connect(f);f.connect(g);g.connect(gain);o.start(t);o.stop(t+1.02);}
+ function ensure(){if(root)return;root=document.createElement('div');root.id='fxRoot';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','ATTENRO FLEX collectible');root.innerHTML='<div class="fx-vig"></div><div class="fx-gold-glow"></div><div class="fx-stage"><div class="fx-tilt"><div class="fx-pop"><div class="fx-card"><div class="fx-face fx-front"><div class="fx-inner"><div class="fx-brand">ATTENRO</div><div class="fx-emblem">A</div><div class="fx-word" id="fxTier"></div><div><div class="fx-learner" id="fxLearner"></div><div class="fx-score" id="fxScore"></div><div class="fx-meta" id="fxMeta"></div><div class="fx-date" id="fxDate"></div></div><div class="fx-brand">FLEX COLLECTIBLE</div></div><div class="fx-sheen"></div></div><div class="fx-face fx-back"><div class="fx-inner"><div class="fx-brand">ATTENRO FLEX</div><div class="fx-soon">COMING SOON</div><div class="fx-sub">Exclusive student rewards will be revealed here in the future.</div></div></div></div></div></div></div><div class="fx-ui"><div class="fx-tag">ATTENRO FLEX COLLECTION</div><div class="fx-hint">Drag to rotate · Tap or flip to see the reverse</div><div class="fx-row"><button class="fx-btn" id="fxFlip" type="button">↻ Flip</button><button class="fx-btn" id="fxDownload" type="button">Download PNG</button><button class="fx-btn" id="fxWhatsApp" type="button">WhatsApp</button><button class="fx-btn" id="fxNative" type="button">Share</button><button class="fx-btn main" id="fxClose" type="button">Continue</button></div></div><button class="fx-btn fx-snd" id="fxSound" type="button"></button>';document.body.appendChild(root);card=root.querySelector('.fx-card');tilt=root.querySelector('.fx-tilt');const stage=root.querySelector('.fx-stage');stage.addEventListener('pointerdown',down);stage.addEventListener('pointermove',move);stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);root.querySelector('#fxFlip').onclick=flip;root.querySelector('#fxClose').onclick=close;root.querySelector('#fxDownload').onclick=()=>download(activeCard);root.querySelector('#fxWhatsApp').onclick=()=>shareWhatsApp(activeCard);root.querySelector('#fxNative').onclick=()=>shareNative(activeCard);root.querySelector('#fxSound').onclick=()=>{sound=!sound;try{localStorage.setItem('attenro_flex_sound',sound?'1':'0')}catch(e){}if(sound)audio();soundButton()};root.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='ArrowLeft'){rotation.y-=20;apply()}if(e.key==='ArrowRight'){rotation.y+=20;apply()}})}
+ function soundButton(){const b=root?.querySelector('#fxSound');if(b)b.textContent=sound?'Sound on':'Sound off'}
+ function apply(){if(card)card.style.transform='rotateX('+rotation.x+'deg) rotateY('+rotation.y+'deg)'}
+ function down(e){if(!root.classList.contains('c')||e.target.closest('button'))return;rotation.drag=true;rotation.vx=rotation.vy=0;rotation.x0=e.clientX;rotation.y0=e.clientY;rotation.last=performance.now();try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){} }
+ function move(e){if(!rotation.drag)return;const now=performance.now(),dt=Math.max(8,now-rotation.last),dx=e.clientX-rotation.x0,dy=e.clientY-rotation.y0;rotation.y+=dx*.48;rotation.x=Math.max(-45,Math.min(45,rotation.x-dy*.36));rotation.vx=dx*.48/dt*16;rotation.vy=-dy*.36/dt*16;rotation.x0=e.clientX;rotation.y0=e.clientY;rotation.last=now;apply()}
+ function up(){if(!rotation.drag)return;rotation.drag=false;let frames=0;function coast(){if(Math.abs(rotation.vx)<.08&&Math.abs(rotation.vy)<.08)return;rotation.y+=rotation.vx;rotation.x=Math.max(-45,Math.min(45,rotation.x+rotation.vy));rotation.vx*=.92;rotation.vy*=.92;apply();if(++frames<50)requestAnimationFrame(coast)}requestAnimationFrame(coast)}
+ function flip(){rotation.y=Math.round(rotation.y/180)*180+180;apply()}
+ function fill(c){activeCard=c;const front=root.querySelector('.fx-front');front.style.setProperty('--fx-bg',c.color);front.style.setProperty('--fx-ink',c.ink);front.style.setProperty('--fx-border',c.border);root.querySelector('#fxTier').textContent=c.tier;root.querySelector('#fxLearner').textContent=c.studentName;root.querySelector('#fxScore').textContent=c.pct+'%';root.querySelector('#fxMeta').textContent=(c.title+' · Class '+c.className+' · '+c.subject);root.querySelector('#fxDate').textContent=new Date(c.completedAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});rotation={x:-5,y:0,vx:0,vy:0,drag:false,last:0,x0:0,y0:0,t0:0,raf:0};apply();soundButton()}
+ function reveal(c){if(busy)return;busy=true;ensure();fill(c);root.className='show';requestAnimationFrame(()=>root.classList.add('on'));if(!reduced){setTimeout(()=>{root.classList.add('g');playReveal()},750);setTimeout(()=>root.classList.add('c'),1450)}else{root.classList.add('g','c');playReveal()}}
+ function close(){if(!busy)return;root.classList.add('out');setTimeout(()=>{root.className='';busy=false},400)}
+ function cardCanvas(c){const cv=document.createElement('canvas');cv.width=1200;cv.height=1680;const x=cv.getContext('2d');const grd=x.createLinearGradient(0,0,1200,1680);grd.addColorStop(0,c.color);grd.addColorStop(1,shade(c.color,-24));x.fillStyle=grd;x.fillRect(0,0,1200,1680);x.strokeStyle=c.border;x.lineWidth=10;x.strokeRect(34,34,1132,1612);x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=3;x.strokeRect(58,58,1084,1564);x.textAlign='center';x.fillStyle=c.ink;x.font='900 42px Arial';x.fillText('ATTENRO',600,150);x.font='900 38px Arial';x.fillText('FLEX COLLECTIBLE',600,250);x.font='900 82px Arial';wrapCanvas(x,c.tier,600,570,980,100);x.font='800 54px Arial';x.fillText(c.studentName.slice(0,36),600,850);x.font='900 150px Arial';x.fillText(c.pct+'%',600,1080);x.font='700 36px Arial';wrapCanvas(x,c.title+' · '+c.subject,600,1190,980,48);x.font='700 30px Arial';x.fillText(new Date(c.completedAt).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}),600,1450);return cv}
+ function wrapCanvas(ctx,text,x,y,maxW,lineH){const words=String(text).split(/\s+/);let line='',yy=y;for(const w of words){const test=line?line+' '+w:w;if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,yy);line=w;yy+=lineH}else line=test}if(line)ctx.fillText(line,x,yy)}
+ function shade(hex,amt){let n=parseInt(hex.slice(1),16),r=Math.max(0,Math.min(255,(n>>16)+amt)),g=Math.max(0,Math.min(255,((n>>8)&255)+amt)),b=Math.max(0,Math.min(255,(n&255)+amt));return '#'+(1<<24|r<<16|g<<8|b).toString(16).slice(1)}
+ function download(c){if(!c)return;const a=document.createElement('a');a.download='ATTENRO-FLEX-'+c.tier.replace(/[^a-z0-9]+/gi,'-')+'.png';a.href=cardCanvas(c).toDataURL('image/png');a.click()}
+ function shareWhatsApp(c){if(!c)return;const text='I earned my ATTENRO FLEX card! '+c.tier+' · '+c.pct+'% · '+c.title;window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')}
+ async function shareNative(c){if(!c)return;const blob=await new Promise(r=>cardCanvas(c).toBlob(r,'image/png'));const file=new File([blob],'ATTENRO-FLEX.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({title:'My ATTENRO FLEX card',text:c.tier+' · '+c.pct+'%',files:[file]});return}catch(e){if(e.name==='AbortError')return}}download(c);alert('Card image downloaded. You can now upload it to Instagram or share it from your gallery.')}
+ async function renderFlexCollection(){const host=document.getElementById('flexCollectionGrid');if(!host)return;let cards=getCards();if(supabaseClient&&!guestMode&&currentUser?.id){try{const {data,error}=await supabaseClient.from('attenro_flex_cards').select('*').eq('user_id',currentUser.id).order('completed_at',{ascending:false}).limit(500);if(!error&&Array.isArray(data)){const remote=data.map(r=>({id:r.id,studentName:r.student_name,title:r.assessment_title,className:r.class_name,subject:r.subject,pct:Number(r.percentage),tier:r.tier,color:r.card_color,ink:(tierFor(Number(r.percentage)).ink),border:(tierFor(Number(r.percentage)).border),completedAt:r.completed_at,assessmentId:r.assessment_id}));const map=new Map(cards.map(c=>[c.id,c]));remote.forEach(c=>map.set(c.id,c));cards=Array.from(map.values()).sort((a,b)=>new Date(b.completedAt)-new Date(a.completedAt));try{localStorage.setItem(storageKey(),JSON.stringify(cards))}catch(e){}}}catch(e){console.warn('Could not load FLEX cards from Supabase',e)}}if(!cards.length){host.innerHTML='<div class="academic-panel" style="grid-column:1/-1"><h3>No FLEX cards yet</h3><p class="muted small" style="margin-top:8px">Complete an assessment to unlock your first collectible.</p></div>';return}host.innerHTML=cards.map(c=>`<article class="fx-collection-item"><div class="fx-collection-preview" style="--bg:${esc(c.color)};--ink:${esc(c.ink)};background:${esc(c.color)};color:${esc(c.ink)}"><strong>ATTENRO FLEX</strong><b>${esc(c.tier)}</b><span>${Number(c.pct)}%</span></div><p><strong>${esc(c.studentName)}</strong><br>${esc(c.title)} · ${esc(c.subject)}<br>${new Date(c.completedAt).toLocaleDateString('en-IN')}</p><div class="fx-collection-actions"><button data-open="${esc(c.id)}">Open</button><button data-download="${esc(c.id)}">Download</button><button data-share="${esc(c.id)}">Share</button></div></article>`).join('');host.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const c=getCards().find(x=>x.id===b.dataset.open);if(c)reveal(c)});host.querySelectorAll('[data-download]').forEach(b=>b.onclick=()=>download(getCards().find(x=>x.id===b.dataset.download)));host.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>shareWhatsApp(getCards().find(x=>x.id===b.dataset.share)))}
+ window.renderFlexCollection=renderFlexCollection;
+ function hook(){if(typeof academicQuizFinish!=='function'||academicQuizFinish.__flexWrapped)return;const original=academicQuizFinish;window.academicQuizFinish=function(){const q=attenroQuiz;if(!q?.items?.length||q.flexDone)return original.apply(this,arguments);const result=original.apply(this,arguments);try{q.flexDone=true;const correct=q.items.reduce((n,it,i)=>n+(q.answers[i]===it.answer?1:0),0);const pct=Math.round(correct/q.items.length*100);const info={pct,studentName:q.setup?.studentName||'Student',title:q.setup?.title||'Assessment',cls:q.setup?.class||'',subject:q.setup?.subject||'Assessment',completedAt:new Date().toISOString(),assessmentId:q.setup?.createdAt||('attempt_'+Date.now())};const saved=persist(makeCard(info));setTimeout(()=>reveal(saved),650)}catch(e){console.error('FLEX reward could not be created',e)}return result};window.academicQuizFinish.__flexWrapped=true}
+ hook();
 })();
 </script>
 </body>
