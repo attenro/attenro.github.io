@@ -1339,6 +1339,24 @@ button,a,.card,.academic-choice,.faq-item{transition:background-color .25s,borde
 .academic-step.completed{border-color:rgba(218,92,190,.48);color:#f3c4e7}
 .academic-step.completed b{color:#fff}
 .academic-panel .section-head .btn-outline{min-width:94px}
+
+/* ADMIN CONSOLE — DARK AURORA REFINEMENT */
+.admin-console{max-width:1500px}.admin-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin:5px 0 24px}
+.admin-kicker{color:#f08bc8!important;font-size:10px!important;letter-spacing:1.8px!important}.admin-kicker-dot{width:7px;height:7px;border-radius:50%;background:#f08bc8;box-shadow:0 0 13px #f08bc8;display:inline-block}
+.admin-heading{font-size:clamp(29px,3vw,38px);letter-spacing:-1.4px;margin:10px 0 7px;color:#fff}.admin-subtitle{font-size:13px;color:#b9b2d1;line-height:1.65;margin:0;max-width:580px}
+.admin-live-pill{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid #ffffff20;border-radius:30px;background:#ffffff08;color:#d9d1ec;font-size:10px;font-weight:700}.admin-live-pill span{width:7px;height:7px;border-radius:50%;background:#70e0b0;box-shadow:0 0 10px #70e0b0}
+.admin-stats{gap:13px;margin:0 0 19px}.admin-stat{background:linear-gradient(145deg,#211a35,#171226)!important;border:1px solid #ffffff17!important;border-radius:17px!important;padding:18px 19px!important;box-shadow:0 12px 28px #00000018!important;color:#f7f3ff}
+.admin-stat-top{color:#bcb3d3!important;font-size:11px!important}.admin-stat-icon{background:#8b5cf622!important;color:#b6a2ff!important;border:1px solid #a78bfa25}.admin-stat strong{font-size:29px;color:#fff;margin-top:11px;overflow-wrap:anywhere}.admin-stat small{color:#9288aa!important;font-size:10px}#adminDirectoryStatus{font-size:clamp(18px,2vw,25px)}
+.admin-directory-card{padding:19px!important;background:linear-gradient(145deg,#1d172e,#171225)!important;border:1px solid #ffffff20!important;border-radius:19px!important;box-shadow:0 16px 40px #00000020!important}
+.admin-directory-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.admin-section-kicker{font-size:9px;letter-spacing:1.5px;font-weight:800;color:#ed8bc7;margin-bottom:7px}
+.admin-directory-head h3{font-size:18px;color:#fff;margin:0 0 5px;letter-spacing:-.4px}.admin-directory-head p{font-size:11px;color:#a99fbe;margin:0}.admin-refresh-btn{white-space:nowrap}
+.admin-searchbox{display:flex;align-items:center;gap:11px;padding:0 14px;margin:18px 0 14px;border:1px solid #ffffff20;border-radius:12px;background:#100c1d;color:#9d8bea;min-height:44px}
+.admin-searchbox input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:#f7f3ff;font:12px 'Plus Jakarta Sans',sans-serif}.admin-searchbox input::placeholder{color:#827994}
+.admin-table-wrap{border:1px solid #ffffff14;border-radius:13px;background:#130f21;padding:7px;overflow-x:auto}.admin-table-wrap table{min-width:620px}.admin-table-wrap th{background:#382044;color:#f6eaff;padding:13px;font-size:10px}
+.admin-table-wrap td{color:#d9d0e9;border-bottom:1px solid #ffffff12;padding:14px 13px;font-size:11px}.admin-table-wrap tr:last-child td{border-bottom:0}.admin-table-wrap .admin-user-name{color:#fff}.admin-table-wrap .admin-user-email{color:#b4a9c9}.admin-table-wrap .admin-tag{background:#e9e7ff;color:#4e4b91}
+.admin-security-note{display:flex;align-items:flex-start;gap:10px;margin:12px 0 0;padding:13px 15px;border:1px solid #a78bfa25;border-radius:12px;background:#8b5cf610;color:#bdb2d3;font-size:10px;line-height:1.7}.admin-security-note i{color:#b49aff;font-size:14px;margin-top:2px}.admin-security-note strong{color:#e7ddff}
+.support-email-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none}.support-email-address{display:block;color:#51468c;font-size:10px;font-weight:800;overflow-wrap:anywhere;margin-top:7px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:720px){.admin-stats{grid-template-columns:1fr 1fr}.admin-hero{align-items:flex-start}.admin-heading{font-size:28px}.admin-directory-card{padding:14px!important}.admin-refresh-btn{width:100%;justify-content:center}}@media(max-width:420px){.admin-stats{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -1543,8 +1561,8 @@ button,a,.card,.academic-choice,.faq-item{transition:background-color .25s,borde
    <div class="support">
     <div class="support-icon"><i class="fa-solid fa-headset"></i></div>
     <h4>Need help?</h4>
-    <p>Having trouble using ATTENRO? We're here to help.</p>
-    <button class="btn" onclick="showSection('help')">Get Support</button>
+    <p>Having trouble using ATTENRO? We're here to help.</p><a class="support-email-address" href="mailto:singhdaksh2212@gmail.com">singhdaksh2212@gmail.com</a>
+    <a class="btn support-email-btn" href="mailto:singhdaksh2212@gmail.com?subject=ATTENRO%20Support%20Request"><i class="fa-regular fa-envelope"></i> Email Support</a>
    </div>
   </aside>
 
@@ -1642,21 +1660,18 @@ button,a,.card,.academic-choice,.faq-item{transition:background-color .25s,borde
    </div>
 
    <!-- ADMIN CONSOLE -->
-   <div id="section-admin" class="hidden">
-    <div class="eyebrow">ATTENRO CONTROL CENTRE</div>
-    <h1 style="font-size:27px;margin:12px 0 6px">Admin Console</h1>
-    <p style="color:var(--muted);margin:0 0 22px">Manage and review learner registrations.</p>
+   <div id="section-admin" class="hidden admin-console">
+    <div class="admin-hero"><div><div class="admin-kicker"><span class="admin-kicker-dot"></span> ATTENRO CONTROL CENTRE</div><h1 class="admin-heading">Admin Console</h1><p class="admin-subtitle">A clear overview of learner registrations and directory activity.</p></div><div class="admin-live-pill"><span></span> Admin workspace</div></div>
     <div class="admin-stats">
-     <div class="admin-stat"><span>Registered profiles</span><strong id="adminTotalUsers">—</strong></div>
-     <div class="admin-stat"><span>Student profiles</span><strong id="adminStudentCount">—</strong></div>
-     <div class="admin-stat"><span>Directory status</span><strong id="adminDirectoryStatus">Not loaded</strong></div>
+     <div class="admin-stat"><div class="admin-stat-top"><span>Registered profiles</span><span class="admin-stat-icon"><i class="fa-solid fa-users"></i></span></div><strong id="adminTotalUsers">—</strong><small>All visible learner records</small></div>
+     <div class="admin-stat"><div class="admin-stat-top"><span>Student profiles</span><span class="admin-stat-icon"><i class="fa-solid fa-graduation-cap"></i></span></div><strong id="adminStudentCount">—</strong><small>Profiles marked as students</small></div>
+     <div class="admin-stat"><div class="admin-stat-top"><span>Directory status</span><span class="admin-stat-icon"><i class="fa-solid fa-database"></i></span></div><strong id="adminDirectoryStatus">Not loaded</strong><small>Supabase connection status</small></div>
     </div>
-    <div class="card admin-directory-card">
-     <div class="admin-directory-head"><div><h3>Learner directory</h3><p id="adminLastUpdated">Review registered learner profiles</p></div><button class="btn" onclick="loadAdminUsers()"><i class="fa-solid fa-rotate"></i> Refresh</button></div>
-     <input class="field" id="adminUserSearch" type="search" placeholder="Search name, email, profession or location" oninput="renderAdminUsers(adminUsersCache)" style="margin:14px 0">
-     <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Profession</th><th>Joined</th></tr></thead><tbody id="adminUserRows"><tr><td colspan="4">Open Admin Console to load records.</td></tr></tbody></table></div>
-    </div>
-    <p class="admin-security-note"><i class="fa-solid fa-lock"></i> Admin visibility is restricted in the interface. Supabase Row Level Security must also restrict database access.</p>
+    <section class="admin-directory-card"><div class="admin-directory-head"><div><div class="admin-section-kicker">PEOPLE & ACCESS</div><h3>Learner directory</h3><p id="adminLastUpdated">Review registered learner profiles</p></div><button class="btn admin-refresh-btn" onclick="loadAdminUsers()"><i class="fa-solid fa-rotate"></i> Refresh directory</button></div>
+     <label class="admin-searchbox"><i class="fa-solid fa-magnifying-glass"></i><input id="adminUserSearch" type="search" placeholder="Search by name, email, profession or location" oninput="renderAdminUsers(adminUsersCache)"></label>
+     <div class="table-wrap admin-table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Profession</th><th>Joined</th></tr></thead><tbody id="adminUserRows"><tr><td colspan="4">Open Admin Console to load records.</td></tr></tbody></table></div>
+    </section>
+    <div class="admin-security-note"><i class="fa-solid fa-shield-halved"></i><span><strong>Privacy & security</strong><br>Admin visibility is restricted in the interface. Supabase Row Level Security must also restrict database access.</span></div>
    </div>
 
    <!-- REMINDERS -->
@@ -1998,7 +2013,7 @@ const academicSubjects={
   "Commerce":[["Accountancy","fa-solid fa-calculator",["Accounting for Partnership Firms","Change in Profit Sharing Ratio","Admission of a Partner","Retirement and Death of a Partner","Dissolution of Partnership Firm","Accounting for Share Capital","Issue and Redemption of Debentures","Financial Statements of a Company","Analysis of Financial Statements","Cash Flow Statement"]],
    ["Business Studies","fa-solid fa-briefcase",["Nature and Significance of Management","Principles of Management","Business Environment","Planning","Organising","Staffing","Directing","Controlling","Financial Management","Financial Markets","Marketing Management","Consumer Protection"]],
    ["Economics","fa-solid fa-chart-line",["National Income and Related Aggregates","Money and Banking","Determination of Income and Employment","Government Budget and the Economy","Balance of Payments","Development Experience","Economic Reforms","Current Challenges Facing Indian Economy"]],
-   ["English","fa-solid fa-book",["Reading","Writing","Flamingo","Vistas"]],["Physical Education","fa-solid fa-person-running",["Management of Sporting Events","Children and Women in Sports","Yoga as Preventive Measure","Physical Education and Sports for CWSN"]]],
+   ["English","fa-solid fa-book",["Reading","Writing","Flamingo","Vistas"]],["Physical Education","fa-solid fa-person-running",["Management of Sporting Events","Children and Women in Sports","Yoga as Preventive Measure for Lifestyle Disease","Physical Education and Sports for CWSN","Sports and Nutrition","Test and Measurement in Sports","Physiology and Injuries in Sports","Biomechanics and Sports","Psychology and Sports","Training in Sports"]]],
   "Science":[["Physics","fa-solid fa-atom",["Electric Charges and Fields","Electrostatic Potential and Capacitance","Current Electricity","Moving Charges and Magnetism","Magnetism and Matter","Electromagnetic Induction","Alternating Current","Electromagnetic Waves","Ray Optics","Wave Optics","Dual Nature of Radiation and Matter","Atoms","Nuclei","Semiconductor Electronics"]],["Chemistry","fa-solid fa-flask",["Solutions","Electrochemistry","Chemical Kinetics","d- and f-Block Elements","Coordination Compounds","Haloalkanes and Haloarenes","Alcohols, Phenols and Ethers","Aldehydes, Ketones and Carboxylic Acids","Amines","Biomolecules"]],["Mathematics","fa-solid fa-calculator",["Relations and Functions","Inverse Trigonometric Functions","Matrices","Determinants","Continuity and Differentiability","Applications of Derivatives","Integrals","Applications of Integrals","Differential Equations","Vector Algebra","Three Dimensional Geometry","Linear Programming","Probability"]],["Biology","fa-solid fa-dna",["Sexual Reproduction in Flowering Plants","Human Reproduction","Reproductive Health","Principles of Inheritance","Molecular Basis of Inheritance","Evolution","Human Health and Disease","Microbes in Human Welfare","Biotechnology","Organisms and Populations","Ecosystem","Biodiversity"]],["English","fa-solid fa-book",["Reading","Writing","Flamingo","Vistas"]]],
   "Humanities":[["History","fa-solid fa-landmark",["Bricks, Beads and Bones","Kings, Farmers and Towns","Kinship, Caste and Class","Thinkers, Beliefs and Buildings","Through the Eyes of Travellers","Bhakti-Sufi Traditions","An Imperial Capital: Vijayanagara","Peasants, Zamindars and the State","Colonialism and the Countryside","Rebels and the Raj","Mahatma Gandhi and the Nationalist Movement","Framing the Constitution"]],["Political Science","fa-solid fa-scale-balanced",["The End of Bipolarity","Contemporary Centres of Power","Contemporary South Asia","International Organisations","Security in the Contemporary World","Environment and Natural Resources","Globalisation","Challenges of Nation Building","Era of One-Party Dominance","Politics of Planned Development","India's External Relations","The Crisis of Democratic Order"]],["Geography","fa-solid fa-earth-asia",["Human Geography","The World Population","Human Development","Primary Activities","Secondary Activities","Tertiary and Quaternary Activities","Transport and Communication","International Trade","Resources and Development","Water Resources","Mineral and Energy Resources","Planning and Sustainable Development"]],["Economics","fa-solid fa-chart-line",["National Income and Related Aggregates","Money and Banking","Determination of Income and Employment","Government Budget and the Economy","Balance of Payments","Indian Economy on the Eve of Independence","Indian Economy 1950–1990","Economic Reforms Since 1991"]],["English","fa-solid fa-book",["Reading","Writing","Flamingo","Vistas"]]]
  }
