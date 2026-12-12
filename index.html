@@ -656,8 +656,8 @@ td{border-top:1px solid #F0F1F5}
 
 
 /* MOBILE DEVICE EXPERIENCE NOTICE */
-#deviceExperienceOverlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(14,20,38,.58);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease}
-#deviceExperienceOverlay.is-visible{opacity:1;visibility:visible}
+#deviceExperienceOverlay{display:none!important;position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(14,20,38,.58);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease}
+#deviceExperienceOverlay.is-visible{display:flex!important;opacity:1;visibility:visible}
 .device-experience-card{width:min(420px,100%);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.72);border-radius:26px;padding:30px 25px 24px;text-align:center;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(241,245,255,.97));box-shadow:0 28px 90px rgba(8,16,38,.28);transform:translateY(18px) scale(.96);transition:transform .42s cubic-bezier(.2,.8,.2,1)}
 #deviceExperienceOverlay.is-visible .device-experience-card{transform:translateY(0) scale(1)}
 .device-experience-glow{position:absolute;width:190px;height:190px;right:-80px;top:-100px;border-radius:50%;background:radial-gradient(circle,rgba(115,133,181,.28),transparent 70%);pointer-events:none}
@@ -1962,6 +1962,16 @@ function showAdminWelcome(){
  screen.classList.add("show");
  adminWelcomeTimer=setTimeout(hideAdminWelcome,5600);
 }
+let adminWelcomeLaunched=false;
+function launchAdminWelcomeAfterLogin(user=currentUser){
+ const email=String(user?.email||"").trim().toLowerCase();
+ if(email!==String(ATTENRO_ADMIN_EMAIL||"").trim().toLowerCase())return;
+ let pending=false;try{pending=sessionStorage.getItem("attenro_admin_login_pending")==="1"||localStorage.getItem("attenro_admin_login_pending")==="1";}catch(_){}
+ if(!pending||adminWelcomeLaunched)return;
+ try{sessionStorage.removeItem("attenro_admin_login_pending");localStorage.removeItem("attenro_admin_login_pending");}catch(_){}
+ adminWelcomeLaunched=true;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(showAdminWelcome,180)));
+}
 
 async function enterDashboard(){
  showPage("dashboardPage");
@@ -1980,17 +1990,8 @@ async function enterDashboard(){
  renderHistory();
  document.getElementById("currentDate").textContent=
   new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
- let adminLoginPending=false;
- try{
-  adminLoginPending=sessionStorage.getItem("attenro_admin_login_pending")==="1" ||
-                    localStorage.getItem("attenro_admin_login_pending")==="1";
-  sessionStorage.removeItem("attenro_admin_login_pending");
-  localStorage.removeItem("attenro_admin_login_pending");
- }catch(_){}
- if(isAttenroAdmin() && adminLoginPending){
-  // Wait until the dashboard is painted, then launch the cinematic admin intro.
-  requestAnimationFrame(()=>requestAnimationFrame(showAdminWelcome));
- }
+ // Launch only after confirming the authorised admin email.
+ launchAdminWelcomeAfterLogin(currentUser);
 }
 
 async function logout(){
@@ -2009,6 +2010,8 @@ if(supabaseClient){
  supabaseClient.auth.onAuthStateChange((_event,session)=>{
   if(session && !currentUser){
    currentUser=session.user;guestMode=false;enterDashboard();
+  }else if(session && currentUser){
+   currentUser=session.user;guestMode=false;launchAdminWelcomeAfterLogin(currentUser);
   }else if(!session && currentUser){
    currentUser=null;guestMode=false;updateAdminNavigation();
   }
@@ -2297,23 +2300,16 @@ function escapePlannerText(value){return String(value).replace(/[&<>"']/g,ch=>({
  const overlay=document.getElementById('deviceExperienceOverlay');
  const closeButton=document.getElementById('deviceExperienceClose');
  if(!overlay||!closeButton)return;
- // Show only on narrow phone-sized screens with a mobile user agent.
- // A desktop/laptop browser must never receive this notice, even with touch input.
- const mobileUA=/Android|iPhone|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent);
- const phoneWidth=window.matchMedia('(max-width: 767px)').matches;
- const isPhone=mobileUA && phoneWidth;
- if(!isPhone){overlay.style.display='none';return;}
- const close=()=>{
-  overlay.classList.remove('is-visible');
-  try{sessionStorage.setItem('attenro_mobile_notice_seen','1')}catch(e){}
-  setTimeout(()=>{overlay.style.display='none'},380);
- };
+ const phoneUA=/Android|iPhone|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent||'');
+ const narrow=window.matchMedia('(max-width: 767px)').matches;
+ const touch=window.matchMedia('(pointer: coarse)').matches;
+ if(!(phoneUA&&narrow&&touch)){overlay.classList.remove('is-visible');overlay.style.setProperty('display','none','important');return;}
+ const close=()=>{overlay.classList.remove('is-visible');try{sessionStorage.setItem('attenro_mobile_notice_seen','1')}catch(e){}setTimeout(()=>overlay.style.setProperty('display','none','important'),380)};
  closeButton.addEventListener('click',close);
  overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('is-visible'))close()});
- let alreadySeen=false;
- try{alreadySeen=sessionStorage.getItem('attenro_mobile_notice_seen')==='1'}catch(e){}
- if(!alreadySeen){requestAnimationFrame(()=>requestAnimationFrame(()=>overlay.classList.add('is-visible')))}
+ let seen=false;try{seen=sessionStorage.getItem('attenro_mobile_notice_seen')==='1'}catch(e){}
+ if(!seen){overlay.style.removeProperty('display');requestAnimationFrame(()=>requestAnimationFrame(()=>overlay.classList.add('is-visible')))}
 })();
 </script>
 
