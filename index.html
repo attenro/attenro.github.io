@@ -1993,17 +1993,24 @@ async function logout(){
 }
 
 if(supabaseClient){
- supabaseClient.auth.getSession().then(({data})=>{
-  if(data.session && !currentUser){
-   currentUser=data.session.user;guestMode=false;enterDashboard();
+ // OAuth may return to this page with an already-restored session. In that case
+ // Supabase can emit INITIAL_SESSION rather than a fresh SIGNED_IN event, so
+ // consume the one-time login marker from getSession as well.
+ supabaseClient.auth.getSession().then(({data,error})=>{
+  if(error){console.warn("ATTENRO session restore:",error.message);return;}
+  const session=data?.session;
+  if(session){
+   if(!currentUser){currentUser=session.user;guestMode=false;enterDashboard();}
+   // Runs only when the Google-login marker exists; normal refreshes have none.
+   launchAdminWelcomeAfterLogin(session.user);
   }
- });
+ }).catch(error=>console.warn("ATTENRO session restore failed:",error));
  supabaseClient.auth.onAuthStateChange((event,session)=>{
   if(session){
    const wasSignedOut=!currentUser;
    currentUser=session.user;guestMode=false;
    if(wasSignedOut)enterDashboard();
-   // The intro is tied strictly to a fresh Google SIGNED_IN event, never page refresh/session restore.
+   // SIGNED_IN covers live auth events; getSession above covers OAuth callback restores.
    if(event==="SIGNED_IN")launchAdminWelcomeAfterLogin(currentUser);
   }else if(!session && currentUser){
    currentUser=null;guestMode=false;updateAdminNavigation();
