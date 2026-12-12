@@ -1926,16 +1926,19 @@ async function googleLogin(){
  }
  try{
   sessionStorage.setItem("attenro_admin_login_pending","1");
+  localStorage.setItem("attenro_admin_login_pending","1");
   const {error}=await supabaseClient.auth.signInWithOAuth({
    provider:"google",
    options:{redirectTo:window.location.origin + window.location.pathname}
   });
   if(error){
    sessionStorage.removeItem("attenro_admin_login_pending");
+   localStorage.removeItem("attenro_admin_login_pending");
    alert(error.message);
   }
  }catch(error){
   sessionStorage.removeItem("attenro_admin_login_pending");
+  localStorage.removeItem("attenro_admin_login_pending");
   alert(error.message || "Google login could not be started.");
  }
 }
@@ -1979,10 +1982,15 @@ async function enterDashboard(){
   new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
  let adminLoginPending=false;
  try{
-  adminLoginPending=sessionStorage.getItem("attenro_admin_login_pending")==="1";
+  adminLoginPending=sessionStorage.getItem("attenro_admin_login_pending")==="1" ||
+                    localStorage.getItem("attenro_admin_login_pending")==="1";
   sessionStorage.removeItem("attenro_admin_login_pending");
+  localStorage.removeItem("attenro_admin_login_pending");
  }catch(_){}
- if(isAttenroAdmin() && adminLoginPending)showAdminWelcome();
+ if(isAttenroAdmin() && adminLoginPending){
+  // Wait until the dashboard is painted, then launch the cinematic admin intro.
+  requestAnimationFrame(()=>requestAnimationFrame(showAdminWelcome));
+ }
 }
 
 async function logout(){
@@ -2289,8 +2297,12 @@ function escapePlannerText(value){return String(value).replace(/[&<>"']/g,ch=>({
  const overlay=document.getElementById('deviceExperienceOverlay');
  const closeButton=document.getElementById('deviceExperienceClose');
  if(!overlay||!closeButton)return;
- const isMobile=/Android|iPhone|iPad|iPod|Mobile|IEMobile|Opera Mini/i.test(navigator.userAgent)||window.matchMedia('(max-width: 767px) and (pointer: coarse)').matches;
- if(!isMobile)return;
+ // Show only on narrow phone-sized screens with a mobile user agent.
+ // A desktop/laptop browser must never receive this notice, even with touch input.
+ const mobileUA=/Android|iPhone|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent);
+ const phoneWidth=window.matchMedia('(max-width: 767px)').matches;
+ const isPhone=mobileUA && phoneWidth;
+ if(!isPhone){overlay.style.display='none';return;}
  const close=()=>{
   overlay.classList.remove('is-visible');
   try{sessionStorage.setItem('attenro_mobile_notice_seen','1')}catch(e){}
