@@ -1509,6 +1509,120 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 @media(prefers-reduced-motion:reduce){.fx-art-core,.fx-art-orbit,.fx-collection-preview:after,#fxRoot.c .fx-card{animation:none!important}}
 
 </style>
+<style id="atten-css">
+/* ATTEN — AI study companion (scoped with .atn- / #atn*) */
+html.atn-lock{overflow:hidden}
+.atn-off{display:none!important}
+.atn-fab{position:fixed;right:22px;bottom:22px;z-index:850;display:flex;align-items:center;gap:9px;height:54px;padding:0 20px 0 17px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:#fff;font:800 14px/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.03em;background:linear-gradient(110deg,#d7359d,#824be7);box-shadow:0 14px 38px rgba(190,43,151,.38),0 0 0 6px rgba(130,75,231,.12);transition:transform .25s,box-shadow .25s}
+.atn-fab:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(190,43,151,.5),0 0 0 8px rgba(130,75,231,.16)}
+.atn-fab i{font-size:17px}
+.atn-panel,.atn-panel *{box-sizing:border-box}
+.atn-panel{position:fixed;right:22px;bottom:90px;z-index:900;width:min(880px,calc(100vw - 44px));height:min(700px,calc(100vh - 116px));display:flex;overflow:hidden;color:#f6efff;font:400 14.5px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;border-radius:22px;border:1px solid rgba(221,174,255,.22);background:linear-gradient(145deg,rgba(33,21,52,.97),rgba(14,9,26,.98));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 90px rgba(0,0,0,.5);animation:atnIn .28s cubic-bezier(.22,.75,.22,1)}
+.atn-panel.atn-full{inset:0;width:100%;height:100%;border-radius:0;border:0}
+@keyframes atnIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.atn-panel button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.atn-panel button:focus-visible,.atn-fab:focus-visible,.atn-panel textarea:focus-visible{outline:2px solid #ff9bd9;outline-offset:2px}
+.atn-side{width:240px;flex:none;display:flex;flex-direction:column;min-height:0;border-right:1px solid rgba(221,174,255,.14);background:rgba(10,7,20,.55)}
+.atn-side-top{padding:14px}
+.atn-new{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border-radius:13px;font-weight:800;font-size:13px;color:#fff;background:linear-gradient(110deg,#d7359d,#824be7);box-shadow:0 8px 22px rgba(190,43,151,.25)}
+.atn-list{flex:1;min-height:0;overflow-y:auto;padding:0 8px 8px;overscroll-behavior:contain}
+.atn-item{display:flex;align-items:center;gap:4px;padding:9px 8px 9px 12px;margin-bottom:3px;border-radius:11px;color:#d9cde8;cursor:pointer;border:1px solid transparent}
+.atn-item:hover{background:rgba(255,255,255,.05)}
+.atn-item.on{background:rgba(215,55,157,.15);border-color:rgba(255,128,207,.25);color:#fff}
+.atn-item span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.atn-item input{flex:1;min-width:0;font:inherit;font-size:13px;color:#fff;background:rgba(10,7,20,.8);border:1px solid rgba(255,128,207,.5);border-radius:7px;padding:3px 7px;outline:0}
+.atn-item .atn-act{display:none;width:26px;height:26px;border-radius:7px;font-size:11px;color:#c4b7d6}
+.atn-item:hover .atn-act,.atn-item.on .atn-act,.atn-item:focus-within .atn-act{display:block}
+.atn-item .atn-act:hover{background:rgba(255,255,255,.1);color:#fff}
+.atn-empty{padding:14px 12px;color:#9585a9;font-size:12.5px}
+.atn-side-note{padding:10px 16px 14px;color:#9585a9;font-size:11.5px}
+.atn-main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+.atn-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid rgba(221,174,255,.12)}
+.atn-logo{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#d7359d,#824be7);flex:none}
+.atn-title{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.atn-title b{font-size:15px;font-weight:800;letter-spacing:.04em}
+.atn-title small{font-size:11.5px;color:#c4b7d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.atn-ib{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#d9cde8}
+.atn-ib:hover{background:rgba(255,255,255,.09);color:#fff}
+.atn-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 18px 6px;scroll-behavior:smooth}
+.atn-msgs{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.atn-m{display:flex;gap:10px;max-width:100%}
+.atn-m.u{justify-content:flex-end}
+.atn-av{width:30px;height:30px;border-radius:10px;flex:none;display:grid;place-items:center;font-size:13px;color:#fff;background:linear-gradient(135deg,#d7359d,#824be7)}
+.atn-b{min-width:0;max-width:calc(100% - 40px);overflow-wrap:anywhere}
+.atn-m.u .atn-b{max-width:86%;padding:10px 15px;border-radius:18px 18px 4px 18px;color:#fff;background:linear-gradient(120deg,#c92f93,#7a4ae0);white-space:pre-wrap;box-shadow:0 8px 22px rgba(120,60,200,.22)}
+.atn-m.a .atn-b{padding:11px 15px;border-radius:4px 18px 18px 18px;background:rgba(255,255,255,.055);border:1px solid rgba(221,174,255,.13)}
+.atn-m.e .atn-b{padding:11px 15px;border-radius:14px;background:rgba(255,90,120,.1);border:1px solid rgba(255,120,150,.32);color:#ffd7df}
+.atn-md>*:first-child{margin-top:0}.atn-md>*:last-child{margin-bottom:0}
+.atn-md p,.atn-md ul,.atn-md ol,.atn-md blockquote,.atn-md .atn-code,.atn-md .atn-tw{margin:0 0 .7em}
+.atn-md ul,.atn-md ol{padding-left:1.35em}.atn-md li{margin:.15em 0}
+.atn-md .atn-h{font-weight:800;color:#fff;margin:.9em 0 .35em;line-height:1.3}
+.atn-md .h1{font-size:1.25em}.atn-md .h2{font-size:1.15em}.atn-md .h3,.atn-md .h4{font-size:1.05em}
+.atn-md a{color:#ff9bd9;text-decoration:underline;text-underline-offset:2px}
+.atn-md blockquote{padding:2px 0 2px 12px;border-left:3px solid #d7359d;color:#d9cde8}
+.atn-md hr{border:0;border-top:1px solid rgba(221,174,255,.2);margin:.9em 0}
+.atn-md code{font:500 .88em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:.12em .4em;border-radius:6px;background:rgba(0,0,0,.35);color:#ffd0ee}
+.atn-code{border-radius:12px;overflow:hidden;background:rgba(6,4,14,.8);border:1px solid rgba(221,174,255,.14)}
+.atn-code-h{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;font-size:11.5px;color:#c4b7d6;background:rgba(255,255,255,.05)}
+.atn-code-h button{font-size:11.5px;color:#ff9bd9}
+.atn-code pre{margin:0;padding:12px;overflow-x:auto;font-size:13px;line-height:1.55;-webkit-overflow-scrolling:touch}
+.atn-code pre code{padding:0;background:none;color:#f3e9ff;font-size:inherit}
+.atn-tw{overflow-x:auto}
+.atn-md table{border-collapse:collapse;font-size:13px;min-width:100%}
+.atn-md th,.atn-md td{padding:6px 10px;border:1px solid rgba(221,174,255,.2);text-align:left}
+.atn-md th{background:rgba(210,58,163,.14);color:#fff}
+.atn-md .katex{font-size:1.06em}
+.atn-md .katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.atn-caret{display:inline-block;width:7px;height:1.05em;margin-left:2px;vertical-align:-.15em;border-radius:2px;background:#ff9bd9;animation:atnBlink 1s steps(2) infinite}
+@keyframes atnBlink{50%{opacity:0}}
+.atn-dots{display:inline-flex;gap:5px;padding:5px 2px}
+.atn-dots i{width:7px;height:7px;border-radius:50%;background:#ff9bd9;animation:atnDot 1.1s ease-in-out infinite}
+.atn-dots i:nth-child(2){animation-delay:.15s}.atn-dots i:nth-child(3){animation-delay:.3s}
+@keyframes atnDot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.atn-acts{display:flex;gap:4px;margin-top:8px;margin-left:-6px}
+.atn-acts button{display:flex;align-items:center;gap:6px;padding:4px 9px;border-radius:8px;font-size:12px;color:#c4b7d6}
+.atn-acts button:hover{background:rgba(255,255,255,.08);color:#fff}
+.atn-e-retry{margin-top:8px;padding:6px 14px;border-radius:9px;font-weight:700;font-size:12.5px;color:#fff;background:rgba(255,255,255,.12)}
+.atn-hero{text-align:center;padding:26px 8px 8px}
+.atn-hero .atn-logo{width:60px;height:60px;border-radius:19px;font-size:24px;margin:0 auto 14px;box-shadow:0 14px 36px rgba(190,43,151,.35)}
+.atn-hero h2{font-size:22px!important;font-weight:850;color:#fff;margin-bottom:4px}
+.atn-hero p{color:#c4b7d6;margin-bottom:18px}
+.atn-chips{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:560px;margin:0 auto}
+.atn-chips button{padding:12px 14px;text-align:left;border-radius:14px;font-size:13px;color:#eadff7;background:rgba(255,255,255,.05);border:1px solid rgba(221,174,255,.16);transition:border-color .2s,background .2s,transform .2s}
+.atn-chips button:hover{border-color:rgba(255,128,207,.45);background:rgba(215,55,157,.1);transform:translateY(-2px)}
+.atn-gate{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px;text-align:center}
+.atn-gate p{color:#c4b7d6;max-width:340px}
+.atn-gate button{padding:12px 22px;border-radius:13px;font-weight:800;color:#fff;background:linear-gradient(110deg,#d7359d,#824be7)}
+.atn-foot{padding:8px 14px calc(12px + env(safe-area-inset-bottom,0px))}
+.atn-box{max-width:760px;margin:0 auto;display:flex;align-items:flex-end;gap:8px;padding:8px 8px 8px 16px;border-radius:20px;background:rgba(10,7,20,.75);border:1px solid rgba(221,174,255,.24);transition:border-color .2s}
+.atn-box:focus-within{border-color:rgba(255,128,207,.55)}
+.atn-box textarea{flex:1;min-width:0;resize:none;max-height:160px;padding:7px 0;font:inherit;color:#fff;background:none;border:0;outline:0}
+.atn-box textarea::placeholder{color:#9585a9}
+.atn-send{width:40px;height:40px;flex:none;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(110deg,#d7359d,#824be7)}
+.atn-send:disabled{opacity:.4;cursor:default}
+.atn-send.stop{background:rgba(255,255,255,.16)}
+.atn-fine{max-width:760px;margin:6px auto 0;text-align:center;font-size:11px;color:#9585a9}
+.atn-toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);padding:8px 16px;border-radius:999px;font-size:12.5px;color:#fff;background:rgba(40,25,62,.96);border:1px solid rgba(221,174,255,.3);z-index:6;pointer-events:none}
+.atn-scrim{display:none}
+.atn-narrow-only{display:none}
+@media(max-width:760px){
+ .atn-fab{right:14px;bottom:14px;height:50px}
+ .atn-panel{inset:0;width:100%;height:100dvh;border-radius:0;border:0;animation-name:atnInM}
+ @keyframes atnInM{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+ .atn-narrow-only{display:grid}
+ .atn-fullbtn{display:none!important}
+ .atn-side{position:absolute;inset:0 auto 0 0;z-index:5;width:min(310px,86vw);transform:translateX(-104%);transition:transform .25s;background:rgba(14,9,26,.99)}
+ .atn-drawer .atn-side{transform:none}
+ .atn-drawer .atn-scrim{display:block;position:absolute;inset:0;z-index:4;background:rgba(0,0,0,.55)}
+ .atn-item .atn-act{display:block}
+ .atn-chips{grid-template-columns:1fr}
+ .atn-scroll{padding:14px 12px 4px}
+ .atn-b{font-size:15px}
+ .atn-fine{display:none}
+}
+@media(prefers-reduced-motion:reduce){.atn-panel,.atn-fab,.atn-caret,.atn-dots i{animation:none!important;transition:none!important}.atn-scroll{scroll-behavior:auto}}
+</style>
+
 </head>
 
 <body>
@@ -2737,5 +2851,330 @@ function attGoTo(id){
  hook();
 })();
 </script>
+<!-- ATTEN — AI STUDY COMPANION -->
+<button id="atnFab" class="atn-fab atn-off" type="button" aria-label="Open ATTEN, your AI study companion" aria-expanded="false" aria-controls="atnPanel"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span>ATTEN</span></button>
+<section id="atnPanel" class="atn-panel atn-off" role="dialog" aria-label="ATTEN chat">
+ <aside class="atn-side" id="atnSide" aria-label="Chat history">
+  <div class="atn-side-top"><button id="atnNew" class="atn-new" type="button"><i class="fa-solid fa-plus" aria-hidden="true"></i> New chat</button></div>
+  <div id="atnList" class="atn-list"></div>
+  <p class="atn-side-note">Chats are saved to your account.</p>
+ </aside>
+ <div class="atn-scrim" id="atnScrim"></div>
+ <div class="atn-main">
+  <header class="atn-head">
+   <button id="atnMenu" class="atn-ib atn-narrow-only" type="button" aria-label="Chat history"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+   <div class="atn-logo" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+   <div class="atn-title"><b>ATTEN</b><small>Your Personal AI Study Companion</small></div>
+   <button id="atnFull" class="atn-ib atn-fullbtn" type="button" aria-label="Expand to fullscreen"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+   <button id="atnClose" class="atn-ib" type="button" aria-label="Close ATTEN"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  </header>
+  <div id="atnScroll" class="atn-scroll"><div id="atnMsgs" class="atn-msgs" role="log"></div></div>
+  <div id="atnGate" class="atn-gate atn-off">
+   <div class="atn-logo" aria-hidden="true"><i class="fa-solid fa-lock"></i></div>
+   <p id="atnGateText">Sign in with Google to chat with ATTEN and keep your chat history.</p>
+   <button id="atnGateBtn" type="button">Continue with Google</button>
+  </div>
+  <footer class="atn-foot" id="atnFoot">
+   <div class="atn-box"><textarea id="atnInput" rows="1" maxlength="4000" placeholder="Ask ATTEN anything… Hindi, English or Hinglish" aria-label="Message ATTEN"></textarea><button id="atnSend" class="atn-send" type="button" aria-label="Send message"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button></div>
+   <p class="atn-fine">ATTEN can make mistakes. Check important facts with your textbook or teacher.</p>
+  </footer>
+ </div>
+</section>
+
+<script id="atten-js">
+/* ATTEN chat client. Talks only to the Supabase Edge Function "atten-chat"; no OpenAI key lives here. */
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const fab=$('atnFab'),panel=$('atnPanel');
+if(!fab||!panel)return;
+const FN_URL=(typeof SUPABASE_URL==='string'?SUPABASE_URL:'')+'/functions/v1/atten-chat';
+const S={open:false,full:false,ready:false,uid:null,convs:[],active:null,msgs:[],busy:false,ctl:null,persisted:false,failText:null,renaming:null,katex:0};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const authed=()=>{try{return !!(supabaseClient&&currentUser&&currentUser.id&&!guestMode)}catch(_){return false}};
+const narrow=()=>matchMedia('(max-width:760px)').matches;
+
+/* ---------- KaTeX (lazy) ---------- */
+function loadKatex(){
+ if(S.katex)return;S.katex=1;
+ const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css';document.head.appendChild(l);
+ const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js';
+ s.onload=()=>{S.katex=2;if(S.open)renderAll(true)};s.onerror=()=>{S.katex=-1};document.head.appendChild(s);
+}
+function tex(t,disp){
+ if(window.katex){try{return katex.renderToString(t,{displayMode:disp,throwOnError:false,trust:false,strict:'ignore'})}catch(_){}}
+ else if(S.katex===0)loadKatex();
+ return '<span>'+esc(disp?'$$'+t+'$$':'$'+t+'$')+'</span>';
+}
+
+/* ---------- safe Markdown (escapes everything first) ---------- */
+function md(src){
+ const keep=[];const hold=h=>'\u0000'+(keep.push(h)-1)+'\u0000';const holdB=h=>'\u0001'+(keep.push(h)-1)+'\u0001';
+ src=String(src).replace(/[\u0000\u0001]/g,'');
+ src=src.replace(/```([\w+#.-]*)[^\S\n]*\n?([\s\S]*?)(?:```|$)/g,(m,l,c)=>holdB('<div class="atn-code"><div class="atn-code-h"><span>'+esc(l||'code')+'</span><button type="button" data-a="cc">Copy</button></div><pre><code>'+esc(c.replace(/\n$/,''))+'</code></pre></div>'));
+ src=src.replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]/g,(m,a,b)=>holdB(tex(a!=null?a:b,true)));
+ src=src.replace(/\\\(([\s\S]+?)\\\)/g,(m,a)=>hold(tex(a,false)));
+ src=src.replace(/(^|[^\\$\w])\$([^\s$](?:[^$\n]*?[^\s$])?)\$(?![\w$])/g,(m,p,t)=>p+hold(tex(t,false)));
+ src=esc(src);
+ const inl=t=>t.replace(/`([^`\n]+)`/g,(m,c)=>hold('<code>'+c+'</code>'))
+  .replace(/\*\*([^*\n]+?)\*\*/g,'<strong>$1</strong>')
+  .replace(/(^|[^*\w])\*([^*\s][^*\n]*?)\*(?![*\w])/g,'$1<em>$2</em>')
+  .replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+ const L=src.split('\n');let out='',i=0;
+ const isList=l=>/^\s*([-*+]|\d+[.)])\s+/.test(l);
+ const isSep=l=>/^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(l);
+ const cells=l=>l.trim().replace(/^\||\|$/g,'').split('|').map(x=>inl(x.trim()));
+ const block=l=>/^\u0001\d+\u0001\s*$/.test(l)||/^(#{1,4})\s/.test(l)||isList(l)||/^&gt;/.test(l)||/^\s*(-{3,}|\*{3,})\s*$/.test(l);
+ while(i<L.length){
+  const l=L[i];let m;
+  if(!l.trim()){i++;continue}
+  if(/^\u0001\d+\u0001\s*$/.test(l)){out+=l.trim();i++;continue}
+  if((m=l.match(/^(#{1,4})\s+(.+)/))){out+='<div class="atn-h h'+m[1].length+'">'+inl(m[2])+'</div>';i++;continue}
+  if(/^\s*(-{3,}|\*{3,})\s*$/.test(l)){out+='<hr>';i++;continue}
+  if(/^&gt;/.test(l)){let q=[];while(i<L.length&&/^&gt;/.test(L[i])){q.push(inl(L[i].replace(/^&gt;\s?/,'')));i++}out+='<blockquote>'+q.join('<br>')+'</blockquote>';continue}
+  if(l.includes('|')&&i+1<L.length&&isSep(L[i+1])){
+   const h=cells(l);i+=2;let rows='';
+   while(i<L.length&&L[i].includes('|')&&L[i].trim()){rows+='<tr>'+cells(L[i]).map(c=>'<td>'+c+'</td>').join('')+'</tr>';i++}
+   out+='<div class="atn-tw"><table><thead><tr>'+h.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>';continue}
+  if(isList(l)){const ord=/^\s*\d/.test(l);let it='';
+   while(i<L.length&&isList(L[i])){it+='<li>'+inl(L[i].replace(/^\s*([-*+]|\d+[.)])\s+/,''))+'</li>';i++}
+   out+=(ord?'<ol>':'<ul>')+it+(ord?'</ol>':'</ul>');continue}
+  let p=[];while(i<L.length&&L[i].trim()&&!block(L[i])&&!(L[i].includes('|')&&i+1<L.length&&isSep(L[i+1]))){p.push(inl(L[i]));i++}
+  if(!p.length){p.push(inl(L[i]));i++}
+  out+='<p>'+p.join('<br>')+'</p>';
+ }
+ for(let k=0;k<2;k++)out=out.replace(/[\u0000\u0001](\d+)[\u0000\u0001]/g,(m,n)=>keep[n]);
+ return out;
+}
+
+/* ---------- rendering ---------- */
+const msgsEl=$('atnMsgs'),scrollEl=$('atnScroll');
+const nearBottom=()=>scrollEl.scrollHeight-scrollEl.scrollTop-scrollEl.clientHeight<90;
+const toBottom=(force)=>{if(force||S.stick)scrollEl.scrollTop=scrollEl.scrollHeight};
+function msgHtml(m,idx,last){
+ if(m.role==='user')return '<div class="atn-m u" data-i="'+idx+'"><div class="atn-b">'+esc(m.content)+'</div></div>';
+ if(m.role==='error')return '<div class="atn-m e" data-i="'+idx+'"><div class="atn-b">'+esc(m.content)+'<br><button type="button" class="atn-e-retry" data-a="retry"><i class="fa-solid fa-rotate-right"></i> Retry</button></div></div>';
+ const body=m.pending&&!m.content?'<span class="atn-dots" aria-label="ATTEN is thinking"><i></i><i></i><i></i></span>':'<div class="atn-md">'+md(m.content)+(m.pending?'<span class="atn-caret"></span>':'')+'</div>';
+ const acts=!m.pending&&m.content?'<div class="atn-acts"><button type="button" data-a="copy" aria-label="Copy response"><i class="fa-regular fa-copy"></i> Copy</button>'+(last&&S.active&&!S.busy?'<button type="button" data-a="regen" aria-label="Regenerate response"><i class="fa-solid fa-rotate"></i> Regenerate</button>':'')+'</div>':'';
+ return '<div class="atn-m a" data-i="'+idx+'"><div class="atn-av" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></div><div class="atn-b">'+body+acts+'</div></div>';
+}
+const CHIPS=['Explain a tricky chapter in simple words','Make 5 MCQs to test me','Help me plan today\u2019s study','Explain my last assessment'];
+function hero(){return '<div class="atn-hero"><div class="atn-logo"><i class="fa-solid fa-wand-magic-sparkles"></i></div><h2>Hi, I\u2019m ATTEN</h2><p>Your Personal AI Study Companion. Ask in Hindi, English or Hinglish.</p><div class="atn-chips">'+CHIPS.map(c=>'<button type="button" data-a="chip">'+esc(c)+'</button>').join('')+'</div></div>'}
+function renderAll(keepScroll){
+ const was=scrollEl.scrollTop;
+ msgsEl.innerHTML=S.msgs.length?S.msgs.map((m,i)=>msgHtml(m,i,i===S.msgs.length-1)).join(''):hero();
+ if(keepScroll)scrollEl.scrollTop=was;else toBottom(true);
+}
+let raf=0;
+function paintLast(){
+ if(raf)return;
+ raf=requestAnimationFrame(()=>{raf=0;const i=S.msgs.length-1,m=S.msgs[i];const el=msgsEl.lastElementChild;
+  if(!m||!el||+el.dataset.i!==i){renderAll();return}
+  el.outerHTML=msgHtml(m,i,true);toBottom()});
+}
+function renderList(){
+ const L=$('atnList');
+ if(!S.convs.length){L.innerHTML='<div class="atn-empty">Your chats will appear here.</div>';return}
+ L.innerHTML=S.convs.map(c=>{
+  if(S.renaming===c.id)return '<div class="atn-item on" data-id="'+c.id+'"><input maxlength="80" value="'+esc(c.title)+'" aria-label="Chat name"></div>';
+  return '<div class="atn-item'+(c.id===S.active?' on':'')+'" data-id="'+c.id+'" tabindex="0" role="button"><span>'+esc(c.title)+'</span><button type="button" class="atn-act" data-a="ren" aria-label="Rename chat"><i class="fa-solid fa-pen"></i></button><button type="button" class="atn-act" data-a="del" aria-label="Delete chat"><i class="fa-regular fa-trash-can"></i></button></div>'}).join('');
+ const inp=L.querySelector('input');if(inp){inp.focus();inp.select()}
+}
+function toast(t){const o=panel.querySelector('.atn-toast');if(o)o.remove();const d=document.createElement('div');d.className='atn-toast';d.textContent=t;panel.querySelector('.atn-main').appendChild(d);setTimeout(()=>d.remove(),2200)}
+function setBusy(b){
+ S.busy=b;const sb=$('atnSend');
+ sb.classList.toggle('stop',b);sb.disabled=false;
+ sb.innerHTML=b?'<i class="fa-solid fa-stop" aria-hidden="true"></i>':'<i class="fa-solid fa-arrow-up" aria-hidden="true"></i>';
+ sb.setAttribute('aria-label',b?'Stop generating':'Send message');
+ $('atnList').style.pointerEvents=b?'none':'';$('atnList').style.opacity=b?.55:'';
+}
+function gate(){
+ const ok=authed();
+ $('atnGate').classList.toggle('atn-off',ok);$('atnFoot').classList.toggle('atn-off',!ok);$('atnScroll').classList.toggle('atn-off',!ok);
+ $('atnNew').disabled=!ok;
+ if(!ok){let g=false;try{g=!!guestMode}catch(_){}
+  $('atnGateText').textContent=g?'ATTEN needs a Google account so your chats stay private and saved. Guest mode can\u2019t use ATTEN.':'Sign in with Google to chat with ATTEN and keep your chat history.';
+  $('atnList').innerHTML='<div class="atn-empty">Sign in to see your chats.</div>'}
+ return ok;
+}
+
+/* ---------- data (RLS-protected reads; writes happen in the Edge Function) ---------- */
+async function loadConvs(){
+ const {data,error}=await supabaseClient.from('atten_conversations').select('id,title,updated_at').order('updated_at',{ascending:false}).limit(60);
+ if(error){console.warn('ATTEN history:',error.message);toast('Could not load chat history.');return}
+ S.convs=data||[];renderList();
+}
+async function openConv(id){
+ if(S.busy)return;
+ S.active=id;S.msgs=[];renderList();msgsEl.innerHTML='<div class="atn-empty" style="text-align:center">Loading…</div>';closeDrawer();
+ const {data,error}=await supabaseClient.from('atten_messages').select('id,role,content').eq('conversation_id',id).order('id',{ascending:true}).limit(500);
+ if(S.active!==id)return;
+ if(error){toast('Could not open that chat.');S.msgs=[]}else S.msgs=(data||[]).map(m=>({role:m.role,content:m.content}));
+ renderAll();
+}
+function newChat(){if(S.busy)return;S.active=null;S.msgs=[];S.failText=null;renderList();renderAll();closeDrawer();$('atnInput').focus()}
+async function renameConv(id,title){
+ S.renaming=null;title=title.trim().slice(0,80);const c=S.convs.find(x=>x.id===id);
+ if(c&&title&&title!==c.title){const old=c.title;c.title=title;
+  const {error}=await supabaseClient.from('atten_conversations').update({title}).eq('id',id);
+  if(error){c.title=old;toast('Could not rename chat.')}}
+ renderList();
+}
+async function deleteConv(id){
+ if(!confirm('Delete this chat? This cannot be undone.'))return;
+ const {error}=await supabaseClient.from('atten_conversations').delete().eq('id',id);
+ if(error){toast('Could not delete chat.');return}
+ S.convs=S.convs.filter(c=>c.id!==id);if(S.active===id){S.active=null;S.msgs=[];renderAll()}renderList();
+}
+
+/* ---------- app context (browser-side data the student already has) ---------- */
+function appContext(){
+ const c={};
+ try{
+  if(typeof academicState!=='undefined'&&academicState){
+   if(academicState.class)c.class=String(academicState.class);
+   if(academicState.stream)c.stream=String(academicState.stream);
+   if(academicState.subject&&academicState.subject[0])c.subject=String(academicState.subject[0]).slice(0,60);
+   if(academicState.chapters&&academicState.chapters.length)c.chapters=academicState.chapters.slice(0,6).map(x=>String(x).slice(0,80));
+  }
+  const raw=localStorage.getItem('attenro_academic_results_'+currentUser.id);
+  if(raw){const h=JSON.parse(raw);if(Array.isArray(h))c.recent_assessments=h.slice(0,5).map(x=>({title:String(x.title||'').slice(0,70),class:String(x.class||''),subject:String(x.subject||'').slice(0,60),chapters:(x.chapters||[]).slice(0,4).map(y=>String(y).slice(0,80)),score_percent:Number(x.score)||0,correct:Number(x.correct)||0,total:Number(x.total)||0,date:String(x.createdAt||'').slice(0,10)}))}
+ }catch(_){}
+ return c;
+}
+
+/* ---------- sending / streaming ---------- */
+async function send(text,regen){
+ if(S.busy)return;
+ if(!authed()){gate();return}
+ text=(text||'').trim();
+ if(!regen&&!text)return;
+ if(!regen&&text.length>4000){toast('Messages can be at most 4000 characters.');return}
+ // tidy local state
+ while(S.msgs.length&&(S.msgs[S.msgs.length-1].role==='error'||(regen&&S.msgs[S.msgs.length-1].role==='assistant')))S.msgs.pop();
+ if(!regen)S.msgs.push({role:'user',content:text});
+ const a={role:'assistant',content:'',pending:true};S.msgs.push(a);
+ S.persisted=false;S.stick=true;setBusy(true);renderAll();
+ let failed=null;
+ try{
+  const {data}=await supabaseClient.auth.getSession();
+  const tok=data&&data.session&&data.session.access_token;
+  if(!tok)throw {message:'Your session has expired. Please sign in again.'};
+  S.ctl=new AbortController();
+  const r=await fetch(FN_URL,{method:'POST',signal:S.ctl.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok,apikey:SUPABASE_KEY},
+   body:JSON.stringify({message:regen?undefined:text,conversation_id:S.active||undefined,regenerate:!!regen,context:appContext()})});
+  if(!r.ok||!r.body){let e={};try{e=(await r.json()).error||{}}catch(_){}throw {message:e.message||'ATTEN could not respond right now. Please try again.'}}
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+  for(;;){
+   const {done,value}=await rd.read();if(done)break;
+   buf+=dec.decode(value,{stream:true});let k;
+   while((k=buf.indexOf('\n\n'))>=0){
+    const blk=buf.slice(0,k);buf=buf.slice(k+2);
+    const ev=(blk.match(/^event:\s*(.+)$/m)||[])[1],dl=(blk.match(/^data:\s*(.+)$/m)||[])[1];if(!ev||!dl)continue;
+    let d;try{d=JSON.parse(dl)}catch(_){continue}
+    if(ev==='meta'){S.persisted=!!d.user_saved;
+     if(d.conversation_id&&!S.active){S.active=d.conversation_id;S.convs.unshift({id:d.conversation_id,title:d.title||'New chat'});renderList()}}
+    else if(ev==='delta'){a.content+=d.t;paintLast()}
+    else if(ev==='error'){failed=d.message||'ATTEN ran into a problem.'}
+   }
+  }
+ }catch(e){
+  if(e&&e.name==='AbortError'){/* student pressed Stop */}
+  else failed=(e&&e.message)||'Network problem. Check your connection and try again.';
+ }
+ a.pending=false;S.ctl=null;
+ if(!a.content.trim()){const i=S.msgs.indexOf(a);if(i>-1)S.msgs.splice(i,1)}
+ if(failed){S.failText=text;S.msgs.push({role:'error',content:failed})}
+ else if(S.active){const c=S.convs.find(x=>x.id===S.active);if(c){S.convs=[c].concat(S.convs.filter(x=>x!==c));renderList()}}
+ setBusy(false);renderAll(true);toBottom(true);
+}
+function stop(){if(S.ctl)S.ctl.abort()}
+function retry(){
+ // If the server already saved the student's message, regenerate; otherwise send it again.
+ if(S.persisted&&S.active)return send('',true);
+ let t=S.failText;while(S.msgs.length&&S.msgs[S.msgs.length-1].role==='error')S.msgs.pop();
+ if(S.msgs.length&&S.msgs[S.msgs.length-1].role==='user'&&S.msgs[S.msgs.length-1].content===t)S.msgs.pop();
+ send(t||'');
+}
+function submit(){const ta=$('atnInput');if(S.busy)return;const t=ta.value;if(!t.trim())return;ta.value='';fit();send(t)}
+function fit(){const ta=$('atnInput');ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,160)+'px'}
+function copyText(t,btn){
+ const ok=()=>{if(btn){const o=btn.innerHTML;btn.textContent='Copied';setTimeout(()=>{btn.innerHTML=o},1400)}};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>toast('Copy failed.'));return}
+ const x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{document.execCommand('copy');ok()}catch(_){toast('Copy failed.')}x.remove();
+}
+
+/* ---------- open / close ---------- */
+function lock(){document.documentElement.classList.toggle('atn-lock',S.open&&(narrow()||S.full))}
+function closeDrawer(){panel.classList.remove('atn-drawer')}
+function reset(){S.uid=null;S.convs=[];S.active=null;S.msgs=[];S.ready=false;S.failText=null;if(S.ctl)S.ctl.abort()}
+function openPanel(){
+ S.open=true;panel.classList.remove('atn-off');fab.classList.add('atn-off');fab.setAttribute('aria-expanded','true');lock();
+ const uid=authed()?currentUser.id:null;
+ if(S.uid!==uid){reset();S.uid=uid}
+ if(gate()){
+  init();
+  if(!S.ready){S.ready=true;renderAll();loadConvs()}
+  setTimeout(()=>$('atnInput').focus(),60);
+ }
+}
+function closePanel(){
+ S.open=false;panel.classList.add('atn-off');closeDrawer();lock();fab.setAttribute('aria-expanded','false');
+ if(document.getElementById('dashboardPage')&&!document.getElementById('dashboardPage').classList.contains('hidden'))fab.classList.remove('atn-off');
+ fab.focus({preventScroll:true});
+}
+function toggleFull(){S.full=!S.full;panel.classList.toggle('atn-full',S.full);$('atnFull').innerHTML='<i class="fa-solid fa-'+(S.full?'compress':'expand')+'" aria-hidden="true"></i>';$('atnFull').setAttribute('aria-label',S.full?'Exit fullscreen':'Expand to fullscreen');lock()}
+
+/* ---------- one-time wiring (runs on first open) ---------- */
+let inited=false;
+function init(){
+ if(inited)return;inited=true;
+ $('atnSend').addEventListener('click',()=>S.busy?stop():submit());
+ const ta=$('atnInput');
+ ta.addEventListener('input',fit);
+ ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();submit()}});
+ $('atnNew').addEventListener('click',newChat);
+ $('atnMenu').addEventListener('click',()=>panel.classList.toggle('atn-drawer'));
+ $('atnScrim').addEventListener('click',closeDrawer);
+ $('atnFull').addEventListener('click',toggleFull);
+ $('atnClose').addEventListener('click',closePanel);
+ scrollEl.addEventListener('scroll',()=>{S.stick=nearBottom()},{passive:true});
+ msgsEl.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='chip'){send(b.textContent)}
+  else if(a==='retry')retry();
+  else if(a==='regen')send('',true);
+  else if(a==='copy'){const m=S.msgs[+b.closest('.atn-m').dataset.i];if(m)copyText(m.content,b)}
+  else if(a==='cc'){const c=b.closest('.atn-code').querySelector('code');copyText(c?c.textContent:'',b)}
+ });
+ $('atnList').addEventListener('click',e=>{
+  const it=e.target.closest('.atn-item');if(!it||e.target.tagName==='INPUT')return;const id=it.dataset.id;
+  const b=e.target.closest('[data-a]');
+  if(b&&b.dataset.a==='ren'){S.renaming=id;renderList()}
+  else if(b&&b.dataset.a==='del')deleteConv(id);
+  else openConv(id);
+ });
+ $('atnList').addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'){if(e.key==='Enter')renameConv(S.renaming,e.target.value);else if(e.key==='Escape'){S.renaming=null;renderList()}return}
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('atn-item')){e.preventDefault();openConv(e.target.dataset.id)}
+ });
+ $('atnList').addEventListener('focusout',e=>{if(e.target.tagName==='INPUT'&&S.renaming)renameConv(S.renaming,e.target.value)});
+ $('atnGateBtn').addEventListener('click',()=>{try{googleLogin()}catch(_){}});
+ panel.addEventListener('keydown',e=>{if(e.key==='Escape'&&!S.renaming){e.stopPropagation();closePanel()}});
+ matchMedia('(max-width:760px)').addEventListener&&matchMedia('(max-width:760px)').addEventListener('change',lock);
+}
+
+/* ---------- visibility: only inside the signed-in dashboard ---------- */
+fab.addEventListener('click',openPanel);
+const dash=$('dashboardPage');
+function sync(){
+ const show=!!dash&&!dash.classList.contains('hidden');
+ if(!show){if(S.open){S.open=false;panel.classList.add('atn-off');closeDrawer();lock()}fab.classList.add('atn-off');if(S.uid!==null&&!authed())reset()}
+ else if(!S.open)fab.classList.remove('atn-off');
+}
+if(dash){new MutationObserver(sync).observe(dash,{attributes:true,attributeFilter:['class']});sync()}
+})();
+</script>
+
 </body>
 </html>
