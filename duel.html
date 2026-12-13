@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ATTENRO DUEL — Multiplayer Knowledge Battle Arena</title>
+<meta name="theme-color" content="#07050f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--pink:#ff3fb0;--violet:#8a5cf6;--blue:#38b6ff;--ink:#f6efff;--mute:#b9aad0;--line:rgba(190,150,255,.2);--glass:rgba(24,16,44,.62)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font:500 15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#07050f;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60% 50% at 15% 10%,rgba(255,63,176,.22),transparent 70%),radial-gradient(55% 55% at 90% 20%,rgba(56,182,255,.2),transparent 70%),radial-gradient(70% 60% at 50% 105%,rgba(138,92,246,.3),transparent 70%)}
+.stage{position:fixed;inset:0;z-index:-1;perspective:900px;overflow:hidden;pointer-events:none}
+.ring,.shard{position:absolute;transform-style:preserve-3d}
+.ring{border-radius:50%;border:2px solid rgba(138,92,246,.5);box-shadow:0 0 30px rgba(255,63,176,.25),inset 0 0 30px rgba(56,182,255,.15);animation:spin 18s linear infinite}
+.shard{width:60px;height:60px;border:2px solid rgba(56,182,255,.5);background:linear-gradient(135deg,rgba(255,63,176,.18),rgba(56,182,255,.1));animation:float 9s ease-in-out infinite}
+@keyframes spin{to{transform:rotateX(70deg) rotateZ(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0) rotateX(20deg) rotateY(0)}50%{transform:translateY(-26px) rotateX(60deg) rotateY(180deg)}}
+header{display:flex;align-items:center;gap:12px;padding:14px clamp(14px,3vw,34px)}
+.back{color:var(--ink);text-decoration:none;padding:9px 14px;border-radius:12px;background:var(--glass);border:1px solid var(--line);font-weight:700;font-size:13px}
+.brand{font-weight:800;letter-spacing:.14em;font-size:15px;background:linear-gradient(100deg,var(--pink),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sp{flex:1}
+.me{display:flex;align-items:center;gap:9px;padding:5px 12px 5px 5px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:13px;font-weight:700}
+.av{width:34px;height:34px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--pink),var(--violet));flex:none;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+main{max-width:1100px;margin:0 auto;padding:10px clamp(14px,3vw,34px) 60px}
+.view{display:none;animation:vin .5s cubic-bezier(.22,.75,.22,1)}.view.on{display:block}
+@keyframes vin{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.hero{text-align:center;padding:30px 0 26px}
+.hero h1{font-size:clamp(38px,8vw,76px);font-weight:800;line-height:1;letter-spacing:.06em;background:linear-gradient(100deg,var(--pink),var(--violet) 50%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 30px rgba(255,63,176,.35))}
+.hero p{color:var(--mute);margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1000px}
+.card{position:relative;padding:26px 22px;border-radius:22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.45);transition:transform .25s ease,border-color .25s,box-shadow .25s;transform-style:preserve-3d;cursor:pointer}
+.card:hover{border-color:rgba(255,100,200,.6);box-shadow:0 28px 70px rgba(255,63,176,.22)}
+.card h3{font-size:20px;letter-spacing:.06em;margin:8px 0 6px}.card p{color:var(--mute);font-size:13.5px}
+.card .ic{font-size:34px}
+.card.off{opacity:.55;cursor:not-allowed}
+.tag{display:inline-block;margin-top:12px;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.08em;background:rgba(255,255,255,.08)}
+.panel{border-radius:22px;padding:22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.joinbox{max-width:460px;margin:22px auto 0;display:none}.joinbox.on{display:block}
+input,select{width:100%;padding:12px 14px;border-radius:12px;font:inherit;color:var(--ink);background:rgba(8,5,18,.75);border:1px solid var(--line);outline:0}
+input:focus,select:focus{border-color:var(--pink)}
+select option{background:#150e26}
+#codeIn{text-align:center;font-size:26px;font-weight:800;letter-spacing:.35em;text-transform:uppercase}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:800;letter-spacing:.04em;color:#fff;padding:13px 22px;border-radius:14px;background:linear-gradient(110deg,var(--pink),var(--violet) 60%,var(--blue));box-shadow:0 10px 28px rgba(190,43,151,.35);transition:transform .18s,filter .18s,opacity .18s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.btn:active{transform:translateY(0) scale(.98)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.ghost{background:rgba(255,255,255,.08);box-shadow:none;border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lobby{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.arena{display:flex;align-items:center;justify-content:center;gap:0;padding:26px 6px 14px;perspective:900px}
+.pl{width:150px;text-align:center;padding:18px 10px;border-radius:20px;background:rgba(10,6,22,.6);border:1px solid var(--line);transform:rotateY(14deg);transition:.4s;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.pl.r{transform:rotateY(-14deg)}
+.pl .av{width:64px;height:64px;margin:0 auto 8px;font-size:24px;box-shadow:0 0 0 3px rgba(255,63,176,.35),0 0 26px rgba(138,92,246,.5)}
+.pl b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl small{color:var(--mute);font-size:11.5px}
+.pl.empty{opacity:.6;border-style:dashed}.pl.empty .av{background:rgba(255,255,255,.08);box-shadow:none;animation:pulse 1.6s infinite}
+.pl.ready{border-color:#47f0a4;box-shadow:0 0 30px rgba(71,240,164,.25)}
+.pl.joined{animation:joined .9s ease}
+@keyframes joined{0%{box-shadow:0 0 0 rgba(56,182,255,0);transform:rotateY(14deg) scale(.9)}40%{box-shadow:0 0 50px rgba(56,182,255,.9)}100%{transform:rotateY(14deg) scale(1)}}
+@keyframes pulse{50%{opacity:.35}}
+.badge{display:inline-block;margin-left:5px;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:800;background:linear-gradient(110deg,var(--pink),var(--violet))}
+.link{flex:1;min-width:80px;max-width:140px;height:44px}
+.link svg{width:100%;height:100%}
+.link path{stroke:url(#lg);stroke-width:2.5;fill:none;stroke-dasharray:6 8;animation:dash 1s linear infinite}
+.link.off path{stroke:rgba(255,255,255,.2)}
+@keyframes dash{to{stroke-dashoffset:-14}}
+.vs{font-weight:800;font-size:13px;color:var(--mute);letter-spacing:.2em;text-align:center}
+.code{font-size:34px;font-weight:800;letter-spacing:.3em;text-align:center;padding:10px;border-radius:16px;background:rgba(8,5,18,.7);border:1px dashed rgba(255,100,200,.5)}
+label{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mute);margin:12px 0 5px}
+.chs{max-height:170px;overflow:auto;padding:6px 10px;border-radius:12px;background:rgba(8,5,18,.6);border:1px solid var(--line)}
+.chs label{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:13px;letter-spacing:0;color:var(--ink);font-weight:600;cursor:pointer}
+.chs input{width:auto}
+.sum div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}.sum span{color:var(--mute)}
+.note{color:var(--mute);font-size:12.5px;margin-top:8px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;padding:11px 18px;border-radius:14px;background:rgba(30,18,56,.96);border:1px solid var(--line);font-weight:700;font-size:13.5px;z-index:50;transition:.3s;max-width:92vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.err{border-color:rgba(255,90,120,.6);color:#ffd7df}
+.center{text-align:center;padding:50px 10px}.center p{color:var(--mute);margin:8px 0 18px}
+@media(max-width:860px){.cards{grid-template-columns:1fr}.lobby{grid-template-columns:1fr}.pl{width:120px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage" aria-hidden="true">
+ <div class="ring" style="width:520px;height:520px;left:-140px;top:12%"></div>
+ <div class="ring" style="width:340px;height:340px;right:-70px;top:48%;animation-duration:26s"></div>
+ <div class="shard" style="left:12%;top:70%"></div><div class="shard" style="right:14%;top:14%;animation-delay:-3s;width:44px;height:44px"></div>
+ <div class="shard" style="left:46%;top:6%;animation-delay:-6s;width:34px;height:34px"></div>
+</div>
+
+<header>
+ <a class="back" href="index.html" id="backLink">← ATTENRO</a>
+ <span class="brand">DUEL ARENA</span><span class="sp"></span>
+ <div class="me" id="meChip" style="display:none"><span class="av" id="meAv"></span><span id="meName"></span></div>
+</header>
+
+<main>
+ <section class="view on" id="vLoad"><div class="center"><p>Entering the arena…</p></div></section>
+
+ <section class="view" id="vGate"><div class="center">
+  <h1 class="brand" style="font-size:30px">DUEL ARENA</h1>
+  <p>Sign in on ATTENRO first, then come back to challenge your friends.</p>
+  <a class="btn" href="index.html" style="display:inline-block;text-decoration:none">Go to ATTENRO to sign in</a>
+  <p class="note" id="gateNote"></p>
+ </div></section>
+
+ <section class="view" id="vHome">
+  <div class="hero"><h1>DUEL</h1><p>Challenge your friends. Race against time. Prove your knowledge.</p></div>
+  <div class="cards">
+   <div class="card tilt" id="cCreate" tabindex="0" role="button"><div class="ic">⚔️</div><h3>CREATE ROOM</h3><p>Set up a match and invite a friend with a code or link.</p></div>
+   <div class="card tilt" id="cJoin" tabindex="0" role="button"><div class="ic">🔑</div><h3>JOIN ROOM</h3><p>Got a room code? Jump straight into your friend's lobby.</p></div>
+   <div class="card tilt off"><div class="ic">⚡</div><h3>QUICK PLAY</h3><p>Match with a random opponent.</p><span class="tag">COMING SOON</span></div>
+  </div>
+  <div class="joinbox panel" id="joinBox">
+   <label for="codeIn" style="text-align:center">ENTER 6-CHARACTER ROOM CODE</label>
+   <input id="codeIn" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="••••••">
+   <div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="joinGo">JOIN</button></div>
+  </div>
+ </section>
+
+ <section class="view" id="vLobby">
+  <div class="lobby">
+   <div class="panel">
+    <div class="arena" id="arena"></div>
+    <div class="code" id="roomCode">------</div>
+    <div class="row" style="justify-content:center;margin-top:12px">
+     <button class="btn ghost" id="copyLink">Copy invite link</button>
+     <button class="btn ghost" id="waBtn">Share on WhatsApp</button>
+    </div>
+    <div class="row" style="justify-content:center;margin-top:18px">
+     <button class="btn" id="readyBtn">I'M READY</button>
+     <button class="btn" id="startBtn" style="display:none">START MATCH</button>
+     <button class="btn ghost" id="leaveBtn">Leave</button>
+    </div>
+    <p class="note" id="lobbyNote" style="text-align:center"></p>
+   </div>
+   <div class="panel" id="cfgPanel"></div>
+  </div>
+ </section>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+const SUPABASE_URL="https://sagivogoqlcjpbmizxaa.supabase.co",SUPABASE_KEY="sb_publishable_8SF4qDDlF8Tdxl2ZeXY7Kg_vzW-bVUE";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let me=null,catalog=null,room=null,players=[],chan=null,poll=null,form=null,formDirty=false,prevCount=0,busy=false;
+
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id))}
+let tt;function toast(m,err){const t=$('toast');t.textContent=m;t.className='on'+(err?' err':'');clearTimeout(tt);tt=setTimeout(()=>t.className='',3200)}
+function avatar(p,big){const n=(p.display_name||'?').trim()[0]||'?';return p.avatar_url?'<span class="av"><img alt="" referrerpolicy="no-referrer" src="'+esc(p.avatar_url)+'"></span>':'<span class="av">'+esc(n.toUpperCase())+'</span>'}
+
+async function api(action,payload){
+  const {data,error}=await sb.functions.invoke('duel-api',{body:Object.assign({action},payload||{})});
+  if(error){let m='Something went wrong. Please try again.';try{const j=await error.context.json();m=j?.error?.message||m}catch(e){}throw new Error(m)}
+  if(data?.error)throw new Error(data.error.message);
+  return data;
+}
+async function run(fn){if(busy)return;busy=true;try{return await fn()}catch(e){toast(e.message||'Something went wrong.',true)}finally{busy=false}}
+
+/* ---------- boot ---------- */
+async function boot(){
+  const params=new URLSearchParams(location.search);
+  const urlCode=(params.get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+  if(urlCode){try{localStorage.setItem('duel_pending_room',urlCode)}catch(e){}history.replaceState(null,'',location.pathname)}
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){
+    let pend='';try{pend=localStorage.getItem('duel_pending_room')||''}catch(e){}
+    if(pend)$('gateNote').textContent='Your invite for room '+pend+' is saved. Sign in, open DUEL ARENA again and you will join automatically.';
+    show('vGate');return;
+  }
+  const u=session.user,m=u.user_metadata||{};
+  me={id:u.id,name:m.full_name||m.name||(u.email||'Player').split('@')[0],avatar:m.avatar_url||m.picture||null};
+  $('meName').textContent=me.name;$('meAv').innerHTML=avatar({display_name:me.name,avatar_url:me.avatar});$('meChip').style.display='flex';
+  show('vHome');
+  let pend='';try{pend=localStorage.getItem('duel_pending_room')||''}catch(e){}
+  if(pend){try{localStorage.removeItem('duel_pending_room')}catch(e){}await joinCode(pend);return}
+  await resume();
+}
+async function resume(){
+  const {data}=await sb.from('duel_players').select('room_id,joined_at').eq('user_id',me.id).order('joined_at',{ascending:false}).limit(3);
+  for(const p of data||[]){
+    const {data:r}=await sb.from('duel_rooms').select('id,status,expires_at').eq('id',p.room_id).maybeSingle();
+    if(r&&r.status==='waiting'&&new Date(r.expires_at)>new Date()){await openLobby(r.id);return}
+  }
+}
+
+/* ---------- home actions ---------- */
+$('cCreate').onclick=()=>run(async()=>{const r=await api('create_room');await openLobby(r.room_id)});
+$('cJoin').onclick=()=>{$('joinBox').classList.toggle('on');setTimeout(()=>$('codeIn').focus(),50)};
+$('cCreate').onkeydown=$('cJoin').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}};
+$('codeIn').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')};
+$('codeIn').onkeydown=e=>{if(e.key==='Enter')$('joinGo').click()};
+$('joinGo').onclick=()=>joinCode($('codeIn').value);
+async function joinCode(code){
+  code=(code||'').trim().toUpperCase();
+  if(code.length!==6){toast('Enter the 6-character room code.',true);return}
+  await run(async()=>{const r=await api('join_room',{room_code:code});await openLobby(r.room_id)});
+}
+
+/* ---------- lobby ---------- */
+async function openLobby(roomId){
+  room={id:roomId};players=[];prevCount=0;form=null;formDirty=false;$('cfgPanel').dataset.built='';$('cfgPanel').dataset.sig='';
+  show('vLobby');
+  if(!catalog){try{catalog=(await api('catalog')).catalog}catch(e){catalog={};toast('Could not load subjects.',true)}}
+  await refresh();
+  if(chan)sb.removeChannel(chan);
+  chan=sb.channel('duel-'+roomId)
+   .on('postgres_changes',{event:'*',schema:'public',table:'duel_players',filter:'room_id=eq.'+roomId},()=>refresh())
+   .on('postgres_changes',{event:'*',schema:'public',table:'duel_rooms',filter:'id=eq.'+roomId},()=>refresh())
+   .subscribe();
+  clearInterval(poll);poll=setInterval(refresh,4000); // safety net if realtime hiccups
+}
+function leaveLocal(){clearInterval(poll);if(chan){sb.removeChannel(chan);chan=null}room=null;players=[];show('vHome')}
+async function refresh(){
+  if(!room)return;
+  const [{data:r},{data:ps}]=await Promise.all([
+    sb.from('duel_rooms').select('*').eq('id',room.id).maybeSingle(),
+    sb.from('duel_players').select('user_id,display_name,avatar_url,ready,joined_at').eq('room_id',room.id).order('joined_at')]);
+  if(!r){toast('The room was closed.',true);leaveLocal();return}
+  room=r;players=ps||[];
+  if(!players.some(p=>p.user_id===me.id)){toast('You are no longer in this room.',true);leaveLocal();return}
+  render();
+}
+function render(){
+  const host=room.host_id===me.id,mine=players.find(p=>p.user_id===me.id);
+  $('roomCode').textContent=room.room_code;
+  const a=players[0],b=players[1],joinedNow=players.length>prevCount&&prevCount>0;
+  const slot=(p,cls)=>p?`<div class="pl ${cls} ${p.ready?'ready':''} ${joinedNow&&p===b?'joined':''}">${avatar(p)}<b>${esc(p.display_name)}${p.user_id===room.host_id?'<span class="badge">HOST</span>':''}</b><small>${p.ready?'✔ Ready':'Not ready'}</small></div>`:`<div class="pl empty ${cls}"><span class="av">?</span><b>Waiting…</b><small>for opponent</small></div>`;
+  $('arena').innerHTML=slot(a,'')+`<div class="link ${b?'':'off'}"><svg viewBox="0 0 100 44" preserveAspectRatio="none"><defs><linearGradient id="lg"><stop offset="0" stop-color="#ff3fb0"/><stop offset="1" stop-color="#38b6ff"/></linearGradient></defs><path d="M0 22 Q25 2 50 22 T100 22"/></svg><div class="vs">VS</div></div>`+slot(b,'r');
+  prevCount=players.length;
+  $('readyBtn').textContent=mine&&mine.ready?'NOT READY':"I'M READY";
+  const allReady=players.length>=2&&players.every(p=>p.ready);
+  $('startBtn').style.display=host?'':'none';$('startBtn').disabled=!allReady;
+  const s=room.settings||{};
+  $('lobbyNote').textContent=!s.subject?(host?'Choose the match settings on the right.':'Waiting for the host to choose the match settings.'):players.length<2?'Share the code or link to invite a friend.':!allReady?'Waiting for both players to be ready.':host?'Both ready! Gameplay goes live in the next update.':'Both ready! Waiting for the host.';
+  renderCfg(host);
+}
+
+/* ---------- settings ---------- */
+const DLAB={Easy:'Easy',Medium:'Medium',Hard:'Hard',Mixed:'Mixed'};
+function diffCount(e,d){return d==='Easy'?e.Easy:d==='Medium'?e.Moderate:d==='Hard'?e.Application:e.total}
+function availNow(f){
+  const subj=(catalog[f.class]||{})[f.subject]||{};let n=0;
+  for(const [ch,e] of Object.entries(subj))if(!f.chapters.length||f.chapters.includes(ch))n+=diffCount(e,f.difficulty);
+  return n;
+}
+function renderCfg(host){
+  const s=room.settings||{};const P=$('cfgPanel');
+  if(!host){
+    const ch=(s.chapters&&s.chapters.length)?s.chapters.join(', '):(s.subject?'All chapters':'—');
+    P.innerHTML='<h3>Match settings</h3><p class="note">Set by the host.</p><div class="sum"><div><span>Class</span><b>'+esc(s.class||'—')+'</b></div><div><span>Subject</span><b>'+esc(s.subject||'—')+'</b></div><div><span>Chapters</span><b style="text-align:right">'+esc(ch)+'</b></div><div><span>Questions</span><b>'+esc(s.count||'—')+'</b></div><div><span>Difficulty</span><b>'+esc(s.difficulty||'—')+'</b></div><div><span>Timer</span><b>'+esc(s.timer||6)+' sec</b></div></div>';return;
+  }
+  if(!form||!formDirty){form={class:s.class||'12',subject:s.subject||'',chapters:(s.chapters||[]).slice(),count:s.count||10,difficulty:s.difficulty||'Mixed',timer:s.timer||6}}
+  const sig=JSON.stringify(s);
+  if(P.dataset.built&&(formDirty||P.dataset.sig===sig))return; // don't rebuild while the host is editing or nothing changed
+  P.dataset.sig=sig;buildCfg(P);
+}
+function buildCfg(P){
+  const f=form,subs=Object.keys(catalog[f.class]||{});
+  if(!subs.includes(f.subject))f.subject=subs[0]||'';
+  const chs=Object.entries((catalog[f.class]||{})[f.subject]||{});
+  f.chapters=f.chapters.filter(c=>chs.some(x=>x[0]===c));
+  const diffs=['Easy','Medium','Hard','Mixed'];
+  const avail=availNow(f);
+  if(!diffs.some(d=>d===f.difficulty&&availNow(Object.assign({},f,{difficulty:d}))>0))f.difficulty='Mixed';
+  const std=[10,20,30],isCustom=!std.includes(f.count);
+  P.dataset.built='1';
+  P.innerHTML=`<h3>Match settings</h3><p class="note">Only you, the host, can change these.</p>
+  <label>CLASS</label><select id="fClass"><option value="11"${f.class==='11'?' selected':''}>Class 11</option><option value="12"${f.class==='12'?' selected':''}>Class 12</option></select>
+  <label>SUBJECT</label><select id="fSub">${subs.length?subs.map(x=>`<option${x===f.subject?' selected':''}>${esc(x)}</option>`).join(''):'<option value="">No questions yet</option>'}</select>
+  <label>CHAPTERS</label><div class="chs"><label><input type="checkbox" id="fAll"${f.chapters.length?'':' checked'}> All chapters</label>${chs.map(([c,e])=>`<label><input type="checkbox" class="fCh" value="${esc(c)}"${f.chapters.includes(c)?' checked':''}> ${esc(c)} <span style="color:var(--mute)">(${e.total})</span></label>`).join('')}</div>
+  <label>NUMBER OF QUESTIONS</label><select id="fCnt">${std.map(n=>`<option value="${n}"${f.count===n?' selected':''}>${n} questions</option>`).join('')}<option value="c"${isCustom?' selected':''}>Custom</option></select>
+  <input id="fCust" type="number" min="5" max="50" value="${f.count}" style="margin-top:8px;display:${isCustom?'block':'none'}">
+  <label>DIFFICULTY</label><select id="fDif">${diffs.map(d=>{const n=availNow(Object.assign({},f,{difficulty:d}));return `<option value="${d}"${f.difficulty===d?' selected':''}${n?'':' disabled'}>${DLAB[d]}${n?'':' (no questions yet)'}</option>`}).join('')}</select>
+  <label>TIMER PER QUESTION</label><select id="fTim"><option value="5"${f.timer===5?' selected':''}>5 seconds</option><option value="6"${f.timer===6?' selected':''}>6 seconds</option></select>
+  <p class="note" id="fAvail">Available for this choice: <b>${avail}</b> questions</p>
+  <div class="row" style="margin-top:12px"><button class="btn" id="fSave">SAVE SETTINGS</button></div>`;
+  const dirty=()=>{formDirty=true};
+  $('fClass').onchange=e=>{dirty();f.class=e.target.value;f.subject='';f.chapters=[];buildCfg(P)};
+  $('fSub').onchange=e=>{dirty();f.subject=e.target.value;f.chapters=[];buildCfg(P)};
+  $('fAll').onchange=e=>{dirty();if(e.target.checked){f.chapters=[]}buildCfg(P)};
+  P.querySelectorAll('.fCh').forEach(cb=>cb.onchange=()=>{dirty();f.chapters=[...P.querySelectorAll('.fCh:checked')].map(x=>x.value);buildCfg(P)});
+  $('fCnt').onchange=e=>{dirty();if(e.target.value==='c'){$('fCust').style.display='block';f.count=Number($('fCust').value)||10}else{f.count=Number(e.target.value);$('fCust').style.display='none'}};
+  $('fCust').oninput=e=>{dirty();f.count=Math.floor(Number(e.target.value))||0};
+  $('fDif').onchange=e=>{dirty();f.difficulty=e.target.value;buildCfg(P)};
+  $('fTim').onchange=e=>{dirty();f.timer=Number(e.target.value)};
+  $('fSave').onclick=()=>run(async()=>{
+    const av=availNow(f);
+    if(f.count<5||f.count>50){toast('Choose between 5 and 50 questions.',true);return}
+    if(f.count>av){toast('Only '+av+' questions are available for that choice.',true);return}
+    await api('update_settings',{room_id:room.id,settings:f});formDirty=false;$('cfgPanel').dataset.sig='';toast('Settings saved ✔');await refresh();
+  });
+}
+
+/* ---------- lobby buttons ---------- */
+$('readyBtn').onclick=()=>run(async()=>{const mine=players.find(p=>p.user_id===me.id);await api('set_ready',{room_id:room.id,ready:!(mine&&mine.ready)});await refresh()});
+$('startBtn').onclick=()=>toast('The match engine goes live in the next update. Lobby is ready! ✔');
+$('leaveBtn').onclick=()=>run(async()=>{await api('leave_room',{room_id:room.id});leaveLocal()});
+const inviteUrl=()=>location.origin+location.pathname+'?room='+room.room_code;
+$('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(inviteUrl());toast('Invite link copied ✔')}catch(e){prompt('Copy this link:',inviteUrl())}};
+$('waBtn').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent('Join my ATTENRO DUEL! Room code: '+room.room_code+'\n'+inviteUrl()),'_blank','noopener');
+
+/* ---------- subtle 3D tilt on cards (desktop only) ---------- */
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  document.querySelectorAll('.tilt').forEach(el=>{
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg) translateZ(14px)'});
+    el.addEventListener('pointerleave',()=>{el.style.transform=''});
+  });
+}
+boot().catch(e=>{console.error(e);show('vGate')});
+</script>
+</body>
+</html>

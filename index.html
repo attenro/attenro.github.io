@@ -1825,6 +1825,8 @@ html.atn-lock{overflow:hidden}
    <button class="menu" onclick="showSection('profile',this)"><i class="fa-solid fa-chart-line"></i> My Skill Profile</button>
    <button class="menu" onclick="showSection('flex',this)"><i class="fa-solid fa-layer-group"></i> My FLEX Collection</button>
 
+   <button class="menu duel-entry" id="duelEntryBtn" onclick="attenroEnterDuel()"><i class="fa-solid fa-bolt"></i> DUEL ARENA <span class="duel-new">NEW</span></button>
+
    <div class="nav-label">ADMINISTRATION</div>
    <button class="menu admin-nav hidden" id="adminNav" onclick="showSection('admin',this)"><i class="fa-solid fa-shield-halved"></i> Admin Console</button>
 
@@ -2859,6 +2861,25 @@ function attGoTo(id){
  function hook(){if(typeof academicQuizFinish!=='function'||academicQuizFinish.__flexWrapped)return;const original=academicQuizFinish;window.academicQuizFinish=function(){const q=attenroQuiz;if(!q?.items?.length||q.flexDone)return original.apply(this,arguments);const result=original.apply(this,arguments);try{q.flexDone=true;const correct=q.items.reduce((n,it,i)=>n+(q.answers[i]===it.answer?1:0),0);const pct=Math.round(correct/q.items.length*100);const info={pct,studentName:q.setup?.studentName||'Student',title:q.setup?.title||'Assessment',cls:q.setup?.class||'',subject:q.setup?.subject||'Assessment',completedAt:new Date().toISOString(),assessmentId:q.setup?.createdAt||('attempt_'+Date.now())};const saved=persist(makeCard(info));setTimeout(()=>reveal(saved),650)}catch(e){console.error('FLEX reward could not be created',e)}return result};window.academicQuizFinish.__flexWrapped=true}
  hook();
 })();
+</script>
+<style id="duel-entry-css">
+.duel-entry{background:linear-gradient(110deg,rgba(255,63,176,.16),rgba(56,182,255,.14))!important;border:1px solid rgba(255,100,200,.35)!important;font-weight:800}
+.duel-entry:hover{box-shadow:0 0 22px rgba(255,63,176,.35)}
+.duel-new{margin-left:auto;font-size:9px;font-weight:800;letter-spacing:.08em;padding:2px 7px;border-radius:99px;color:#fff;background:linear-gradient(110deg,#ff3fb0,#8a5cf6)}
+#duelGo{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s ease;background:radial-gradient(60% 60% at 50% 50%,rgba(138,92,246,.45),#07050f 75%)}
+#duelGo.on{opacity:1;pointer-events:all}
+#duelGo b{font:800 clamp(34px,9vw,84px)/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.14em;color:transparent;background:linear-gradient(100deg,#ff3fb0,#8a5cf6 50%,#38b6ff);-webkit-background-clip:text;background-clip:text;transform:scale(.9);transition:transform .6s cubic-bezier(.22,.75,.22,1);filter:drop-shadow(0 8px 30px rgba(255,63,176,.5))}
+#duelGo.on b{transform:scale(1)}
+@media(prefers-reduced-motion:reduce){#duelGo,#duelGo b{transition:none}}
+</style>
+<div id="duelGo" aria-hidden="true"><b>DUEL ARENA</b></div>
+<script id="duel-entry-js">
+function attenroEnterDuel(){
+ try{if(typeof guestMode!=='undefined'&&guestMode){alert('Please sign in with Google to play DUEL.');return}}catch(e){}
+ var o=document.getElementById('duelGo');if(!o){location.href='duel.html';return}
+ o.classList.add('on');setTimeout(function(){location.href='duel.html'},650);
+}
+window.addEventListener('pageshow',function(){var o=document.getElementById('duelGo');if(o)o.classList.remove('on')});
 </script>
 <!-- ATTEN — AI STUDY COMPANION -->
 <button id="atnFab" class="atn-fab atn-off" type="button" aria-label="Open ATTEN, your AI study companion" aria-expanded="false" aria-controls="atnPanel"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span>ATTEN</span></button>
