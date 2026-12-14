@@ -147,9 +147,32 @@ body.ingame .me,body.ingame .back,body.ingame #sfxBtn{display:none}
 .rcard .big{font-size:46px;font-weight:800}.rcard .av{width:64px;height:64px;margin:0 auto 8px;font-size:24px}
 .rcard .st{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px}.rcard .st span{color:var(--mute)}
 @media(max-width:860px){.opts{grid-template-columns:1fr}.rgrid{grid-template-columns:1fr}#timer{width:76px;height:76px;right:10px}#tNum{font-size:30px}.gtop{padding-right:90px;min-height:80px}.qpanel{padding:20px 14px}}
+
+/* DUEL cinematic entry sequence — transform/opacity driven for smooth rendering */
+#duelIntro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:#05030d;isolation:isolate;animation:introFade .65s ease 2.35s forwards;pointer-events:none}
+#duelIntro:before{content:"";position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent 0 20%,rgba(255,63,176,.18) 24%,transparent 31% 48%,rgba(56,182,255,.2) 54%,transparent 62% 100%);animation:introOrbit 3.8s linear infinite;will-change:transform}
+#duelIntro:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);opacity:.35;mix-blend-mode:screen}
+.intro-core{position:relative;width:min(72vw,430px);aspect-ratio:1;display:grid;place-items:center;transform:scale(.78);opacity:0;animation:introCore .9s cubic-bezier(.16,1,.3,1) .15s forwards;will-change:transform,opacity}
+.intro-orbit{position:absolute;inset:8%;border:1px solid rgba(56,182,255,.7);border-radius:50%;box-shadow:0 0 28px rgba(56,182,255,.22),inset 0 0 28px rgba(255,63,176,.14);transform:rotateX(68deg) rotateZ(-28deg);animation:introSpin 2.8s linear infinite}
+.intro-orbit.o2{inset:18%;border-color:rgba(255,63,176,.75);transform:rotateY(68deg) rotateZ(35deg);animation-direction:reverse;animation-duration:2.1s}
+.intro-cross{position:absolute;width:130%;height:1px;background:linear-gradient(90deg,transparent,rgba(56,182,255,.9),rgba(255,63,176,.9),transparent);filter:drop-shadow(0 0 8px #38b6ff);transform:rotate(-24deg) scaleX(0);animation:introSweep .65s ease .55s forwards}
+.intro-word{position:relative;text-align:center;font:800 clamp(36px,8vw,66px)/.95 'Plus Jakarta Sans',sans-serif;letter-spacing:.13em;color:#fff;text-shadow:0 0 18px rgba(255,63,176,.8),0 0 42px rgba(56,182,255,.5);animation:introPulse 1.1s ease-in-out 1.05s 1}
+.intro-word span{display:block;margin-top:12px;font-size:clamp(10px,2vw,13px);letter-spacing:.48em;color:#cdbcf4;text-shadow:none}
+.intro-flash{position:absolute;inset:0;background:#fff;opacity:0;animation:introFlash .28s ease .82s}
+@keyframes introFade{to{opacity:0;visibility:hidden}}
+@keyframes introOrbit{to{transform:rotate(360deg)}}
+@keyframes introCore{to{opacity:1;transform:scale(1)}}
+@keyframes introSpin{to{rotate:360deg}}
+@keyframes introSweep{to{transform:rotate(-24deg) scaleX(1)}}
+@keyframes introPulse{50%{transform:scale(1.055);filter:brightness(1.35)}}
+@keyframes introFlash{0%{opacity:0}18%{opacity:.8}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#duelIntro,.intro-core,.intro-orbit,.intro-cross,.intro-word,.intro-flash{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
 </style>
 </head>
 <body>
+<div id="duelIntro" aria-hidden="true"><div class="intro-core"><div class="intro-orbit"></div><div class="intro-orbit o2"></div><div class="intro-cross"></div><div class="intro-word">DUEL<span>ARENA</span></div></div><div class="intro-flash"></div></div>
+
 <div class="stage" aria-hidden="true">
  <div class="ring" style="width:520px;height:520px;left:-140px;top:12%"></div>
  <div class="ring" style="width:340px;height:340px;right:-70px;top:48%;animation-duration:26s"></div>
@@ -168,9 +191,13 @@ body.ingame .me,body.ingame .back,body.ingame #sfxBtn{display:none}
 
  <section class="view" id="vGate"><div class="center">
   <h1 class="brand" style="font-size:30px">DUEL ARENA</h1>
-  <p>Sign in on ATTENRO first, then come back to challenge your friends.</p>
-  <a class="btn" href="index.html" style="display:inline-block;text-decoration:none">Go to ATTENRO to sign in</a>
-  <p class="note" id="gateNote"></p>
+  <p>Sign in with Google to create a room or join your friend's match.</p>
+  <button class="btn" id="googleSignIn" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:11px;min-width:240px;margin-top:10px;background:#fff;color:#202124;box-shadow:0 8px 28px rgba(0,0,0,.28)">
+   <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.7c3.9-3.6 6-8.8 6-15Z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5.1c-1.8 1.2-4 1.9-6.8 1.9-5.2 0-9.6-3.5-11.2-8.2H5.9v5.2A20 20 0 0 0 24 44Z"/><path fill="#4285F4" d="M12.8 27.7a12 12 0 0 1 0-7.4v-5.2H5.9a20 20 0 0 0 0 17.8l6.9-5.2Z"/><path fill="#EA4335" d="M24 12.1c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6.1 29.5 4 24 4A20 20 0 0 0 5.9 15.1l6.9 5.2c1.6-4.7 6-8.2 11.2-8.2Z"/></svg>
+   Continue with Google
+  </button>
+  <p class="note" id="gateNote" style="margin-top:14px"></p>
+  <p class="note" id="authNote" aria-live="polite"></p>
  </div></section>
 
  <section class="view" id="vHome">
@@ -246,35 +273,42 @@ async function api(action,payload){
 }
 async function run(fn){if(busy)return;busy=true;try{return await fn()}catch(e){toast(e.message||'Something went wrong.',true)}finally{busy=false}}
 
+/* ---------- Google sign-in ---------- */
+$('googleSignIn').onclick=async()=>{
+  const btn=$('googleSignIn'),note=$('authNote');
+  btn.disabled=true;note.textContent='Connecting to Google…';
+  try{
+    const {error}=await sb.auth.signInWithOAuth({
+      provider:'google',
+      options:{redirectTo:location.origin+location.pathname, queryParams:{prompt:'select_account'}}
+    });
+    if(error)throw error;
+  }catch(e){
+    note.textContent=e?.message||'Google sign-in could not start. Please try again.';
+    btn.disabled=false;
+  }
+};
+
 /* ---------- boot ---------- */
 async function boot(){
   const params=new URLSearchParams(location.search);
   const urlCode=(params.get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
-  if(urlCode){try{localStorage.setItem('duel_pending_room',urlCode)}catch(e){}history.replaceState(null,'',location.pathname)}
+  if(urlCode){history.replaceState(null,'',location.pathname)}
   const {data:{session}}=await sb.auth.getSession();
   if(!session){
-    let pend='';try{pend=localStorage.getItem('duel_pending_room')||''}catch(e){}
-    if(pend)$('gateNote').textContent='Your invite for room '+pend+' is saved. Sign in, open DUEL ARENA again and you will join automatically.';
+    if(urlCode){try{sessionStorage.setItem('duel_invite_code',urlCode)}catch(e){}$('gateNote').textContent='You have a room invite. Sign in, then enter the code and press JOIN.';}
     show('vGate');return;
   }
   const u=session.user,m=u.user_metadata||{};
   me={id:u.id,name:m.full_name||m.name||(u.email||'Player').split('@')[0],avatar:m.avatar_url||m.picture||null};
   $('meName').textContent=me.name;$('meAv').innerHTML=avatar({display_name:me.name,avatar_url:me.avatar});$('meChip').style.display='flex';
   show('vHome');
-  let pend='';try{pend=localStorage.getItem('duel_pending_room')||''}catch(e){}
-  if(pend){try{localStorage.removeItem('duel_pending_room')}catch(e){}await joinCode(pend);return}
-  await resume();
-}
-async function resume(){
-  const {data}=await sb.from('duel_players').select('room_id,joined_at').eq('user_id',me.id).order('joined_at',{ascending:false}).limit(3);
-  for(const p of data||[]){
-    const {data:r}=await sb.from('duel_rooms').select('id,status,expires_at').eq('id',p.room_id).maybeSingle();
-    if(r&&(r.status==='waiting'||r.status==='playing')&&new Date(r.expires_at)>new Date()){await openLobby(r.id);return}
-  }
+  let invite='';try{invite=sessionStorage.getItem('duel_invite_code')||'';sessionStorage.removeItem('duel_invite_code')}catch(e){}
+  if(urlCode||invite){$('codeIn').value=urlCode||invite;$('joinBox').classList.add('on');$('gateNote').textContent='';}
 }
 
 /* ---------- home actions ---------- */
-$('cCreate').onclick=()=>run(async()=>{const r=await api('create_room');await openLobby(r.room_id)});
+$('cCreate').onclick=()=>run(async()=>{if(!me){show('vGate');toast('Sign in with Google first.',true);return}const r=await api('create_room');await openLobby(r.room_id)});
 $('cJoin').onclick=()=>{$('joinBox').classList.toggle('on');setTimeout(()=>$('codeIn').focus(),50)};
 $('cCreate').onkeydown=$('cJoin').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}};
 $('codeIn').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')};
