@@ -159,7 +159,7 @@ body.ingame .me,body.ingame .back,body.ingame #sfxBtn{display:none}
 
 <header>
  <a class="back" href="index.html" id="backLink">← ATTENRO</a>
- <span class="brand">DUEL ARENA</span><span class="note" style="margin:0 0 0 4px;font-size:11px">v4</span><span class="sp"></span><button class="back" id="sfxBtn" title="Sound on/off" style="cursor:pointer">🔊</button>
+ <span class="brand">DUEL ARENA</span><span class="sp"></span><button class="back" id="sfxBtn" title="Sound on/off" style="cursor:pointer">🔊</button>
  <div class="me" id="meChip" style="display:none"><span class="av" id="meAv"></span><span id="meName"></span></div>
 </header>
 
@@ -239,14 +239,12 @@ let tt;function toast(m,err){const t=$('toast');t.textContent=m;t.className='on'
 function avatar(p,big){const n=(p.display_name||'?').trim()[0]||'?';return p.avatar_url?'<span class="av"><img alt="" referrerpolicy="no-referrer" src="'+esc(p.avatar_url)+'"></span>':'<span class="av">'+esc(n.toUpperCase())+'</span>'}
 
 async function api(action,payload){
-  const call=sb.functions.invoke('duel-api',{body:Object.assign({action},payload||{})});
-  const {data,error}=await Promise.race([call,new Promise((_,rej)=>setTimeout(()=>rej(new Error('The server is not responding. Check that the duel-api function is deployed, then refresh and try again.')),15000))]);
+  const {data,error}=await sb.functions.invoke('duel-api',{body:Object.assign({action},payload||{})});
   if(error){let m='Something went wrong. Please try again.';try{const j=await error.context.json();m=j?.error?.message||m}catch(e){}throw new Error(m)}
   if(data?.error)throw new Error(data.error.message);
   return data;
 }
-let busyAt=0;
-async function run(fn){if(busy&&Date.now()-busyAt<20000){toast('Please wait…');return}busy=true;busyAt=Date.now();try{return await fn()}catch(e){console.error(e);toast(e.message||'Something went wrong.',true)}finally{busy=false}}
+async function run(fn){if(busy)return;busy=true;try{return await fn()}catch(e){toast(e.message||'Something went wrong.',true)}finally{busy=false}}
 
 /* ---------- boot ---------- */
 async function boot(){
@@ -276,7 +274,7 @@ async function resume(){
 }
 
 /* ---------- home actions ---------- */
-$('cCreate').onclick=()=>run(async()=>{toast('Creating your room…');const r=await api('create_room');await openLobby(r.room_id)});
+$('cCreate').onclick=()=>run(async()=>{const r=await api('create_room');await openLobby(r.room_id)});
 $('cJoin').onclick=()=>{$('joinBox').classList.toggle('on');setTimeout(()=>$('codeIn').focus(),50)};
 $('cCreate').onkeydown=$('cJoin').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}};
 $('codeIn').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')};
@@ -285,7 +283,7 @@ $('joinGo').onclick=()=>joinCode($('codeIn').value);
 async function joinCode(code){
   code=(code||'').trim().toUpperCase();
   if(code.length!==6){toast('Enter the 6-character room code.',true);return}
-  await run(async()=>{toast('Joining room…');const r=await api('join_room',{room_code:code});await openLobby(r.room_id)});
+  await run(async()=>{const r=await api('join_room',{room_code:code});await openLobby(r.room_id)});
 }
 
 /* ---------- lobby ---------- */
@@ -540,8 +538,6 @@ function sendChat(){const i=$('chatIn'),t=i.value.replace(/[\u0000-\u001f]/g,'')
 $('chatSend').onclick=sendChat;$('chatIn').onkeydown=e=>{if(e.key==='Enter')sendChat()};
 $('chatBtn').onclick=()=>{$('chat').classList.toggle('on');$('chatDot').style.display='none';if($('chat').classList.contains('on'))setTimeout(()=>$('chatIn').focus(),50)};
 
-addEventListener('error',e=>toast('Page error: '+(e.message||'unknown'),true));
-addEventListener('unhandledrejection',e=>toast('Error: '+((e.reason&&e.reason.message)||e.reason||'unknown'),true));
 boot().catch(e=>{console.error(e);show('vGate')});
 </script>
 </body>
