@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ATTENRO DUEL — Multiplayer Knowledge Battle Arena</title>
 <meta name="theme-color" content="#07050f">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="attenro-mark.png"><link rel="apple-touch-icon" href="attenro-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -175,8 +175,14 @@ body.ingame .ring,body.ingame .shard{animation-play-state:paused}
 #rejoin{display:none;margin:0 auto 16px;max-width:620px;text-align:center;padding:14px 18px}
 @media(prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("attenro_theme")||"dark",e=t==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):t;d.setAttribute("data-att-theme",t);d.setAttribute("data-att-applied",e);d.setAttribute("data-att-motion",localStorage.getItem("attenro_motion")||"standard");d.setAttribute("data-att-lowdata",localStorage.getItem("attenro_lowdata")||"0")}catch(x){}})()</script>
+<link rel="stylesheet" href="attenro-core.css">
+<script defer src="attenro-core.js"></script>
 </head>
 <body>
+<div id="attBoot" role="status" aria-live="polite"><img class="att-boot-mark" src="attenro-mark.png" alt=""><b>ATTENRO</b><div class="att-bar" aria-hidden="true"><i></i></div><p>Connecting securely</p><button type="button">Reload</button></div>
+<noscript><style>#attBoot{display:none}</style></noscript>
+
 <div class="stage" aria-hidden="true">
  <div class="ring" style="width:520px;height:520px;left:-140px;top:12%"></div>
  <div class="ring" style="width:340px;height:340px;right:-70px;top:48%;animation-duration:26s"></div>

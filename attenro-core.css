@@ -1,0 +1,38 @@
+/* ATTENRO core: themes, settings, loader, network banner, DUEL polish */
+html[data-att-applied="light"]{filter:invert(1) hue-rotate(180deg);background:#090713}
+html[data-att-applied="light"] img,html[data-att-applied="light"] video,html[data-att-applied="light"] canvas,
+html[data-att-applied="light"] #fxRoot,html[data-att-applied="light"] .att-keep,html[data-att-applied="light"] #attBoot .att-boot-mark{filter:invert(1) hue-rotate(180deg)}
+html[data-att-motion="reduced"] *,html[data-att-motion="reduced"] *::before,html[data-att-motion="reduced"] *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+html[data-att-lowdata="1"] .att-site-bg,html[data-att-lowdata="1"] .att-orbit,html[data-att-lowdata="1"] .att-stars,html[data-att-lowdata="1"] body::before{display:none!important}
+html[data-att-lowdata="1"] *{animation:none!important;backdrop-filter:none!important}
+#attBoot{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#090713;color:#f6efff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;transition:opacity .35s}
+#attBoot.done{opacity:0;pointer-events:none}
+#attBoot .att-boot-mark{width:84px;height:auto}
+#attBoot b{font-size:22px;letter-spacing:.14em}
+#attBoot .att-bar{width:min(240px,60vw);height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+#attBoot .att-bar i{display:block;width:40%;height:100%;border-radius:4px;background:linear-gradient(90deg,#ff3fb0,#8a5cf6);animation:attSlide 1.2s ease-in-out infinite}
+@keyframes attSlide{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+#attBoot p{font-size:13px;color:#c4b7d6;min-height:18px;text-align:center;padding:0 20px}
+#attBoot button{display:none;border:0;border-radius:30px;padding:10px 20px;background:#df3ca5;color:#fff;font-weight:700;cursor:pointer}
+#attBoot.slow button{display:inline-block}
+#attNet{position:fixed;left:50%;top:10px;transform:translate(-50%,-150%);z-index:99999;padding:9px 16px;border-radius:30px;font:700 12px 'Plus Jakarta Sans',system-ui,sans-serif;color:#fff;background:#b3261e;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .3s;max-width:92vw;text-align:center}
+#attNet.show{transform:translate(-50%,0)}#attNet.ok{background:#1f8a4c}#attNet.wait{background:#9a6b00}
+#attSetBtn{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:99990;width:44px;height:44px;border-radius:50%;border:1px solid rgba(220,174,255,.35);background:rgba(23,17,38,.92);color:#f6efff;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#attSetBtn:focus-visible,#attSetPanel button:focus-visible{outline:2px solid #ed86e8;outline-offset:2px}
+#attSetPanel{position:fixed;left:14px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:99991;width:min(290px,calc(100vw - 28px));padding:16px;border-radius:16px;background:#171126;color:#f6efff;border:1px solid rgba(220,174,255,.25);box-shadow:0 18px 50px rgba(0,0,0,.5);font:600 13px 'Plus Jakarta Sans',system-ui,sans-serif}
+#attSetPanel[hidden]{display:none}#attSetPanel h4{font-size:12px;letter-spacing:.1em;color:#c4b7d6;margin:12px 0 6px;-webkit-text-fill-color:#c4b7d6}#attSetPanel h4:first-child{margin-top:0}
+.att-seg{display:flex;gap:6px}.att-seg button,.att-tog{flex:1;border:1px solid rgba(220,174,255,.25);background:transparent;color:#f6efff;border-radius:10px;padding:9px 6px;font:700 12px inherit;cursor:pointer}
+.att-seg button[aria-checked="true"],.att-tog[aria-pressed="true"]{background:#df3ca5;border-color:#df3ca5}
+.att-tog{width:100%}
+.att-admin-more{display:block;margin:14px auto;border:0;border-radius:30px;padding:10px 22px;background:#df3ca5;color:#fff;font-weight:700;cursor:pointer}
+.att-admin-more[disabled]{opacity:.5;cursor:default}
+/* DUEL polish */
+#opts button,#opts .opt{min-height:56px;font-size:16px}
+#chat{padding-bottom:env(safe-area-inset-bottom,0px)}
+.view{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+#attSteps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px auto;font:700 11px 'Plus Jakarta Sans',system-ui,sans-serif;color:#b9aad0}
+#attSteps span{padding:6px 10px;border-radius:20px;border:1px solid rgba(190,150,255,.25)}
+#attSteps span.on{background:#8a5cf6;color:#fff;border-color:#8a5cf6}
+#attSteps span.past{color:#ffb5e3;border-color:#ff3fb0}
+@media (max-width:480px){#attSetBtn{bottom:calc(72px + env(safe-area-inset-bottom,0px))}#attSetPanel{bottom:calc(124px + env(safe-area-inset-bottom,0px))}}
