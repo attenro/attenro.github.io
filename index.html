@@ -1641,7 +1641,7 @@ html.atn-lock{overflow:hidden}
 .duel-nav-badge{margin-left:auto;font-size:9px;font-weight:900;letter-spacing:1px;padding:4px 7px;border-radius:20px;color:#ffb9e5;background:rgba(220,62,164,.16);border:1px solid rgba(255,145,215,.25)}
 .duel-dashboard-card{position:relative;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:0 0 24px;padding:20px 23px;border-radius:21px;text-decoration:none!important;color:#fff!important;background:radial-gradient(circle at 15% 20%,rgba(231,69,173,.24),transparent 38%),linear-gradient(110deg,#21152f,#17132e 62%,#22204a);border:1px solid rgba(230,145,218,.3);box-shadow:0 16px 38px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.07);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
 .duel-dashboard-card:hover{transform:translateY(-3px);border-color:rgba(255,151,219,.7);box-shadow:0 22px 45px rgba(186,54,155,.2)}
-.duel-card-icon{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,#e33d9e,#7558ed);font-size:23px;box-shadow:0 8px 24px rgba(203,55,159,.25)}
+.duel-card-icon{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,#e33d9e,#7558ed);font-size:23px;box-shadow:0 8px 24px rgba(203,55,159,.25)}.duel-card-emblem{width:37px;height:37px;display:block;filter:drop-shadow(0 2px 5px rgba(255,255,255,.18))}
 .duel-card-copy{display:flex;flex:1 1 240px;flex-direction:column;gap:4px;min-width:0}.duel-card-kicker{font-size:9px;letter-spacing:1.8px;font-weight:850;color:#f39bd3}.duel-card-copy strong{font-size:20px;letter-spacing:.08em;color:#fff}.duel-card-copy small{font-size:12px;color:#d6c7e8;line-height:1.5}
 .duel-card-action{display:inline-flex;align-items:center;gap:10px;margin-left:auto;padding:11px 15px;border-radius:12px;background:linear-gradient(110deg,#d7359d,#8155e9);color:#fff;font-size:10px;font-weight:900;letter-spacing:1px;white-space:nowrap}
 @media(max-width:600px){.duel-dashboard-card{gap:13px;padding:17px}.duel-card-action{margin-left:67px}.duel-card-copy strong{font-size:18px}}
@@ -1871,7 +1871,7 @@ html.atn-lock{overflow:hidden}
     </div>
 
     <a class="duel-dashboard-card" href="duel.html" aria-label="Open DUEL Arena">
-     <span class="duel-card-icon"><i class="fa-solid fa-khanda"></i></span>
+     <span class="duel-card-icon" aria-hidden="true"><svg class="duel-card-emblem" viewBox="0 0 64 64" focusable="false"><path d="M32 4 54 16v20L32 60 10 36V16Z" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="3.5" stroke-linejoin="round"/><path d="m37 10-19 27h13l-4 17 20-29H34Z" fill="#fff"/></svg></span>
      <span class="duel-card-copy"><span class="duel-card-kicker">ATTENRO · MULTIPLAYER</span><strong>DUEL ARENA</strong><small>Challenge a friend, create a room and prove your knowledge.</small></span>
      <span class="duel-card-action">ENTER ARENA <i class="fa-solid fa-arrow-right"></i></span>
     </a>
