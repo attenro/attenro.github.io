@@ -1647,9 +1647,77 @@ html.atn-lock{overflow:hidden}
 @media(max-width:600px){.duel-dashboard-card{gap:13px;padding:17px}.duel-card-action{margin-left:67px}.duel-card-copy strong{font-size:18px}}
 </style>
 
+<style id="attenro-display-modes">
+/* ATTENRO DISPLAY MODES — isolated visual layer; application logic is untouched. */
+#attenro-mode-gate{position:fixed;inset:0;z-index:999999;display:grid;place-items:center;padding:28px;background:rgba(8,7,16,.58);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);opacity:1;transition:opacity .35s ease,visibility .35s ease}
+#attenro-mode-gate.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+#attenro-mode-gate .mode-shell{width:min(1040px,100%);padding:clamp(22px,4vw,44px);border:1px solid rgba(255,255,255,.17);border-radius:30px;background:linear-gradient(145deg,rgba(22,17,36,.94),rgba(15,13,27,.91));box-shadow:0 30px 100px rgba(0,0,0,.42);color:#fff}
+#attenro-mode-gate .mode-kicker{font-size:10px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:#f0a1d5}
+#attenro-mode-gate h2{margin:12px 0 8px;font-size:clamp(27px,4vw,43px);letter-spacing:-1.6px;color:#fff}
+#attenro-mode-gate .mode-sub{margin:0 0 27px;color:#c9c4d5;font-size:14px;line-height:1.7}
+#attenro-mode-gate .mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+#attenro-mode-gate .mode-option{position:relative;min-width:0;min-height:220px;padding:16px;border-radius:21px;border:1px solid rgba(255,255,255,.16);text-align:left;color:#fff;cursor:pointer;overflow:hidden;isolation:isolate;background:#211a30;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;will-change:transform}
+#attenro-mode-gate .mode-option:hover,#attenro-mode-gate .mode-option:focus-visible{transform:translateY(-5px) scale(1.015);border-color:#f18ad5;box-shadow:0 18px 45px rgba(0,0,0,.3),0 0 0 2px rgba(241,138,213,.15);outline:none}
+#attenro-mode-gate .mode-preview{height:120px;border-radius:14px;margin-bottom:16px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.16)}
+#attenro-mode-gate .mode-preview:before,#attenro-mode-gate .mode-preview:after{content:"";position:absolute;border-radius:50%;filter:blur(20px);transition:transform .32s ease}
+#attenro-mode-gate .mode-option:hover .mode-preview:before{transform:translate3d(12px,-7px,0) scale(1.13)}
+#attenro-mode-gate .mode-preview.classic{background:linear-gradient(135deg,#fff 0 55%,#ffe4f2);}.mode-preview.classic:before{width:110px;height:90px;right:-12px;top:-12px;background:#f18acb}.mode-preview.classic:after{width:85px;height:80px;left:20px;bottom:-45px;background:#d9c4ff}
+#attenro-mode-gate .mode-preview.dark{background:linear-gradient(135deg,#212121,#303030)}.mode-preview.dark:before{width:120px;height:90px;right:-20px;top:-25px;background:#555}.mode-preview.dark:after{width:100px;height:75px;left:10px;bottom:-35px;background:#414141}
+#attenro-mode-gate .mode-preview.nature{background:radial-gradient(ellipse at 55% 20%,#7420b0,#39105e 48%,#10091f)}.mode-preview.nature:before{width:100px;height:90px;right:12px;top:-35px;background:#d18bff}.mode-preview.nature:after{width:130px;height:55px;left:-10px;bottom:-20px;background:#5d2a9a}
+#attenro-mode-gate .mode-name{display:block;font-size:16px;font-weight:850;letter-spacing:-.3px;color:#fff}
+#attenro-mode-gate .mode-description{display:block;margin-top:5px;font-size:11px;line-height:1.5;color:#c9c4d5}
+#attenro-mode-gate .mode-continue{display:flex;justify-content:center;align-items:center;gap:9px;width:100%;margin-top:20px;padding:14px 18px;border:0;border-radius:14px;background:linear-gradient(100deg,#df42a8,#8457e8);color:#fff;font-weight:900;letter-spacing:.4px;cursor:pointer;transition:transform .2s,filter .2s}
+#attenro-mode-gate .mode-continue:hover{transform:translateY(-2px);filter:brightness(1.08)}
+#attenro-mode-gate .mode-hint{text-align:center;margin:12px 0 0;font-size:10px;color:#a9a2b6}
+#attenro-theme-switch{position:fixed;z-index:99990;left:18px;bottom:18px;padding:10px 14px;border:1px solid rgba(150,130,170,.28);border-radius:999px;background:rgba(24,18,36,.82);backdrop-filter:blur(14px);color:#fff;font:700 11px 'Plus Jakarta Sans',sans-serif;box-shadow:0 8px 24px #0002;cursor:pointer}
+body[data-attenro-theme="classic"]{--bg:#fff8fc;--white:#fff;--primary:#df4d9f;--blue:#c83283;--blue2:#e66ab0;--coral:#f28ab9;--lavender:#bd8de8;--text:#28212a;--muted:#6d5a68;--line:#f1dce8;--soft:#fff0f7;--shadow:0 12px 35px rgba(115,45,83,.08);background:#fff8fc;color:#28212a}
+body[data-attenro-theme="classic"] .sidebar,body[data-attenro-theme="classic"] .academic-panel,body[data-attenro-theme="classic"] .welcome,body[data-attenro-theme="classic"] .search,body[data-attenro-theme="classic"] .login-card{background:#fff!important;color:#28212a!important;border-color:#f1dce8!important}
+body[data-attenro-theme="classic"] .workspace,body[data-attenro-theme="classic"] #dashboardPage{background:linear-gradient(145deg,#fff8fc,#fff 55%,#fff0f7)!important;color:#28212a}
+body[data-attenro-theme="classic"] .menu:hover,body[data-attenro-theme="classic"] .menu.active{background:#ffe8f3!important;color:#b82e78!important}
+body[data-attenro-theme="classic"] .academic-choice,body[data-attenro-theme="classic"] .category,body[data-attenro-theme="classic"] .card{border-color:#f0d5e4!important}
+body[data-attenro-theme="classic"] .academic-choice{background:linear-gradient(145deg,#fff,#fff3f9)!important;color:#28212a!important}
+body[data-attenro-theme="classic"] .academic-choice small,body[data-attenro-theme="classic"] .welcome p,body[data-attenro-theme="classic"] .date{color:#6d5a68!important}
+body[data-attenro-theme="classic"] .att-home{--night:#fff7fb;--deep:#ffe5f2;--purple:#d94d9a;--violet:#b65bdf;--pink:#b92d7c;--ice:#fff;--muted-lilac:#745469;background:radial-gradient(ellipse at 50% 20%,#ffe1f0,#fff7fb 68%,#fff)!important;color:#302331!important}
+body[data-attenro-theme="classic"] .att-site-bg{background:radial-gradient(ellipse at 50% 20%,#ffe2f1,#fff6fb 70%,#fff)!important}
+body[data-attenro-theme="classic"] .att-home h1,body[data-attenro-theme="classic"] .att-home h2,body[data-attenro-theme="classic"] .att-home h3,body[data-attenro-theme="classic"] .att-home p,body[data-attenro-theme="classic"] .att-home a{color:#302331}
+body[data-attenro-theme="classic"] .att-home .att-kicker,body[data-attenro-theme="classic"] .att-home .att-nav-note{color:#a72c70}
+body[data-attenro-theme="classic"] .att-moon{background:radial-gradient(circle,#fff 0 25%,#ffd5eb 50%,#f1a6d2 68%,transparent 72%);filter:drop-shadow(0 0 35px #ef9dcc88)}
+body[data-attenro-theme="dark"]{--bg:#212121;--white:#2f2f2f;--primary:#8e8e8e;--blue:#d6d6d6;--blue2:#bdbdbd;--coral:#a3a3a3;--lavender:#a3a3a3;--text:#ececec;--muted:#b4b4b4;--line:#424242;--soft:#383838;--shadow:0 12px 35px rgba(0,0,0,.24);background:#212121;color:#ececec;color-scheme:dark}
+body[data-attenro-theme="dark"] .sidebar,body[data-attenro-theme="dark"] .academic-panel,body[data-attenro-theme="dark"] .welcome,body[data-attenro-theme="dark"] .search,body[data-attenro-theme="dark"] .login-card{background:#2f2f2f!important;color:#ececec!important;border-color:#424242!important}
+body[data-attenro-theme="dark"] .workspace,body[data-attenro-theme="dark"] #dashboardPage{background:#212121!important;color:#ececec}
+body[data-attenro-theme="dark"] .menu{color:#d1d1d1!important}body[data-attenro-theme="dark"] .menu:hover,body[data-attenro-theme="dark"] .menu.active{background:#414141!important;color:#fff!important}
+body[data-attenro-theme="dark"] .academic-choice,body[data-attenro-theme="dark"] .card{background:#353535!important;color:#f2f2f2!important;border-color:#4a4a4a!important}
+body[data-attenro-theme="dark"] .academic-choice small,body[data-attenro-theme="dark"] .welcome p,body[data-attenro-theme="dark"] .date,body[data-attenro-theme="dark"] .muted{color:#b4b4b4!important}
+body[data-attenro-theme="dark"] input,body[data-attenro-theme="dark"] textarea,body[data-attenro-theme="dark"] select{background:#383838!important;color:#f2f2f2!important;border-color:#505050!important}
+body[data-attenro-theme="dark"] input::placeholder,body[data-attenro-theme="dark"] textarea::placeholder{color:#aaa!important}
+body[data-attenro-theme="dark"] .att-home{--night:#212121;--deep:#303030;--purple:#555;--violet:#777;--pink:#bdbdbd;--ice:#f1f1f1;--muted-lilac:#bdbdbd;background:radial-gradient(ellipse at 50% 20%,#444,#292929 60%,#212121)!important;color:#ececec!important}
+body[data-attenro-theme="dark"] .att-site-bg{background:radial-gradient(ellipse at 50% 20%,#444,#292929 60%,#212121)!important}
+body[data-attenro-theme="dark"] .att-home h1,body[data-attenro-theme="dark"] .att-home h2,body[data-attenro-theme="dark"] .att-home h3,body[data-attenro-theme="dark"] .att-home p,body[data-attenro-theme="dark"] .att-home a{color:#ececec}
+body[data-attenro-theme="dark"] .att-moon{background:radial-gradient(circle,#eee 0 25%,#aaa 50%,#777 68%,transparent 72%);filter:drop-shadow(0 0 35px #fff5)}
+body[data-attenro-theme="dark"] .att-mountain{filter:grayscale(1);opacity:.3}
+@media(max-width:720px){#attenro-mode-gate{padding:12px;overflow:auto;align-items:start}#attenro-mode-gate .mode-shell{margin:auto 0;padding:20px}#attenro-mode-gate .mode-grid{grid-template-columns:1fr;gap:10px}#attenro-mode-gate .mode-option{min-height:0;display:grid;grid-template-columns:105px 1fr;grid-template-rows:auto auto;column-gap:13px;align-items:center;padding:10px}#attenro-mode-gate .mode-preview{grid-row:1/3;width:105px;height:76px;margin:0}#attenro-mode-gate .mode-name{align-self:end}#attenro-mode-gate .mode-description{align-self:start}}
+@media(prefers-reduced-motion:reduce){#attenro-mode-gate *,#attenro-theme-switch{transition:none!important;animation:none!important}}
+</style>
 </head>
 
 <body>
+
+<div id="attenro-mode-gate" role="dialog" aria-modal="true" aria-labelledby="attenro-mode-title">
+ <div class="mode-shell">
+  <div class="mode-kicker">ATTENRO · YOUR SPACE, YOUR STYLE</div>
+  <h2 id="attenro-mode-title">Choose your experience.</h2>
+  <p class="mode-sub">Preview a look, then make ATTENRO yours. Your learning tools and progress stay exactly the same.</p>
+  <div class="mode-grid">
+   <button class="mode-option" type="button" data-mode-choice="classic"><span class="mode-preview classic"></span><span class="mode-name">Classic · White & Pink</span><span class="mode-description">Bright, clean and elegant — matched to the ATTENRO mark.</span></button>
+   <button class="mode-option" type="button" data-mode-choice="dark"><span class="mode-preview dark"></span><span class="mode-name">Dark · ChatGPT style</span><span class="mode-description">Calm charcoal surfaces, soft contrast and easy-to-read text.</span></button>
+   <button class="mode-option" type="button" data-mode-choice="nature"><span class="mode-preview nature"></span><span class="mode-name">Nature · Original ATTENRO</span><span class="mode-description">Keep the current purple night-sky experience unchanged.</span></button>
+  </div>
+  <button class="mode-continue" id="attenro-mode-continue" type="button">Continue with selected mode <i class="fa-solid fa-arrow-right"></i></button>
+  <p class="mode-hint">Move your cursor over a mode to preview its colour grading. Your choice is saved on this device.</p>
+ </div>
+</div>
+<button id="attenro-theme-switch" type="button" aria-label="Change display mode">◐ Display mode</button>
+
 
 <!-- ATTENRO IMMERSIVE HOMEPAGE -->
 <section id="homePage" class="page att-home">
@@ -3206,5 +3274,45 @@ if(dash){new MutationObserver(sync).observe(dash,{attributes:true,attributeFilte
 })();
 </script>
 
+
+<script>
+(function(){
+ const key="attenro_display_mode_v1";
+ const gate=document.getElementById("attenro-mode-gate");
+ const choices=[...document.querySelectorAll("[data-mode-choice]")];
+ const continueBtn=document.getElementById("attenro-mode-continue");
+ const switchBtn=document.getElementById("attenro-theme-switch");
+ if(!gate||!continueBtn)return;
+ let selected=localStorage.getItem(key)||"nature";
+ let previewFrame=0;
+ function apply(mode){document.body.dataset.attenroTheme=mode;document.documentElement.style.colorScheme=mode==="dark"?"dark":"light";}
+ function preview(mode){
+  cancelAnimationFrame(previewFrame);
+  previewFrame=requestAnimationFrame(()=>apply(mode));
+ }
+ function closeGate(save){
+  if(save)localStorage.setItem(key,selected);
+  apply(selected);
+  gate.classList.add("is-hidden");
+  setTimeout(()=>{gate.style.display="none"},380);
+ }
+ choices.forEach(btn=>{
+  btn.addEventListener("pointerenter",()=>preview(btn.dataset.modeChoice),{passive:true});
+  btn.addEventListener("focus",()=>preview(btn.dataset.modeChoice));
+  btn.addEventListener("click",()=>{selected=btn.dataset.modeChoice;choices.forEach(x=>x.setAttribute("aria-pressed",String(x===btn)));apply(selected)});
+ });
+ continueBtn.addEventListener("click",()=>closeGate(true));
+ switchBtn.addEventListener("click",()=>{
+  selected=localStorage.getItem(key)||document.body.dataset.attenroTheme||"nature";
+  gate.style.display="grid";gate.classList.remove("is-hidden");
+  choices.forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.modeChoice===selected)));
+  apply(selected);
+ });
+ const saved=localStorage.getItem(key);
+ if(saved){selected=saved;apply(saved);gate.style.display="none"}
+ else{apply("nature");gate.style.display="grid";gate.classList.remove("is-hidden")}
+ choices.forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.modeChoice===selected)));
+})();
+</script>
 </body>
 </html>
