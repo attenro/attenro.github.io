@@ -90,12 +90,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{
  display:flex;align-items:center;gap:10px;
  font-size:21px;font-weight:800;letter-spacing:-1px;
 }
-.logo-icon{
- width:36px;height:36px;border-radius:11px;flex:0 0 36px;overflow:hidden;
- background:linear-gradient(135deg,var(--blue),var(--coral));
- display:grid;place-items:center;color:white;
-}
-.logo-icon svg{width:25px;height:25px;display:block}
+.logo-icon{width:36px;height:36px;border-radius:11px;flex:0 0 36px;overflow:hidden;background:transparent;display:grid;place-items:center}
+ .logo-icon img{width:100%;height:100%;object-fit:contain;display:block}
 .navlinks{display:flex;align-items:center;gap:30px;font-size:13px;font-weight:600}
 .navlinks a:hover{color:var(--primary)}
 
@@ -1781,11 +1777,7 @@ html.atn-lock{overflow:hidden}
  <div class="login-card card">
   <div class="logo">
    <div class="logo-icon" aria-label="Attenro symbol">
-    <svg viewBox="0 0 64 64" role="img" aria-label="ATTENRO A mark" xmlns="http://www.w3.org/2000/svg">
- <defs><linearGradient id="attenroA" x1="10" y1="54" x2="52" y2="8" gradientUnits="userSpaceOnUse"><stop stop-color="#2866E8"/><stop offset="1" stop-color="#9B8BFF"/></linearGradient></defs>
- <path d="M9 54 26 13.5Q32 1 38 13.5L55 54H43L32 26 21 54H9Z" fill="url(#attenroA)"/>
- <path d="M23 39H41L45 48H19L23 39Z" fill="#fff"/>
-</svg>
+    <img src="attenro-mark.png" alt="ATTENRO">
    </div>
    ATTENRO
   </div>
@@ -1810,11 +1802,7 @@ html.atn-lock{overflow:hidden}
   <aside class="sidebar" id="sidebar">
    <div class="logo">
     <div class="logo-icon" aria-label="Attenro symbol">
-    <svg viewBox="0 0 64 64" role="img" aria-label="ATTENRO A mark" xmlns="http://www.w3.org/2000/svg">
- <defs><linearGradient id="attenroA" x1="10" y1="54" x2="52" y2="8" gradientUnits="userSpaceOnUse"><stop stop-color="#2866E8"/><stop offset="1" stop-color="#9B8BFF"/></linearGradient></defs>
- <path d="M9 54 26 13.5Q32 1 38 13.5L55 54H43L32 26 21 54H9Z" fill="url(#attenroA)"/>
- <path d="M23 39H41L45 48H19L23 39Z" fill="#fff"/>
-</svg>
+    <img src="attenro-mark.png" alt="ATTENRO">
    </div>
     ATTENRO
    </div>
