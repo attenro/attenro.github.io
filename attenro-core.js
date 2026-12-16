@@ -42,8 +42,8 @@ ready(function(){
  /* DUEL stepper */
  var views=['vGate','vHome','vSetup','vLobby','vGame','vResult'],host=document.getElementById('vHome');
  if(host&&document.getElementById('vLobby')){var s=document.createElement('div');s.id='attSteps';s.setAttribute('aria-label','Duel progress');s.innerHTML='<span>1 Choose setup</span><span>2 Invite opponent</span><span>3 Both ready</span><span>4 Match begins</span>';host.parentNode.insertBefore(s,host);
-  var upd=function(){var vis=function(id){var e=document.getElementById(id);return e&&getComputedStyle(e).display!=='none'&&!e.hidden};var n=vis('vGame')||vis('vResult')?4:vis('vLobby')?(document.getElementById('readyBtn')&&/unready|ready!/i.test(document.getElementById('readyBtn').textContent)?3:2):1;[].forEach.call(s.children,function(c,j){c.className=j+1===n?'on':j+1<n?'past':''})};
-  new MutationObserver(upd).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class','style','hidden']});upd()}
+  var upd=function(){var vis=function(id){var e=document.getElementById(id);return e&&getComputedStyle(e).display!=='none'&&!e.hidden};var n=vis('vGame')||vis('vResult')?4:vis('vLobby')?(document.getElementById('readyBtn')&&/unready|ready!/i.test(document.getElementById('readyBtn').textContent)?3:2):1;[].forEach.call(s.children,function(c,j){var v=j+1===n?'on':j+1<n?'past':'';if(c.className!==v)c.className=v})};var raf=0,sched=function(m){if(m&&m.every(function(r){return s.contains(r.target)}))return;if(raf)return;raf=requestAnimationFrame(function(){raf=0;upd()})};
+  new MutationObserver(sched).observe(document.getElementById('vHome').parentNode,{attributes:true,subtree:true,attributeFilter:['class','hidden']});upd()}
  /* ADMIN directory (index only): newest first, paging, server search, real totals */
  if(typeof window.loadAdminUsers==='function'&&document.getElementById('adminUserRows')){
   var A={n:0,size:25,total:null,students:null,done:false,busy:false,q:''},orig=window.renderAdminUsers,tbody=document.getElementById('adminUserRows');
