@@ -7,18 +7,37 @@ function applyPrefs(){H.setAttribute('data-att-motion',LS.get('attenro_motion','
 if(mq){(mq.addEventListener?mq.addEventListener.bind(mq,'change'):mq.addListener.bind(mq))(function(){if(LS.get('attenro_theme','dark')==='system')applyTheme()})}
 applyTheme();applyPrefs();
 /* retry helper: only for idempotent calls (reads). Writes must be idempotent server-side before using. */
-window.attenroRetry=function(fn,o){o=o||{};var tries=o.tries||3,base=o.base||600,tmo=o.timeout||12000,n=0;
- function once(){return Promise.race([Promise.resolve().then(fn),new Promise(function(_,r){setTimeout(function(){r(Object.assign(new Error('timeout'),{transient:true}))},tmo)})])}
- function go(){return once().then(function(res){if(res&&res.error&&(res.error.status>=500||/fetch|network|timeout/i.test(res.error.message||''))){throw Object.assign(new Error(res.error.message),{transient:true,res:res})}return res}).catch(function(e){if(!(e&&e.transient)&&!/fetch|network/i.test(e&&e.message||''))throw e;if(++n>=tries){if(e.res)return e.res;throw e}
-  var d=Math.min(8000,base*Math.pow(2,n-1))*(0.6+Math.random()*0.8);return new Promise(function(r){setTimeout(r,d)}).then(go)})}
- return go()};
+window.attenroRetry=function(fn,o){
+ o=o||{};
+ var tries=Math.max(1,Math.min(5,Number(o.tries)||3)),base=Math.max(100,Number(o.base)||600),tmo=Math.max(1000,Number(o.timeout)||12000),n=0;
+ // Use only for idempotent reads. A timeout cannot cancel a Supabase thenable;
+ // it only stops waiting, so writes must never be retried through this helper.
+ function once(){
+  var timer;
+  var task=Promise.resolve().then(fn);
+  var timeout=new Promise(function(_,reject){timer=setTimeout(function(){reject(Object.assign(new Error('Request timed out'),{transient:true}))},tmo)});
+  return Promise.race([task,timeout]).finally(function(){clearTimeout(timer)});
+ }
+ function go(){
+  return once().then(function(res){
+   if(res&&res.error){var status=Number(res.error.status||res.error.code);if(status>=500||/fetch|network|timeout|temporar/i.test(res.error.message||''))throw Object.assign(new Error(res.error.message||'Temporary network error'),{transient:true,res:res})}
+   return res;
+  }).catch(function(e){
+   if(!(e&&e.transient)&&!/fetch|network|timeout|temporar/i.test(e&&e.message||''))throw e;
+   if(++n>=tries){if(e.res)return e.res;throw e}
+   var delay=Math.min(8000,base*Math.pow(2,n-1))*(0.75+Math.random()*0.5);
+   return new Promise(function(resolve){setTimeout(resolve,delay)}).then(go);
+  });
+ }
+ return go();
+};
 function ready(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f()}
 ready(function(){
  /* network banner */
  var net=document.createElement('div');net.id='attNet';net.setAttribute('role','status');net.setAttribute('aria-live','polite');document.body.appendChild(net);var hide;
  function say(t,c,keep){net.textContent=t;net.className='show '+(c||'');clearTimeout(hide);if(!keep)hide=setTimeout(function(){net.className=''},2800)}
- window.addEventListener('offline',function(){say('You are offline. Your progress on this device is kept; changes sync only after reconnecting.','',true)});
- window.addEventListener('online',function(){say('Reconnecting…','wait');setTimeout(function(){say('Back online','ok')},900)});
+ window.addEventListener('offline',function(){say('You are offline. Some features may be unavailable until you reconnect.','',true)});
+ window.addEventListener('online',function(){say('Connection restored.','ok')});
  if(navigator.onLine===false)say('You are offline.','',true);
  /* settings panel */
  var b=document.createElement('button');b.id='attSetBtn';b.type='button';b.setAttribute('aria-label','Display settings');b.setAttribute('aria-expanded','false');
@@ -28,12 +47,13 @@ ready(function(){
  p.innerHTML=seg('APPEARANCE','attenro_theme',[['light','Light'],['dark','Dark'],['system','System']],'dark')+seg('MOTION','attenro_motion',[['standard','Standard'],['reduced','Reduced']],'standard')+'<h4>DATA</h4><button type="button" class="att-tog" id="attLow" aria-pressed="'+(LS.get('attenro_lowdata','0')==='1')+'">Low-data mode</button>';
  document.body.appendChild(b);document.body.appendChild(p);
  b.onclick=function(){p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden)p.querySelector('button').focus()};
+ document.addEventListener('pointerdown',function(e){if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target)){p.hidden=true;b.setAttribute('aria-expanded','false')}});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){p.hidden=true;b.setAttribute('aria-expanded','false');b.focus()}});
  p.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;if(t.id==='attLow'){var on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',String(on));LS.set('attenro_lowdata',on?'1':'0')}else{var g=t.parentNode,k=g.getAttribute('data-k');LS.set(k,t.getAttribute('data-v'));[].forEach.call(g.children,function(x){x.setAttribute('aria-checked',String(x===t))})}applyTheme();applyPrefs()});
  /* boot loader */
  var boot=document.getElementById('attBoot');
- if(boot){var st=boot.querySelector('p'),msgs=['Connecting securely','Loading workspace'],i=0,iv=setInterval(function(){st.textContent=msgs[Math.min(++i,msgs.length-1)]},1400);
-  var fin=function(){clearInterval(iv);boot.classList.add('done');setTimeout(function(){boot.remove()},500);if(!window.supabase)say('Secure services could not load. Check your connection and reload.','',true)};
+ if(boot){var st=boot.querySelector('p'),msgs=['Preparing your experience','Loading workspace'],i=0,iv=setInterval(function(){st.textContent=msgs[Math.min(++i,msgs.length-1)]},1400);
+  var fin=function(){clearInterval(iv);boot.classList.add('done');setTimeout(function(){boot.remove()},500);if(!window.supabase)say('The Supabase library did not load. Check your connection and reload.','',true)};
   var t0=Date.now();function go(){setTimeout(fin,Math.max(0,500-(Date.now()-t0)))}
   document.readyState==='complete'?go():window.addEventListener('load',go);
   setTimeout(function(){if(document.getElementById('attBoot')){st.textContent='Slow connection detected — still trying…';boot.classList.add('slow')}},8000);
@@ -57,8 +77,8 @@ ready(function(){
    if(reset)tbody.innerHTML='<tr><td colspan="4"><div class="admin-state"><i class="fa-solid fa-spinner fa-spin"></i>Loading learner directory…</div></td></tr>';
    if(!supabaseClient){$('adminDirectoryStatus').textContent='Offline';tbody.innerHTML='<tr><td colspan="4"><div class="admin-state">Supabase connection is unavailable. <button class="att-admin-more" onclick="loadAdminUsers()">Retry</button></div></td></tr>';A.busy=false;return}
    try{
-    var q=A.q.replace(/[,()%*\\]/g,' ').trim();
-    var build=function(ordered){var r=supabaseClient.from('user_directory').select('*',{count:'exact'});if(q)r=r.or('full_name.ilike.%'+q+'%,email.ilike.%'+q+'%');if(ordered)r=r.order('created_at',{ascending:false});return r.range(A.n,A.n+A.size-1)};
+    var q=A.q.replace(/[,()%*\\"']/g,' ').replace(/\s+/g,' ').trim();
+    var build=function(ordered){var r=supabaseClient.from('user_directory').select('*',{count:'exact'});if(q)r=r.or('full_name.ilike.%'+q+'%,email.ilike.%'+q+'%,profession.ilike.%'+q+'%,city.ilike.%'+q+'%');if(ordered)r=r.order('created_at',{ascending:false});return r.range(A.n,A.n+A.size-1)};
     var res=await attenroRetry(function(){return build(true)});
     if(res.error&&/created_at|column/i.test(res.error.message||''))res=await attenroRetry(function(){return build(false)});
     if(res.error)throw res.error;
