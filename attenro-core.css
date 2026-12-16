@@ -22,7 +22,7 @@ html[data-att-lowdata="1"] *{animation:none!important;backdrop-filter:none!impor
 #attSetBtn:focus-visible,#attSetPanel button:focus-visible{outline:2px solid #ed86e8;outline-offset:2px}
 #attSetPanel{position:fixed;left:14px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:99991;width:min(290px,calc(100vw - 28px));padding:16px;border-radius:16px;background:#171126;color:#f6efff;border:1px solid rgba(220,174,255,.25);box-shadow:0 18px 50px rgba(0,0,0,.5);font:600 13px 'Plus Jakarta Sans',system-ui,sans-serif}
 #attSetPanel[hidden]{display:none}#attSetPanel h4{font-size:12px;letter-spacing:.1em;color:#c4b7d6;margin:12px 0 6px;-webkit-text-fill-color:#c4b7d6}#attSetPanel h4:first-child{margin-top:0}
-.att-seg{display:flex;gap:6px}.att-seg button,.att-tog{flex:1;border:1px solid rgba(220,174,255,.25);background:transparent;color:#f6efff;border-radius:10px;padding:9px 6px;font:700 12px inherit;cursor:pointer}
+.att-seg{display:flex;gap:6px}.att-seg button,.att-tog{flex:1;border:1px solid rgba(220,174,255,.25);background:transparent;color:#f6efff;border-radius:10px;padding:9px 6px;font:700 12px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
 .att-seg button[aria-checked="true"],.att-tog[aria-pressed="true"]{background:#df3ca5;border-color:#df3ca5}
 .att-tog{width:100%}
 .att-admin-more{display:block;margin:14px auto;border:0;border-radius:30px;padding:10px 22px;background:#df3ca5;color:#fff;font-weight:700;cursor:pointer}
