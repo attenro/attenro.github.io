@@ -2,58 +2,57 @@
 (function(){'use strict';
 var H=document.documentElement,LS={get:function(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 var mq=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
-function applyTheme(){var c=LS.get('attenro_theme','dark'),eff=c==='system'?(mq&&mq.matches?'light':'dark'):c;H.setAttribute('data-att-theme',c);H.setAttribute('data-att-applied',eff);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=eff==='light'?'#f6f8ec':'#10091f'}
+function ensureSvg(){if(document.getElementById('attLightSvg')||!document.body)return;var d=document.createElement('div');d.id='attLightSvg';d.setAttribute('aria-hidden','true');d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';d.innerHTML='<svg width="0" height="0" focusable="false"><filter id="attLight" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="hueRotate" values="180"/><feComponentTransfer><feFuncR type="linear" slope="-0.8706" intercept="0.9843"/><feFuncG type="linear" slope="-0.8902" intercept="0.9804"/><feFuncB type="linear" slope="-0.749" intercept="1"/></feComponentTransfer><feColorMatrix type="saturate" values="1.45"/></filter></svg>';document.body.appendChild(d)}
+function applyTheme(){ensureSvg();var c=LS.get('attenro_theme','dark'),eff=c==='system'?(mq&&mq.matches?'light':'dark'):c;H.setAttribute('data-att-theme',c);H.setAttribute('data-att-applied',eff);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=eff==='light'?'#ece8f8':'#0b0716';var h=document.getElementById('attThemeHint');if(h)h.textContent=c==='system'?'Following your device: '+(eff==='light'?'Light':'Dark')+' right now':eff==='light'?'Bright and clean for daytime':'Deep aurora, easy on the eyes'}
+function setTheme(v,ev){var go=function(){LS.set('attenro_theme',v);applyTheme()};
+ var reduce=LS.get('attenro_motion','standard')==='reduced'||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+ if(!reduce&&document.startViewTransition){var x=ev&&ev.clientX!=null?ev.clientX:innerWidth/2,y=ev&&ev.clientY!=null?ev.clientY:innerHeight,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  try{var t=document.startViewTransition(go);t.ready.then(function(){H.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+r+'px at '+x+'px '+y+'px)']},{duration:700,easing:'cubic-bezier(.2,.75,.25,1)',pseudoElement:'::view-transition-new(root)'})}).catch(function(){});return}catch(e){}}
+ H.classList.add('att-theming');go();setTimeout(function(){H.classList.remove('att-theming')},550)}
 function applyPrefs(){H.setAttribute('data-att-motion',LS.get('attenro_motion','standard'));H.setAttribute('data-att-lowdata',LS.get('attenro_lowdata','0'))}
 if(mq){(mq.addEventListener?mq.addEventListener.bind(mq,'change'):mq.addListener.bind(mq))(function(){if(LS.get('attenro_theme','dark')==='system')applyTheme()})}
-applyTheme();applyPrefs();
+H.classList.add('att-js');applyTheme();applyPrefs();
 /* retry helper: only for idempotent calls (reads). Writes must be idempotent server-side before using. */
-window.attenroRetry=function(fn,o){
- o=o||{};
- var tries=Math.max(1,Math.min(5,Number(o.tries)||3)),base=Math.max(100,Number(o.base)||600),tmo=Math.max(1000,Number(o.timeout)||12000),n=0;
- // Use only for idempotent reads. A timeout cannot cancel a Supabase thenable;
- // it only stops waiting, so writes must never be retried through this helper.
- function once(){
-  var timer;
-  var task=Promise.resolve().then(fn);
-  var timeout=new Promise(function(_,reject){timer=setTimeout(function(){reject(Object.assign(new Error('Request timed out'),{transient:true}))},tmo)});
-  return Promise.race([task,timeout]).finally(function(){clearTimeout(timer)});
- }
- function go(){
-  return once().then(function(res){
-   if(res&&res.error){var status=Number(res.error.status||res.error.code);if(status>=500||/fetch|network|timeout|temporar/i.test(res.error.message||''))throw Object.assign(new Error(res.error.message||'Temporary network error'),{transient:true,res:res})}
-   return res;
-  }).catch(function(e){
-   if(!(e&&e.transient)&&!/fetch|network|timeout|temporar/i.test(e&&e.message||''))throw e;
-   if(++n>=tries){if(e.res)return e.res;throw e}
-   var delay=Math.min(8000,base*Math.pow(2,n-1))*(0.75+Math.random()*0.5);
-   return new Promise(function(resolve){setTimeout(resolve,delay)}).then(go);
-  });
- }
- return go();
-};
+window.attenroRetry=function(fn,o){o=o||{};var tries=o.tries||3,base=o.base||600,tmo=o.timeout||12000,n=0;
+ function once(){return Promise.race([Promise.resolve().then(fn),new Promise(function(_,r){setTimeout(function(){r(Object.assign(new Error('timeout'),{transient:true}))},tmo)})])}
+ function go(){return once().then(function(res){if(res&&res.error&&(res.error.status>=500||/fetch|network|timeout/i.test(res.error.message||''))){throw Object.assign(new Error(res.error.message),{transient:true,res:res})}return res}).catch(function(e){if(!(e&&e.transient)&&!/fetch|network/i.test(e&&e.message||''))throw e;if(++n>=tries){if(e.res)return e.res;throw e}
+  var d=Math.min(8000,base*Math.pow(2,n-1))*(0.6+Math.random()*0.8);return new Promise(function(r){setTimeout(r,d)}).then(go)})}
+ return go()};
 function ready(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f()}
 ready(function(){
  /* network banner */
  var net=document.createElement('div');net.id='attNet';net.setAttribute('role','status');net.setAttribute('aria-live','polite');document.body.appendChild(net);var hide;
  function say(t,c,keep){net.textContent=t;net.className='show '+(c||'');clearTimeout(hide);if(!keep)hide=setTimeout(function(){net.className=''},2800)}
- window.addEventListener('offline',function(){say('You are offline. Some features may be unavailable until you reconnect.','',true)});
- window.addEventListener('online',function(){say('Connection restored.','ok')});
+ window.addEventListener('offline',function(){say('You are offline. Your progress on this device is kept; changes sync only after reconnecting.','',true)});
+ window.addEventListener('online',function(){say('Reconnecting…','wait');setTimeout(function(){say('Back online','ok')},900)});
  if(navigator.onLine===false)say('You are offline.','',true);
  /* settings panel */
  var b=document.createElement('button');b.id='attSetBtn';b.type='button';b.setAttribute('aria-label','Display settings');b.setAttribute('aria-expanded','false');
  b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
  var p=document.createElement('div');p.id='attSetPanel';p.hidden=true;p.setAttribute('role','dialog');p.setAttribute('aria-label','Display settings');
- function seg(label,key,opts,def){return '<h4>'+label+'</h4><div class="att-seg" role="radiogroup" aria-label="'+label+'" data-k="'+key+'">'+opts.map(function(o){return '<button type="button" role="radio" data-v="'+o[0]+'" aria-checked="'+(LS.get(key,def)===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>'}
- p.innerHTML=seg('APPEARANCE','attenro_theme',[['light','Light'],['dark','Dark'],['system','System']],'dark')+seg('MOTION','attenro_motion',[['standard','Standard'],['reduced','Reduced']],'standard')+'<h4>DATA</h4><button type="button" class="att-tog" id="attLow" aria-pressed="'+(LS.get('attenro_lowdata','0')==='1')+'">Low-data mode</button>';
+ var IC={light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',dark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',system:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>'};
+ function seg(label,key,opts,def){var cur=LS.get(key,def),idx=Math.max(0,opts.map(function(o){return o[0]}).indexOf(cur));return '<h4>'+label+'</h4><div class="att-seg" role="radiogroup" aria-label="'+label+'" data-k="'+key+'" style="--n:'+opts.length+';--i:'+idx+'">'+opts.map(function(o){return '<button type="button" role="radio" data-v="'+o[0]+'" aria-checked="'+(cur===o[0])+'">'+(IC[o[0]]||'')+o[1]+'</button>'}).join('')+'</div>'}
+ p.innerHTML=seg('APPEARANCE','attenro_theme',[['light','Light'],['dark','Dark'],['system','System']],'dark')+'<small id="attThemeHint"></small>'+seg('MOTION','attenro_motion',[['standard','Standard'],['reduced','Reduced']],'standard')+'<h4>DATA</h4><button type="button" class="att-tog" id="attLow" aria-pressed="'+(LS.get('attenro_lowdata','0')==='1')+'">Low-data mode</button>';
  document.body.appendChild(b);document.body.appendChild(p);
  b.onclick=function(){p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden)p.querySelector('button').focus()};
- document.addEventListener('pointerdown',function(e){if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target)){p.hidden=true;b.setAttribute('aria-expanded','false')}});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){p.hidden=true;b.setAttribute('aria-expanded','false');b.focus()}});
- p.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;if(t.id==='attLow'){var on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',String(on));LS.set('attenro_lowdata',on?'1':'0')}else{var g=t.parentNode,k=g.getAttribute('data-k');LS.set(k,t.getAttribute('data-v'));[].forEach.call(g.children,function(x){x.setAttribute('aria-checked',String(x===t))})}applyTheme();applyPrefs()});
+ p.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;if(t.id==='attLow'){var on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',String(on));LS.set('attenro_lowdata',on?'1':'0');applyPrefs();return}
+  var g=t.parentNode,k=g.getAttribute('data-k'),v=t.getAttribute('data-v');[].forEach.call(g.children,function(x,j){var on=x===t;x.setAttribute('aria-checked',String(on));if(on)g.style.setProperty('--i',j)});
+  if(k==='attenro_theme')setTheme(v,e);else{LS.set(k,v);applyPrefs()}});
+ applyTheme();
+ /* scroll progress + inner-card reveal */
+ var pr=document.createElement('div');pr.id='attProg';document.body.appendChild(pr);var pt=0;
+ function prog(){pt=0;var h=document.documentElement.scrollHeight-innerHeight;pr.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'}
+ addEventListener('scroll',function(){if(!pt)pt=requestAnimationFrame(prog)},{passive:true});prog();
+ if('IntersectionObserver' in window&&!document.getElementById('vHome')){
+  var sel='.att-problem-card,.att-class-card,.att-flow-step,.att-diff-row,.att-price-card,.academic-choice,.admin-stat,.mode-card,.reminder,.support,.faq-item,.att-promise-grid>*,.att-scope-grid>*,.att-story-grid>*';
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var el=en.target;io.unobserve(el);el.classList.add('att-in');setTimeout(function(){el.removeAttribute('data-att-r');el.classList.remove('att-in');el.style.removeProperty('--d')},1400)})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  var seen=new WeakSet(),scan=function(){[].forEach.call(document.querySelectorAll(sel),function(el){if(seen.has(el))return;seen.add(el);var sib=el.parentNode?[].indexOf.call(el.parentNode.children,el):0;el.setAttribute('data-att-r','');el.style.setProperty('--d',Math.min(sib,6)*70+'ms');io.observe(el)})};
+  scan();var mo=new MutationObserver(function(){clearTimeout(scan.t);scan.t=setTimeout(scan,200)});mo.observe(document.body,{childList:true,subtree:true})}
  /* boot loader */
  var boot=document.getElementById('attBoot');
- if(boot){var st=boot.querySelector('p'),msgs=['Preparing your experience','Loading workspace'],i=0,iv=setInterval(function(){st.textContent=msgs[Math.min(++i,msgs.length-1)]},1400);
-  var fin=function(){clearInterval(iv);boot.classList.add('done');setTimeout(function(){boot.remove()},500);if(!window.supabase)say('The Supabase library did not load. Check your connection and reload.','',true)};
+ if(boot){var st=boot.querySelector('p'),msgs=['Connecting securely','Loading workspace'],i=0,iv=setInterval(function(){st.textContent=msgs[Math.min(++i,msgs.length-1)]},1400);
+  var fin=function(){clearInterval(iv);boot.classList.add('done');setTimeout(function(){boot.remove()},500);if(!window.supabase)say('Secure services could not load. Check your connection and reload.','',true)};
   var t0=Date.now();function go(){setTimeout(fin,Math.max(0,500-(Date.now()-t0)))}
   document.readyState==='complete'?go():window.addEventListener('load',go);
   setTimeout(function(){if(document.getElementById('attBoot')){st.textContent='Slow connection detected — still trying…';boot.classList.add('slow')}},8000);
@@ -77,8 +76,8 @@ ready(function(){
    if(reset)tbody.innerHTML='<tr><td colspan="4"><div class="admin-state"><i class="fa-solid fa-spinner fa-spin"></i>Loading learner directory…</div></td></tr>';
    if(!supabaseClient){$('adminDirectoryStatus').textContent='Offline';tbody.innerHTML='<tr><td colspan="4"><div class="admin-state">Supabase connection is unavailable. <button class="att-admin-more" onclick="loadAdminUsers()">Retry</button></div></td></tr>';A.busy=false;return}
    try{
-    var q=A.q.replace(/[,()%*\\"']/g,' ').replace(/\s+/g,' ').trim();
-    var build=function(ordered){var r=supabaseClient.from('user_directory').select('*',{count:'exact'});if(q)r=r.or('full_name.ilike.%'+q+'%,email.ilike.%'+q+'%,profession.ilike.%'+q+'%,city.ilike.%'+q+'%');if(ordered)r=r.order('created_at',{ascending:false});return r.range(A.n,A.n+A.size-1)};
+    var q=A.q.replace(/[,()%*\\]/g,' ').trim();
+    var build=function(ordered){var r=supabaseClient.from('user_directory').select('*',{count:'exact'});if(q)r=r.or('full_name.ilike.%'+q+'%,email.ilike.%'+q+'%');if(ordered)r=r.order('created_at',{ascending:false});return r.range(A.n,A.n+A.size-1)};
     var res=await attenroRetry(function(){return build(true)});
     if(res.error&&/created_at|column/i.test(res.error.message||''))res=await attenroRetry(function(){return build(false)});
     if(res.error)throw res.error;
