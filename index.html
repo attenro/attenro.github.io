@@ -1431,38 +1431,110 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 @keyframes pGlow{50%{box-shadow:0 0 0 7px rgba(237,134,232,.12),0 18px 50px rgba(190,60,200,.45)}}
 @media(prefers-reduced-motion:reduce){.att-hero h1,.att-hero h1 em,.att-home h2 em,.att-join-btn,#homePage,#loginPage,#dashboardPage,.login-card,.academic-choice{animation:none!important}.att-reveal h2{opacity:1;transform:none;filter:none;transition:none}.att-tilt,.att-float-chip,.att-orbit{transition:none}}
 
-/* ATTENRO FREE-ACCESS NOTICE — theme-aware premium dialog */
-#attFreeNotice{position:fixed;inset:0;z-index:12000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(5,4,14,.74);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);opacity:0}
-#attFreeNotice.is-open{display:flex;animation:attNoticeFade .24s ease-out forwards}
-#attFreeNotice .att-free-card{position:relative;width:min(460px,100%);overflow:hidden;border-radius:26px;padding:clamp(25px,5vw,38px);text-align:center;transform:translateY(18px) scale(.97);animation:attNoticeRise .48s cubic-bezier(.2,.85,.2,1) forwards;isolation:isolate}
-#attFreeNotice .att-free-card:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 12% 0%,rgba(219,125,255,.22),transparent 42%),radial-gradient(circle at 100% 100%,rgba(100,190,255,.18),transparent 45%)}
-#attFreeNotice .att-free-mark{width:58px;height:58px;margin:0 auto 17px;border-radius:19px;display:grid;place-items:center;font-size:24px}
-#attFreeNotice .att-free-eyebrow{font-size:10px;font-weight:900;letter-spacing:2.1px;text-transform:uppercase;margin-bottom:10px}
-#attFreeNotice h2{font-size:clamp(25px,5vw,32px);line-height:1.15;letter-spacing:-1.1px;margin:0 0 13px}
-#attFreeNotice .att-free-copy{font-size:13px;line-height:1.85;margin:0 auto;max-width:350px}
+/* ATTENRO FREE-ACCESS NOTICE — large, brand-led, theme-correct dialog */
+#attFreeNotice{position:fixed;inset:0;z-index:12000;display:none;align-items:center;justify-content:center;padding:26px;background:rgba(4,3,12,.78);backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15);opacity:0}
+#attFreeNotice.is-open{display:flex;animation:attNoticeFade .28s ease-out forwards}
+#attFreeNotice .att-free-card{position:relative;width:min(1120px,calc(100vw - 56px));height:min(720px,calc(100dvh - 52px));min-height:590px;display:grid;grid-template-columns:.92fr 1.08fr;overflow:hidden;border-radius:32px;text-align:left;transform:translateY(22px) scale(.975);animation:attNoticeRise .55s cubic-bezier(.2,.85,.2,1) forwards;isolation:isolate}
+#attFreeNotice .att-free-visual{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:44px 42px}
+#attFreeNotice .att-free-visual:before,#attFreeNotice .att-free-visual:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%}
+#attFreeNotice .att-free-visual:before{width:440px;height:440px;right:-220px;bottom:-210px;border:1px solid currentColor;opacity:.16;box-shadow:0 0 0 34px rgba(160,105,255,.07),0 0 0 70px rgba(160,105,255,.045),0 0 0 110px rgba(160,105,255,.025)}
+#attFreeNotice .att-free-visual:after{width:250px;height:250px;top:25%;right:-125px;background:radial-gradient(circle,rgba(210,92,230,.2),transparent 70%);filter:blur(8px)}
+#attFreeNotice .att-free-brand{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+#attFreeNotice .att-free-logo{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:18px;padding:7px}
+#attFreeNotice .att-free-logo img{display:block;width:100%;height:100%;object-fit:contain;filter:none!important}
+#attFreeNotice .att-free-brand-copy{display:flex;flex-direction:column;gap:4px}
+#attFreeNotice .att-free-brand-copy strong{font-size:20px;font-weight:900;letter-spacing:2px;line-height:1}
+#attFreeNotice .att-free-brand-copy small{font-size:9px;font-weight:800;letter-spacing:1.6px}
+#attFreeNotice .att-free-visual-content{position:relative;z-index:1;margin:35px 0}
+#attFreeNotice .att-free-kicker{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border-radius:30px;font-size:10px;font-weight:900;letter-spacing:1.4px}
+#attFreeNotice .att-free-kicker i{font-size:12px}
+#attFreeNotice .att-free-visual h3{max-width:440px;margin:24px 0 15px;font-size:clamp(38px,4.7vw,58px);font-weight:900;line-height:1.03;letter-spacing:-2.8px}
+#attFreeNotice .att-free-visual h3 span{display:block}
+#attFreeNotice .att-free-visual-copy{max-width:350px;font-size:14px;line-height:1.85;font-weight:600}
+#attFreeNotice .att-free-visual-foot{position:relative;z-index:1;display:flex;align-items:center;gap:10px;font-size:10px;font-weight:800;letter-spacing:1.25px}
+#attFreeNotice .att-free-visual-foot i{font-size:15px}
+#attFreeNotice .att-free-main{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(38px,5vw,66px);min-width:0}
+#attFreeNotice .att-free-eyebrow{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+#attFreeNotice .att-free-eyebrow:before{content:"";width:28px;height:2px;border-radius:3px;background:currentColor}
+#attFreeNotice h2{max-width:520px;font-size:clamp(36px,4vw,50px);font-weight:900;line-height:1.08;letter-spacing:-2.2px;margin:0 0 23px}
+#attFreeNotice .att-free-copy{max-width:510px;font-size:16px;line-height:1.9;font-weight:500;margin:0}
 #attFreeNotice .att-free-copy strong{font-weight:900}
-#attFreeNotice .att-free-note{display:flex;align-items:center;justify-content:center;gap:8px;margin:19px 0 22px;font-size:11px;font-weight:800}
-#attFreeNotice .att-free-continue{width:100%;min-height:49px;border:0;border-radius:15px;font:800 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
-#attFreeNotice .att-free-continue:hover{transform:translateY(-2px);filter:brightness(1.07)}
+#attFreeNotice .att-free-note{display:flex;align-items:center;gap:13px;width:100%;max-width:510px;margin:30px 0 30px;padding:17px 18px;border:1px solid;border-radius:17px;font-size:12px;font-weight:800;line-height:1.5}
+#attFreeNotice .att-free-note-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;font-size:17px}
+#attFreeNotice .att-free-note span{display:block}
+#attFreeNotice .att-free-note small{display:block;margin-top:3px;font-size:10px;font-weight:600;opacity:.82}
+#attFreeNotice .att-free-continue{display:flex;align-items:center;justify-content:center;gap:13px;width:min(100%,330px);min-height:58px;border:0;border-radius:16px;padding:0 24px;font:900 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+#attFreeNotice .att-free-continue i{font-size:14px;transition:transform .2s ease}
+#attFreeNotice .att-free-continue:hover{transform:translateY(-3px);filter:brightness(1.08)}
+#attFreeNotice .att-free-continue:hover i{transform:translateX(4px)}
 #attFreeNotice .att-free-continue:active{transform:scale(.985)}
 #attFreeNotice .att-free-continue:focus-visible{outline:3px solid #69c9ff;outline-offset:4px}
-#attFreeNotice[data-theme="dark"] .att-free-card{color:#f8f5ff;background:linear-gradient(145deg,#1b1530,#111326 58%,#171a35);border:1px solid rgba(210,178,255,.25);box-shadow:0 30px 100px rgba(0,0,0,.55),0 0 55px rgba(156,91,255,.15)}
-#attFreeNotice[data-theme="dark"] .att-free-mark{color:#fff;background:linear-gradient(135deg,#8b5cf6,#d66acb);box-shadow:0 10px 28px rgba(159,93,255,.3)}
-#attFreeNotice[data-theme="dark"] .att-free-eyebrow{color:#d7a8ff}
-#attFreeNotice[data-theme="dark"] .att-free-copy{color:#d7d2e7}
-#attFreeNotice[data-theme="dark"] .att-free-copy strong{color:#fff}
-#attFreeNotice[data-theme="dark"] .att-free-note{color:#a8e8ce}
-#attFreeNotice[data-theme="dark"] .att-free-continue{color:#171025;background:linear-gradient(100deg,#d8a7ff,#9bcaff);box-shadow:0 10px 28px rgba(142,119,255,.25)}
-#attFreeNotice[data-theme="light"] .att-free-card{color:#20233a;background:linear-gradient(145deg,#fff,#f4f0ff 56%,#edf6ff);border:1px solid rgba(92,79,160,.18);box-shadow:0 25px 80px rgba(35,31,75,.22),0 0 0 1px rgba(255,255,255,.7) inset}
-#attFreeNotice[data-theme="light"] .att-free-mark{color:#fff;background:linear-gradient(135deg,#6848c7,#d45ea8);box-shadow:0 10px 25px rgba(104,72,199,.22)}
-#attFreeNotice[data-theme="light"] .att-free-eyebrow{color:#6548b2}
-#attFreeNotice[data-theme="light"] .att-free-copy{color:#51556d}
-#attFreeNotice[data-theme="light"] .att-free-copy strong{color:#25213f}
-#attFreeNotice[data-theme="light"] .att-free-note{color:#18734f}
-#attFreeNotice[data-theme="light"] .att-free-continue{color:#fff;background:linear-gradient(100deg,#6548bf,#397dc5);box-shadow:0 10px 25px rgba(79,91,177,.24)}
+#attFreeNotice .att-free-under-cta{margin-top:14px;font-size:10px;font-weight:700;letter-spacing:.25px}
+#attFreeNotice[data-theme="dark"]{background:rgba(3,2,10,.82)}
+#attFreeNotice[data-theme="dark"] .att-free-card{color:#F8F5FF;background:linear-gradient(145deg,#110D20 0%,#17112B 52%,#101323 100%);border:1px solid rgba(194,151,255,.28);box-shadow:0 38px 120px rgba(0,0,0,.68),0 0 70px rgba(142,82,255,.19)}
+#attFreeNotice[data-theme="dark"] .att-free-visual{color:#F7EEFF;background:radial-gradient(ellipse at 15% 15%,rgba(180,75,220,.27),transparent 45%),radial-gradient(ellipse at 80% 85%,rgba(71,112,225,.22),transparent 48%),linear-gradient(155deg,#20143A,#111326 72%)}
+#attFreeNotice[data-theme="dark"] .att-free-logo{background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 32px rgba(0,0,0,.26)}
+#attFreeNotice[data-theme="dark"] .att-free-brand-copy small{color:#B9A9D4}
+#attFreeNotice[data-theme="dark"] .att-free-kicker{color:#F5D9FF;background:rgba(211,133,255,.12);border:1px solid rgba(220,151,255,.25)}
+#attFreeNotice[data-theme="dark"] .att-free-visual h3{color:#fff}
+#attFreeNotice[data-theme="dark"] .att-free-visual h3 span:last-child{background:linear-gradient(95deg,#F7D0FF,#C7B7FF 58%,#91C9FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+#attFreeNotice[data-theme="dark"] .att-free-visual-copy{color:#D0C7E2}
+#attFreeNotice[data-theme="dark"] .att-free-visual-foot{color:#B9EAD8}
+#attFreeNotice[data-theme="dark"] .att-free-main{background:linear-gradient(145deg,#171326,#12101F)}
+#attFreeNotice[data-theme="dark"] .att-free-eyebrow{color:#D69CFF}
+#attFreeNotice[data-theme="dark"] h2{color:#FFFFFF}
+#attFreeNotice[data-theme="dark"] .att-free-copy{color:#D6D0E4}
+#attFreeNotice[data-theme="dark"] .att-free-copy strong{color:#FFFFFF}
+#attFreeNotice[data-theme="dark"] .att-free-note{color:#DFF8EC;background:linear-gradient(110deg,rgba(63,180,133,.12),rgba(87,126,220,.10));border-color:rgba(121,221,183,.25)}
+#attFreeNotice[data-theme="dark"] .att-free-note-icon{background:rgba(92,211,159,.16);color:#8EE6BC}
+#attFreeNotice[data-theme="dark"] .att-free-continue{color:#160D25;background:linear-gradient(100deg,#E5A6F1 0%,#B69AFF 48%,#8DC9FF 100%);box-shadow:0 15px 38px rgba(148,99,255,.3),0 1px 0 rgba(255,255,255,.5) inset}
+#attFreeNotice[data-theme="dark"] .att-free-under-cta{color:#AFA6C5}
+#attFreeNotice[data-theme="light"]{background:rgba(17,23,43,.52)}
+#attFreeNotice[data-theme="light"] .att-free-card{color:#1B1930;background:linear-gradient(145deg,#FFFFFF 0%,#F8F6FF 60%,#F0F7FF 100%);border:1px solid rgba(101,83,157,.18);box-shadow:0 35px 100px rgba(13,17,42,.28),0 0 0 1px rgba(255,255,255,.75) inset}
+#attFreeNotice[data-theme="light"] .att-free-visual{color:#292044;background:radial-gradient(ellipse at 18% 12%,rgba(196,137,255,.22),transparent 45%),radial-gradient(ellipse at 84% 90%,rgba(104,173,255,.20),transparent 48%),linear-gradient(155deg,#F2EAFE,#F8F5FF 60%,#EAF4FF)}
+#attFreeNotice[data-theme="light"] .att-free-logo{background:rgba(255,255,255,.78);border:1px solid rgba(112,87,173,.16);box-shadow:0 12px 30px rgba(101,83,157,.12)}
+#attFreeNotice[data-theme="light"] .att-free-brand-copy strong{color:#211B3B}
+#attFreeNotice[data-theme="light"] .att-free-brand-copy small{color:#6E6685}
+#attFreeNotice[data-theme="light"] .att-free-kicker{color:#603BA8;background:rgba(255,255,255,.72);border:1px solid rgba(115,82,184,.2)}
+#attFreeNotice[data-theme="light"] .att-free-visual h3{color:#211A39}
+#attFreeNotice[data-theme="light"] .att-free-visual h3 span:last-child{background:linear-gradient(95deg,#7146C8,#B54E9E 55%,#347FC1);-webkit-background-clip:text;background-clip:text;color:transparent}
+#attFreeNotice[data-theme="light"] .att-free-visual-copy{color:#58516D}
+#attFreeNotice[data-theme="light"] .att-free-visual-foot{color:#286C55}
+#attFreeNotice[data-theme="light"] .att-free-main{background:linear-gradient(145deg,#FFFFFF,#F9F7FF 58%,#F2F8FF)}
+#attFreeNotice[data-theme="light"] .att-free-eyebrow{color:#7049B7}
+#attFreeNotice[data-theme="light"] h2{color:#201B37}
+#attFreeNotice[data-theme="light"] .att-free-copy{color:#50516A}
+#attFreeNotice[data-theme="light"] .att-free-copy strong{color:#211B3B}
+#attFreeNotice[data-theme="light"] .att-free-note{color:#24664D;background:linear-gradient(110deg,#ECFAF3,#EEF5FF);border-color:#CFE9DC}
+#attFreeNotice[data-theme="light"] .att-free-note-icon{background:#D9F4E6;color:#168052}
+#attFreeNotice[data-theme="light"] .att-free-continue{color:#FFFFFF;background:linear-gradient(100deg,#7048C6 0%,#8B5CC8 48%,#397FC3 100%);box-shadow:0 14px 32px rgba(102,75,183,.24),0 1px 0 rgba(255,255,255,.35) inset}
+#attFreeNotice[data-theme="light"] .att-free-under-cta{color:#77728C}
 @keyframes attNoticeFade{to{opacity:1}}@keyframes attNoticeRise{to{opacity:1;transform:translateY(0) scale(1)}}
-@media(prefers-reduced-motion:reduce){#attFreeNotice.is-open{animation:none;opacity:1}#attFreeNotice .att-free-card{animation:none;transform:none}#attFreeNotice .att-free-continue{transition:none}}
-@media(max-width:480px){#attFreeNotice{padding:16px}#attFreeNotice .att-free-card{border-radius:22px;padding:27px 22px}}
+@media(max-width:760px){
+ #attFreeNotice{padding:12px;align-items:center}
+ #attFreeNotice .att-free-card{width:min(620px,calc(100vw - 24px));height:min(850px,calc(100dvh - 24px));min-height:0;grid-template-columns:1fr;grid-template-rows:auto 1fr;border-radius:25px;overflow:auto}
+ #attFreeNotice .att-free-visual{min-height:245px;padding:25px 27px 22px}
+ #attFreeNotice .att-free-logo{width:46px;height:46px;flex-basis:46px;border-radius:14px}
+ #attFreeNotice .att-free-brand-copy strong{font-size:17px}
+ #attFreeNotice .att-free-visual-content{margin:22px 0 10px}
+ #attFreeNotice .att-free-kicker{padding:8px 11px;font-size:9px}
+ #attFreeNotice .att-free-visual h3{font-size:clamp(34px,9vw,43px);letter-spacing:-1.8px;margin:16px 0 8px}
+ #attFreeNotice .att-free-visual-copy{font-size:12px;max-width:430px}
+ #attFreeNotice .att-free-visual-foot{font-size:9px}
+ #attFreeNotice .att-free-main{padding:28px 27px 30px}
+ #attFreeNotice .att-free-eyebrow{font-size:9px;margin-bottom:13px}
+ #attFreeNotice h2{font-size:clamp(30px,8vw,39px);letter-spacing:-1.5px;margin-bottom:15px}
+ #attFreeNotice .att-free-copy{font-size:13px;line-height:1.8}
+ #attFreeNotice .att-free-note{margin:20px 0;padding:13px}
+ #attFreeNotice .att-free-continue{width:100%;min-height:54px}
+}
+@media(max-width:400px){
+ #attFreeNotice .att-free-visual{min-height:220px;padding:21px}
+ #attFreeNotice .att-free-visual h3{font-size:32px}
+ #attFreeNotice .att-free-main{padding:23px 21px 25px}
+ #attFreeNotice .att-free-note{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){#attFreeNotice.is-open{animation:none;opacity:1}#attFreeNotice .att-free-card{animation:none;transform:none}#attFreeNotice .att-free-continue,#attFreeNotice .att-free-continue i{transition:none}}
 
 </style>
 <style id="attenro-flex">
@@ -1668,14 +1740,28 @@ html.atn-lock{overflow:hidden}
 </head>
 
 <body>
-<div id="attFreeNotice" role="dialog" aria-modal="true" aria-labelledby="attFreeTitle" aria-describedby="attFreeDescription" data-theme="dark">
+<div id="attFreeNotice" class="att-keep" role="dialog" aria-modal="true" aria-labelledby="attFreeTitle" aria-describedby="attFreeDescription" data-theme="dark">
  <div class="att-free-card">
-  <div class="att-free-mark" aria-hidden="true"><i class="fa-solid fa-sparkles"></i></div>
-  <div class="att-free-eyebrow">A NOTE FROM ATTENRO</div>
-  <h2 id="attFreeTitle">Learn freely. Grow boldly.</h2>
-  <p class="att-free-copy" id="attFreeDescription"><strong>ATTENRO is totally free to use right now.</strong> Explore your class, practise and learn without a subscription. In the future, some features or plans may become paid as ATTENRO grows.</p>
-  <div class="att-free-note"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>No subscription needed to continue today</span></div>
-  <button type="button" class="att-free-continue" id="attFreeContinue">Continue <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+  <section class="att-free-visual" aria-label="ATTENRO free access">
+   <div class="att-free-brand">
+    <span class="att-free-logo"><img src="attenro-mark.png" alt="ATTENRO logo"></span>
+    <span class="att-free-brand-copy"><strong>ATTENRO</strong><small>TEST. LEARN. IMPROVE. PROVE.</small></span>
+   </div>
+   <div class="att-free-visual-content">
+    <div class="att-free-kicker"><i class="fa-solid fa-bolt" aria-hidden="true"></i> 100% FREE · RIGHT NOW</div>
+    <h3><span>LEARN MORE.</span><span>PAY NOTHING.</span></h3>
+    <p class="att-free-visual-copy">Your next chapter, your next practice session, your next big improvement — start right here.</p>
+   </div>
+   <div class="att-free-visual-foot"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> NO SUBSCRIPTION NEEDED TODAY</div>
+  </section>
+  <section class="att-free-main">
+   <div class="att-free-eyebrow">A QUICK NOTE BEFORE YOU START</div>
+   <h2 id="attFreeTitle">Your learning journey starts here.</h2>
+   <p class="att-free-copy" id="attFreeDescription"><strong>ATTENRO is free to use right now.</strong> You can explore your class, practise questions and learn without paying or taking a subscription. As ATTENRO grows, some features or plans may become paid in the future.</p>
+   <div class="att-free-note"><span class="att-free-note-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><span><strong>Today: ₹0. No subscription required.</strong><small>Choose your class and continue learning.</small></span></div>
+   <button type="button" class="att-free-continue" id="attFreeContinue">Continue to class selection <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+   <div class="att-free-under-cta">You're all set. Your class selection is next.</div>
+  </section>
  </div>
 </div>
 <div id="attBoot" role="status" aria-live="polite"><img class="att-boot-mark" src="attenro-mark.png" alt=""><b>ATTENRO</b><div class="att-bar" aria-hidden="true"><i></i></div><p>Preparing your experience</p><button type="button">Reload</button></div>
@@ -2394,8 +2480,10 @@ let attPendingClassChoice=null;
 function attOpenFreeNotice(classChoice){
  attPendingClassChoice=String(classChoice);
  const modal=document.getElementById("attFreeNotice");
- const applied=document.documentElement.getAttribute("data-att-applied")||"dark";
- modal.dataset.theme=applied==="light"?"light":"dark";
+ const root=document.documentElement;
+ const selected=root.getAttribute("data-att-theme")||"dark";
+ const applied=root.getAttribute("data-att-applied")||"dark";
+ modal.dataset.theme=selected==="system"?applied:(selected==="light"?"light":"dark");
  modal.classList.add("is-open");
  document.body.style.overflow="hidden";
  requestAnimationFrame(()=>document.getElementById("attFreeContinue")?.focus());
