@@ -137,7 +137,9 @@ function renderMistakes(){
  if(!items.length){list.innerHTML='<div class="prep-empty"><i class="fa-solid fa-book-open"></i>'+(mistakeFilter==="mastered"?"No questions mastered yet. Reattempt saved mistakes to build your mastery record.":"No saved mistakes yet. Incorrect answers from your practice sessions will be collected here automatically.")+'</div>';$("prepMistakeStatus").textContent=active.length+" active · "+mastered.length+" mastered";return}
  list.innerHTML=items.map(m=>{
   const q=m.question||{};
-  return '<div class="prep-list-row"><div><div class="prep-row-title">'+esc(q.text)+'</div><div class="prep-row-meta">'+esc(q.subject)+' · '+esc(q.chapter)+' · '+(m.wrongCount||1)+' incorrect attempt(s)'+(m.mastered?" · Mastered":"")+'</div></div><div class="prep-row-actions">'+(!m.mastered?'<button type="button" data-mistake-retry="'+esc(m.questionId)+'">Retry</button>':'')+'<button type="button" data-mistake-remove="'+esc(m.questionId)+'">Remove</button></div></div>';
+  const attempted=Number.isInteger(m.wrongAnswer)?(q.options||[])[m.wrongAnswer]:"Not answered";
+  const correct=(q.options||[])[q.answer]||"—";
+  return '<div class="prep-list-row"><div><div class="prep-row-title">'+esc(q.text)+'</div><div class="prep-row-meta">'+esc(q.subject)+' · '+esc(q.chapter)+' · '+(m.wrongCount||1)+' incorrect attempt(s)'+(m.mastered?" · Mastered":"")+'</div><div class="prep-row-explain">Your answer: <b>'+esc(attempted)+'</b> · Correct: <b>'+esc(correct)+'</b><br>'+esc(q.explanation||"Review this concept and try again.")+'</div></div><div class="prep-row-actions">'+(!m.mastered?'<button type="button" data-mistake-retry="'+esc(m.questionId)+'">Retry</button>':'')+'<button type="button" data-mistake-remove="'+esc(m.questionId)+'">Remove</button></div></div>';
  }).join("");
  $("prepMistakeStatus").textContent=active.length+" active · "+mastered.length+" mastered";
 }
@@ -254,7 +256,7 @@ function init(){
  $("prepNextButton").addEventListener("click",doRecommended);
  $("prepQuickFive").addEventListener("click",()=>{$("prepQuestionCount").value="5";$("prepSessionMode").value="quick";startPractice()});
  $("prepQuickTen").addEventListener("click",()=>{$("prepQuestionCount").value="10";$("prepSessionMode").value="learn";startPractice()});
- $("prepOpenSubjects").addEventListener("click",()=>{const b=document.querySelector('.sidebar .menu[onclick*="showSection(\\'dashboard\\'"]');showSection("dashboard",b)});
+  $("prepOpenSubjects").addEventListener("click",()=>{const b=document.querySelectorAll(".sidebar .menu")[0]||null;showSection("dashboard",b)});
  render();
 }
 window.prepRender=render;
