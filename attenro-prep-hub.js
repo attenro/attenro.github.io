@@ -121,7 +121,7 @@ function startMistakePractice(id){
  $("quizMeta").textContent="PREP HUB · MISTAKE BOOK · LEARNING MODE";
  $("quizIdentity").textContent="Reviewing "+items.length+" saved questions · "+setup.subject+" · "+chapters.join(" · ");
  $("quizTimer").textContent=String(minutes).padStart(2,"0")+":00";
- $("academicQuizOverlay").classList.add("show");
+ const quizOverlay=$("academicQuizOverlay");clearTimeout(window.attQuizCloseTimer);quizOverlay.classList.remove("prep-closing");quizOverlay.classList.add("show");
  academicQuizRender();
  clearInterval(attenroQuiz.timer);
  attenroQuiz.timer=setInterval(()=>{if(!attenroQuiz.items.length)return;attenroQuiz.seconds=Math.max(0,attenroQuiz.seconds-1);const el=$("quizTimer");el.textContent=String(Math.floor(attenroQuiz.seconds/60)).padStart(2,"0")+":"+String(attenroQuiz.seconds%60).padStart(2,"0");if(attenroQuiz.seconds===0)academicQuizFinish()},1000);
