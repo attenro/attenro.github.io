@@ -2619,7 +2619,7 @@ function academicRenderChapterChoices(){
  document.getElementById("academicSubjectContext").textContent="Class "+academicState.class+(academicState.stream?" · "+academicState.stream:"")+" · "+academicState.subject[0];
  document.getElementById("academicChapterGrid").innerHTML=academicState.subject[2].map((c,i)=>{
   const count=ATTENRO_QUESTION_BANK.filter(q=>q.className===String(academicState.class)&&q.subject===academicState.subject[0]&&q.chapter===c).length;
-  return `<label class="academic-choice chapter-choice" style="--card-index:${i};min-height:90px;flex-direction:row;align-items:center"><input type="checkbox" value="${i}" onchange="academicToggleChapter(this)" style="accent-color:var(--blue);width:17px;height:17px"><span class="chapter-choice-copy"><strong style="font-size:13px">${escapeAcademicText(c)}</strong><small class="chapter-bank-status">${count?"Practice set available":"Coming soon"}</small></span></label>`;
+  return `<label class="academic-choice chapter-choice${count?"":" chapter-unavailable"}" style="--card-index:${i};min-height:90px;flex-direction:row;align-items:center;${count?"":"opacity:.58"}"><input type="checkbox" value="${i}" onchange="academicToggleChapter(this)" ${count?"":"disabled"} style="accent-color:var(--blue);width:17px;height:17px"><span class="chapter-choice-copy"><strong style="font-size:13px">${escapeAcademicText(c)}</strong><small class="chapter-bank-status">${count?`${count} questions available`:"Coming soon · not selectable yet"}</small></span></label>`;
  }).join("");
  const chapterSearch=document.getElementById("academicChapterSearch");if(chapterSearch)chapterSearch.value="";
  academicUpdateAvailability();
@@ -2777,6 +2777,906 @@ const ATTENRO_QUESTION_BANK = [
     ],
     "answer": 2,
     "explanation": "For two positive integers, HCF × LCM = product. So LCM = 864/12 = 72.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-6",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The HCF of 156 and 260 is:",
+    "options": [
+      "13",
+      "26",
+      "52",
+      "78"
+    ],
+    "answer": 2,
+    "explanation": "Using Euclid’s algorithm: 260 = 156 + 104, 156 = 104 + 52, and 104 = 2 × 52.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-7",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The LCM of 18 and 24 is:",
+    "options": [
+      "36",
+      "48",
+      "72",
+      "96"
+    ],
+    "answer": 2,
+    "explanation": "18 = 2 × 3² and 24 = 2³ × 3. Taking the highest powers gives 2³ × 3² = 72.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-8",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "Which is the prime factorisation of 360?",
+    "options": [
+      "2² × 3² × 5",
+      "2³ × 3² × 5",
+      "2³ × 3 × 5²",
+      "2² × 3 × 5²"
+    ],
+    "answer": 1,
+    "explanation": "360 = 2 × 2 × 2 × 3 × 3 × 5 = 2³ × 3² × 5.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-9",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The decimal form of 7/40 is:",
+    "options": [
+      "0.0175",
+      "0.175",
+      "1.75",
+      "0.7"
+    ],
+    "answer": 1,
+    "explanation": "7/40 = 175/1000 = 0.175.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-10",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "A rational number p/q in lowest terms has a terminating decimal expansion when q has:",
+    "options": [
+      "Only 2 and/or 5 as prime factors",
+      "At least one prime factor other than 2 and 5",
+      "Only odd prime factors",
+      "No prime factors"
+    ],
+    "answer": 0,
+    "explanation": "A reduced denominator gives a terminating decimal exactly when its prime factors are 2 and/or 5.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-11",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The decimal form of 13/3125 is:",
+    "options": [
+      "0.0416",
+      "0.00416",
+      "0.416",
+      "4.16"
+    ],
+    "answer": 1,
+    "explanation": "3125 = 5⁵. Multiplying numerator and denominator by 32 gives 416/100000 = 0.00416.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-12",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The decimal form of 17/80 is:",
+    "options": [
+      "0.02125",
+      "0.2125",
+      "2.125",
+      "0.1257"
+    ],
+    "answer": 1,
+    "explanation": "17/80 = 2125/10000 = 0.2125.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-13",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The decimal expansion of 7/90 is:",
+    "options": [
+      "Terminating",
+      "Non-terminating recurring",
+      "Non-terminating non-recurring",
+      "An integer"
+    ],
+    "answer": 1,
+    "explanation": "In lowest terms the denominator is 90 = 2 × 3² × 5. The factor 3 means the decimal is recurring.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-14",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The decimal expansion of 13/30 is:",
+    "options": [
+      "Terminating",
+      "Non-terminating recurring",
+      "Non-terminating non-recurring",
+      "An integer"
+    ],
+    "answer": 1,
+    "explanation": "30 = 2 × 3 × 5 contains a prime factor other than 2 or 5, so the decimal is recurring.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-15",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The rational number 0.125 in simplest fractional form is:",
+    "options": [
+      "1/4",
+      "1/8",
+      "1/16",
+      "5/8"
+    ],
+    "answer": 1,
+    "explanation": "0.125 = 125/1000 = 1/8 after cancelling by 125.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-16",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The recurring decimal 0.272727… is equal to:",
+    "options": [
+      "2/11",
+      "3/11",
+      "27/100",
+      "27/90"
+    ],
+    "answer": 1,
+    "explanation": "Let x = 0.272727… . Then 100x − x = 27, so 99x = 27 and x = 3/11.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-17",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "Using Euclid’s algorithm, the HCF of 867 and 255 is:",
+    "options": [
+      "17",
+      "34",
+      "51",
+      "85"
+    ],
+    "answer": 2,
+    "explanation": "867 = 3 × 255 + 102; 255 = 2 × 102 + 51; 102 = 2 × 51. The HCF is 51.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-18",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The HCF of 96 and 404 is:",
+    "options": [
+      "2",
+      "4",
+      "8",
+      "12"
+    ],
+    "answer": 1,
+    "explanation": "404 = 4 × 96 + 20; 96 = 4 × 20 + 16; 20 = 1 × 16 + 4; 16 = 4 × 4. Hence the HCF is 4.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-19",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The LCM of 16, 20 and 24 is:",
+    "options": [
+      "120",
+      "180",
+      "240",
+      "360"
+    ],
+    "answer": 2,
+    "explanation": "16 = 2⁴, 20 = 2² × 5 and 24 = 2³ × 3. The LCM is 2⁴ × 3 × 5 = 240.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-20",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "If a = 2³ × 3² × 5 and b = 2² × 3 × 5², their HCF is:",
+    "options": [
+      "30",
+      "60",
+      "120",
+      "180"
+    ],
+    "answer": 1,
+    "explanation": "The HCF uses the smallest powers: 2² × 3 × 5 = 60.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-21",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "For the numbers in the previous question, their LCM is:",
+    "options": [
+      "360",
+      "900",
+      "1800",
+      "3600"
+    ],
+    "answer": 2,
+    "explanation": "The LCM uses the greatest powers: 2³ × 3² × 5² = 1800.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-22",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "If two positive integers are co-prime, their LCM is equal to:",
+    "options": [
+      "Their sum",
+      "Their difference",
+      "Their product",
+      "One-half of their product"
+    ],
+    "answer": 2,
+    "explanation": "For positive integers, HCF × LCM = product. Co-prime numbers have HCF 1, so their LCM equals their product.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-23",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The HCF and LCM of 14 and 25 respectively are:",
+    "options": [
+      "1 and 350",
+      "5 and 70",
+      "7 and 50",
+      "2 and 175"
+    ],
+    "answer": 0,
+    "explanation": "14 and 25 are co-prime, so their HCF is 1 and their LCM is 14 × 25 = 350.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-24",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The HCF of two positive integers is 6 and their product is 504. Their LCM is:",
+    "options": [
+      "42",
+      "72",
+      "84",
+      "96"
+    ],
+    "answer": 2,
+    "explanation": "HCF × LCM = product. Therefore, LCM = 504/6 = 84.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-25",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "If the HCF of two positive integers is 8 and their LCM is 96, their product is:",
+    "options": [
+      "104",
+      "384",
+      "768",
+      "864"
+    ],
+    "answer": 2,
+    "explanation": "The product of two positive integers equals their HCF multiplied by their LCM: 8 × 96 = 768.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-26",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The product of a non-zero rational number and an irrational number is always:",
+    "options": [
+      "Rational",
+      "Irrational",
+      "An integer",
+      "A natural number"
+    ],
+    "answer": 1,
+    "explanation": "If the product were rational, dividing it by the non-zero rational factor would make the irrational number rational, a contradiction.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-27",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "Which of the following is irrational?",
+    "options": [
+      "√9 + 1",
+      "√16 − 2",
+      "3 + √2",
+      "√25"
+    ],
+    "answer": 2,
+    "explanation": "√2 is irrational. Adding the rational number 3 to it gives an irrational number.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-28",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The value of √2 × √8 is:",
+    "options": [
+      "2",
+      "4",
+      "8",
+      "Irrational"
+    ],
+    "answer": 1,
+    "explanation": "√2 × √8 = √16 = 4, which is rational.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-29",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "Which expression is irrational?",
+    "options": [
+      "√5 + 1",
+      "√36",
+      "0.75",
+      "7/8"
+    ],
+    "answer": 0,
+    "explanation": "√5 is irrational, and adding 1 (a rational number) keeps the result irrational.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-30",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The decimal 0.101001000100001… is:",
+    "options": [
+      "Terminating",
+      "Recurring",
+      "Non-terminating and non-recurring",
+      "An integer"
+    ],
+    "answer": 2,
+    "explanation": "The number of zeros between successive 1s keeps increasing, so the decimal does not terminate or repeat periodically.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-31",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The Fundamental Theorem of Arithmetic states that every composite integer greater than 1 can be expressed as:",
+    "options": [
+      "A sum of two prime numbers only",
+      "A product of primes uniquely, apart from order",
+      "A product of even numbers",
+      "A product of consecutive integers"
+    ],
+    "answer": 1,
+    "explanation": "Every composite integer has a unique prime factorisation, apart from the order of its prime factors.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-32",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "In Euclid’s division lemma, for positive integers a and b, the relation is:",
+    "options": [
+      "a = bq + r, where 0 ≤ r < b",
+      "a = b + q + r, where r > b",
+      "a = qr + b, where q < r",
+      "a = br + q, where r = b"
+    ],
+    "answer": 0,
+    "explanation": "Euclid’s division lemma states that a = bq + r, with integers q and r satisfying 0 ≤ r < b.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-33",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The prime factorisation of 140 is:",
+    "options": [
+      "2 × 5 × 14",
+      "2² × 5 × 7",
+      "2 × 5² × 7",
+      "2² × 7²"
+    ],
+    "answer": 1,
+    "explanation": "140 = 14 × 10 = 2 × 7 × 2 × 5 = 2² × 5 × 7.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-34",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The smallest positive integer by which 180 must be multiplied to make it a perfect square is:",
+    "options": [
+      "2",
+      "3",
+      "5",
+      "10"
+    ],
+    "answer": 2,
+    "explanation": "180 = 2² × 3² × 5. Multiplying by 5 makes every prime exponent even: 900 = 30².",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-35",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The smallest positive integer by which 540 must be divided to make it a perfect square is:",
+    "options": [
+      "3",
+      "5",
+      "9",
+      "15"
+    ],
+    "answer": 3,
+    "explanation": "540 = 2² × 3³ × 5. Dividing by 3 × 5 = 15 gives 36, a perfect square.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-36",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "Which of the following square roots is rational?",
+    "options": [
+      "√7",
+      "√11",
+      "√49",
+      "√18"
+    ],
+    "answer": 2,
+    "explanation": "√49 = 7, which is an integer and therefore rational.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-37",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "Why is √12 irrational?",
+    "options": [
+      "12 is an odd number",
+      "Its prime factorisation has a prime factor with an odd exponent",
+      "12 has only one prime factor",
+      "Every square root is irrational"
+    ],
+    "answer": 1,
+    "explanation": "12 = 2² × 3. The exponent of 3 is odd, so 12 is not a perfect square and √12 is irrational.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-38",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The HCF of 72 and 120 is:",
+    "options": [
+      "12",
+      "18",
+      "24",
+      "36"
+    ],
+    "answer": 2,
+    "explanation": "72 = 2³ × 3² and 120 = 2³ × 3 × 5. Their HCF is 2³ × 3 = 24.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-39",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "A shop has 72 red and 120 blue balloons. It wants to make the greatest possible number of identical groups with no balloons left over. How many groups can it make? ",
+    "options": [
+      "12",
+      "18",
+      "24",
+      "36"
+    ],
+    "answer": 2,
+    "explanation": "The greatest possible number of identical groups is HCF(72, 120) = 24. Each group has 3 red and 5 blue balloons.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Application"
+  },
+  {
+    "id": "C10-MAT-40",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "Three lights flash at intervals of 12, 15 and 20 seconds. If they flash together now, after how many seconds will they next flash together?",
+    "options": [
+      "30",
+      "45",
+      "60",
+      "120"
+    ],
+    "answer": 2,
+    "explanation": "They will next flash together after the LCM of 12, 15 and 20: 60 seconds.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Application"
+  },
+  {
+    "id": "C10-MAT-41",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "Three bells ring at intervals of 6, 8 and 12 minutes. If they ring together now, after how many minutes will they ring together again?",
+    "options": [
+      "12",
+      "18",
+      "24",
+      "48"
+    ],
+    "answer": 2,
+    "explanation": "The first common time is LCM(6, 8, 12) = 24 minutes.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Application"
+  },
+  {
+    "id": "C10-MAT-42",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The HCF of 245 and 1029 is:",
+    "options": [
+      "7",
+      "21",
+      "35",
+      "49"
+    ],
+    "answer": 3,
+    "explanation": "1029 = 4 × 245 + 49 and 245 = 5 × 49, so the HCF is 49.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-43",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The least positive integer exactly divisible by 12, 15 and 20 is:",
+    "options": [
+      "30",
+      "45",
+      "60",
+      "120"
+    ],
+    "answer": 2,
+    "explanation": "The least such integer is their LCM: 2² × 3 × 5 = 60.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-44",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "If the denominator of a rational number in lowest terms is 2⁴ × 5³, how many decimal places will its terminating decimal expansion have at most?",
+    "options": [
+      "3",
+      "4",
+      "7",
+      "12"
+    ],
+    "answer": 1,
+    "explanation": "The denominator can be scaled to 10⁴. The number therefore has at most max(4, 3) = 4 decimal places.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-45",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "How many decimal places are required to write 29/200 as a terminating decimal?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "200 = 2³ × 5², so the terminating decimal needs max(3, 2) = 3 places. In fact, 29/200 = 0.145.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-46",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The decimal expansion of 13/42 is:",
+    "options": [
+      "Terminating",
+      "Non-terminating recurring",
+      "Non-terminating non-recurring",
+      "An integer"
+    ],
+    "answer": 1,
+    "explanation": "13/42 is in lowest terms and 42 contains prime factors 3 and 7, so its decimal expansion is recurring.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-47",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The decimal form of 3/125 is:",
+    "options": [
+      "0.24",
+      "0.024",
+      "0.0024",
+      "2.4"
+    ],
+    "answer": 1,
+    "explanation": "3/125 = 24/1000 = 0.024.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-48",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The decimal form of 5/16 is:",
+    "options": [
+      "0.03125",
+      "0.3125",
+      "3.125",
+      "0.625"
+    ],
+    "answer": 1,
+    "explanation": "5/16 = 3125/10000 = 0.3125.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-49",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The recurring decimal 0.333333… is equal to:",
+    "options": [
+      "1/9",
+      "1/3",
+      "3/10",
+      "1/30"
+    ],
+    "answer": 1,
+    "explanation": "Let x = 0.333… . Then 10x − x = 3, so 9x = 3 and x = 1/3.",
+    "sourceType": "Important Practice",
+    "sourceLabel": "ATTENRO original practice",
+    "year": null,
+    "marks": 1,
+    "difficulty": "Moderate"
+  },
+  {
+    "id": "C10-MAT-50",
+    "className": "10",
+    "subject": "Mathematics",
+    "chapter": "Real Numbers",
+    "text": "The recurring decimal 0.123123123… is equal to:",
+    "options": [
+      "123/1000",
+      "41/333",
+      "123/990",
+      "4/33"
+    ],
+    "answer": 1,
+    "explanation": "Let x = 0.123123… . Then 1000x − x = 123, so 999x = 123 and x = 123/999 = 41/333.",
     "sourceType": "Important Practice",
     "sourceLabel": "ATTENRO original practice",
     "year": null,
@@ -13853,7 +14753,7 @@ const ATTENRO_QUESTION_BANK = [
     "className": "10",
     "subject": "Mathematics",
     "chapter": "Introduction to Trigonometry",
-    "text": "Correct identity =",
+    "text": "Which statement is the fundamental identity connecting sine and cosine?",
     "options": [
       "sin²θ+cos²θ=1",
       "sinθ+cosθ=1",
@@ -13873,7 +14773,7 @@ const ATTENRO_QUESTION_BANK = [
     "className": "10",
     "subject": "Mathematics",
     "chapter": "Introduction to Trigonometry",
-    "text": "Correct identity =",
+    "text": "Which identity follows by dividing sin²θ + cos²θ = 1 by cos²θ, where cosθ ≠ 0?",
     "options": [
       "1+tan²θ=sec²θ",
       "1+tan²θ=cosec²θ",
@@ -13893,7 +14793,7 @@ const ATTENRO_QUESTION_BANK = [
     "className": "10",
     "subject": "Mathematics",
     "chapter": "Introduction to Trigonometry",
-    "text": "Correct identity =",
+    "text": "Which identity follows by dividing sin²θ + cos²θ = 1 by sin²θ, where sinθ ≠ 0?",
     "options": [
       "1+cot²θ=cosec²θ",
       "1+cot²θ=sec²θ",
@@ -21180,7 +22080,7 @@ const ATTENRO_QUESTION_BANK = [
       "1/2",
       "2/3"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Factors are 1, 2, 3, 4, 6 and 12: 6/12 = 1/2.",
     "sourceType": "Important Practice",
     "sourceLabel": "ATTENRO original practice",
@@ -21193,15 +22093,15 @@ const ATTENRO_QUESTION_BANK = [
     "className": "10",
     "subject": "Mathematics",
     "chapter": "Probability",
-    "text": "A number is chosen from 1 to 12. Probability it is a factor of 12 is",
+    "text": "A number is chosen randomly from 1 to 12. What is the probability that it is prime?",
     "options": [
       "1/2",
       "1/3",
       "1/4",
       "2/3"
     ],
-    "answer": 0,
-    "explanation": "There are six factors of 12 in the set 1 to 12: 6/12 = 1/2.",
+    "answer": 1,
+    "explanation": "The prime numbers are 2, 3, 5 and 7. Therefore, the probability is 4/12 = 1/3.",
     "sourceType": "Important Practice",
     "sourceLabel": "ATTENRO original practice",
     "year": null,
