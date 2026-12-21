@@ -1430,6 +1430,40 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .att-join-btn{animation:pGlow 3.4s ease-in-out infinite}
 @keyframes pGlow{50%{box-shadow:0 0 0 7px rgba(237,134,232,.12),0 18px 50px rgba(190,60,200,.45)}}
 @media(prefers-reduced-motion:reduce){.att-hero h1,.att-hero h1 em,.att-home h2 em,.att-join-btn,#homePage,#loginPage,#dashboardPage,.login-card,.academic-choice{animation:none!important}.att-reveal h2{opacity:1;transform:none;filter:none;transition:none}.att-tilt,.att-float-chip,.att-orbit{transition:none}}
+
+/* ATTENRO FREE-ACCESS NOTICE — theme-aware premium dialog */
+#attFreeNotice{position:fixed;inset:0;z-index:12000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(5,4,14,.74);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);opacity:0}
+#attFreeNotice.is-open{display:flex;animation:attNoticeFade .24s ease-out forwards}
+#attFreeNotice .att-free-card{position:relative;width:min(460px,100%);overflow:hidden;border-radius:26px;padding:clamp(25px,5vw,38px);text-align:center;transform:translateY(18px) scale(.97);animation:attNoticeRise .48s cubic-bezier(.2,.85,.2,1) forwards;isolation:isolate}
+#attFreeNotice .att-free-card:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 12% 0%,rgba(219,125,255,.22),transparent 42%),radial-gradient(circle at 100% 100%,rgba(100,190,255,.18),transparent 45%)}
+#attFreeNotice .att-free-mark{width:58px;height:58px;margin:0 auto 17px;border-radius:19px;display:grid;place-items:center;font-size:24px}
+#attFreeNotice .att-free-eyebrow{font-size:10px;font-weight:900;letter-spacing:2.1px;text-transform:uppercase;margin-bottom:10px}
+#attFreeNotice h2{font-size:clamp(25px,5vw,32px);line-height:1.15;letter-spacing:-1.1px;margin:0 0 13px}
+#attFreeNotice .att-free-copy{font-size:13px;line-height:1.85;margin:0 auto;max-width:350px}
+#attFreeNotice .att-free-copy strong{font-weight:900}
+#attFreeNotice .att-free-note{display:flex;align-items:center;justify-content:center;gap:8px;margin:19px 0 22px;font-size:11px;font-weight:800}
+#attFreeNotice .att-free-continue{width:100%;min-height:49px;border:0;border-radius:15px;font:800 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+#attFreeNotice .att-free-continue:hover{transform:translateY(-2px);filter:brightness(1.07)}
+#attFreeNotice .att-free-continue:active{transform:scale(.985)}
+#attFreeNotice .att-free-continue:focus-visible{outline:3px solid #69c9ff;outline-offset:4px}
+#attFreeNotice[data-theme="dark"] .att-free-card{color:#f8f5ff;background:linear-gradient(145deg,#1b1530,#111326 58%,#171a35);border:1px solid rgba(210,178,255,.25);box-shadow:0 30px 100px rgba(0,0,0,.55),0 0 55px rgba(156,91,255,.15)}
+#attFreeNotice[data-theme="dark"] .att-free-mark{color:#fff;background:linear-gradient(135deg,#8b5cf6,#d66acb);box-shadow:0 10px 28px rgba(159,93,255,.3)}
+#attFreeNotice[data-theme="dark"] .att-free-eyebrow{color:#d7a8ff}
+#attFreeNotice[data-theme="dark"] .att-free-copy{color:#d7d2e7}
+#attFreeNotice[data-theme="dark"] .att-free-copy strong{color:#fff}
+#attFreeNotice[data-theme="dark"] .att-free-note{color:#a8e8ce}
+#attFreeNotice[data-theme="dark"] .att-free-continue{color:#171025;background:linear-gradient(100deg,#d8a7ff,#9bcaff);box-shadow:0 10px 28px rgba(142,119,255,.25)}
+#attFreeNotice[data-theme="light"] .att-free-card{color:#20233a;background:linear-gradient(145deg,#fff,#f4f0ff 56%,#edf6ff);border:1px solid rgba(92,79,160,.18);box-shadow:0 25px 80px rgba(35,31,75,.22),0 0 0 1px rgba(255,255,255,.7) inset}
+#attFreeNotice[data-theme="light"] .att-free-mark{color:#fff;background:linear-gradient(135deg,#6848c7,#d45ea8);box-shadow:0 10px 25px rgba(104,72,199,.22)}
+#attFreeNotice[data-theme="light"] .att-free-eyebrow{color:#6548b2}
+#attFreeNotice[data-theme="light"] .att-free-copy{color:#51556d}
+#attFreeNotice[data-theme="light"] .att-free-copy strong{color:#25213f}
+#attFreeNotice[data-theme="light"] .att-free-note{color:#18734f}
+#attFreeNotice[data-theme="light"] .att-free-continue{color:#fff;background:linear-gradient(100deg,#6548bf,#397dc5);box-shadow:0 10px 25px rgba(79,91,177,.24)}
+@keyframes attNoticeFade{to{opacity:1}}@keyframes attNoticeRise{to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#attFreeNotice.is-open{animation:none;opacity:1}#attFreeNotice .att-free-card{animation:none;transform:none}#attFreeNotice .att-free-continue{transition:none}}
+@media(max-width:480px){#attFreeNotice{padding:16px}#attFreeNotice .att-free-card{border-radius:22px;padding:27px 22px}}
+
 </style>
 <style id="attenro-flex">
 /* ATTENRO FLEX — cinematic reveal and collectible cards */
@@ -1634,6 +1668,16 @@ html.atn-lock{overflow:hidden}
 </head>
 
 <body>
+<div id="attFreeNotice" role="dialog" aria-modal="true" aria-labelledby="attFreeTitle" aria-describedby="attFreeDescription" data-theme="dark">
+ <div class="att-free-card">
+  <div class="att-free-mark" aria-hidden="true"><i class="fa-solid fa-sparkles"></i></div>
+  <div class="att-free-eyebrow">A NOTE FROM ATTENRO</div>
+  <h2 id="attFreeTitle">Learn freely. Grow boldly.</h2>
+  <p class="att-free-copy" id="attFreeDescription"><strong>ATTENRO is totally free to use right now.</strong> Explore your class, practise and learn without a subscription. In the future, some features or plans may become paid as ATTENRO grows.</p>
+  <div class="att-free-note"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>No subscription needed to continue today</span></div>
+  <button type="button" class="att-free-continue" id="attFreeContinue">Continue <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+ </div>
+</div>
 <div id="attBoot" role="status" aria-live="polite"><img class="att-boot-mark" src="attenro-mark.png" alt=""><b>ATTENRO</b><div class="att-bar" aria-hidden="true"><i></i></div><p>Preparing your experience</p><button type="button">Reload</button></div>
 <noscript><style>#attBoot{display:none}</style></noscript>
 
@@ -2346,10 +2390,31 @@ function academicShowPanel(id,step){
  ["academicClassPanel","academicStreamPanel","academicSubjectPanel","academicBookPanel","academicChapterPanel","academicDetailsPanel"].forEach(x=>document.getElementById(x)?.classList.add("hidden"));
  document.getElementById(id)?.classList.remove("hidden");academicSetStep(step);
 }
-function academicChooseClass(c){academicState.class=c;academicState.stream=null;academicState.subject=null;academicState.book=null;academicState.chapters=[];
+let attPendingClassChoice=null;
+function attOpenFreeNotice(classChoice){
+ attPendingClassChoice=String(classChoice);
+ const modal=document.getElementById("attFreeNotice");
+ const applied=document.documentElement.getAttribute("data-att-applied")||"dark";
+ modal.dataset.theme=applied==="light"?"light":"dark";
+ modal.classList.add("is-open");
+ document.body.style.overflow="hidden";
+ requestAnimationFrame(()=>document.getElementById("attFreeContinue")?.focus());
+}
+function attCloseFreeNotice(){
+ const modal=document.getElementById("attFreeNotice");
+ modal.classList.remove("is-open");
+ document.body.style.overflow="";
+ const chosen=attPendingClassChoice;attPendingClassChoice=null;
+ if(chosen!==null)academicProceedWithClass(chosen);
+}
+function academicChooseClass(c){attOpenFreeNotice(c);}
+function academicProceedWithClass(c){
+ academicState.class=c;academicState.stream=null;academicState.subject=null;academicState.book=null;academicState.chapters=[];
  if(c==="10"){academicRenderSubjects();academicShowPanel("academicSubjectPanel",2);}
  else academicShowPanel("academicStreamPanel",2);
 }
+document.getElementById("attFreeContinue").addEventListener("click",attCloseFreeNotice);
+
 function academicChooseStream(s){academicState.stream=s;academicRenderSubjects();academicShowPanel("academicSubjectPanel",2);}
 function academicGetSubjects(){return academicState.class==="10"?academicSubjects["10"]:academicSubjects[academicState.class]?.[academicState.stream]||[];}
 function academicRenderSubjects(){
