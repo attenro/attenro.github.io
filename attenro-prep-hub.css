@@ -85,3 +85,5 @@
 @media(max-width:700px){.prep-hero{display:block}.prep-hero-badge{margin-top:15px}.prep-next{grid-template-columns:auto 1fr}.prep-next .prep-btn{grid-column:1/-1;width:100%}.prep-fields{grid-template-columns:1fr}.prep-exam-form{grid-template-columns:1fr 1fr}.prep-exam-form button{grid-column:1/-1}.prep-syllabus-tools{grid-template-columns:1fr}.prep-card{padding:16px}.prep-syllabus-row{grid-template-columns:minmax(0,1fr) 120px}}
 @media(max-width:420px){.prep-stat-grid{gap:8px}.prep-stat{padding:13px}.prep-stat strong{font-size:23px}.prep-next{padding:16px}.prep-card-head{flex-direction:column}.prep-list-row{grid-template-columns:1fr}.prep-row-actions{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){.prep-meter span,.prep-btn{transition:none}}
+
+.prep-row-explain{margin-top:7px;color:#bfaecd;font-size:9px;line-height:1.65;overflow-wrap:anywhere}.prep-row-explain b{color:#f5ddff;font-weight:850}
