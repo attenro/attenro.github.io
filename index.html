@@ -1773,7 +1773,7 @@ html.atn-lock{overflow:hidden}
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("attenro_theme")||"dark",e=t==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):t;d.setAttribute("data-att-theme",t);d.setAttribute("data-att-applied",e);d.setAttribute("data-att-motion",localStorage.getItem("attenro_motion")||"standard");d.setAttribute("data-att-lowdata",localStorage.getItem("attenro_lowdata")||"0")}catch(x){}})()</script>
 <link rel="stylesheet" href="attenro-core.css">
 <link rel="stylesheet" href="attenro-prep-hub.css?v=2">
-<script defer src="attenro-core.js"></script>
+<script defer src="attenro-core.js?v=2"></script>
 <script defer src="attenro-prep-hub.js?v=2"></script>
 </head>
 
@@ -2166,15 +2166,15 @@ html.atn-lock{overflow:hidden}
 
    <!-- ADMIN CONSOLE -->
    <div id="section-admin" class="hidden admin-console">
-    <div class="admin-hero"><div><div class="admin-kicker"><span class="admin-kicker-dot"></span> ATTENRO CONTROL CENTRE</div><h1 class="admin-heading">Admin Console</h1><p class="admin-subtitle">A clear overview of learner registrations and directory activity.</p></div><div class="admin-live-pill"><span></span> Admin workspace</div></div>
+    <div class="admin-hero"><div><div class="admin-kicker"><span class="admin-kicker-dot"></span> ATTENRO CONTROL CENTRE</div><h1 class="admin-heading">Admin Console</h1><p class="admin-subtitle">A live view of signed-in learner profiles synced to ATTENRO.</p></div><div class="admin-live-pill"><span></span> Admin workspace</div></div>
     <div class="admin-stats">
-     <div class="admin-stat"><div class="admin-stat-top"><span>Registered profiles</span><span class="admin-stat-icon"><i class="fa-solid fa-users"></i></span></div><strong id="adminTotalUsers">—</strong><small>All visible learner records</small></div>
+     <div class="admin-stat"><div class="admin-stat-top"><span>Synced learner profiles</span><span class="admin-stat-icon"><i class="fa-solid fa-users"></i></span></div><strong id="adminTotalUsers">—</strong><small>Unique profiles visible in the admin directory</small></div>
      <div class="admin-stat"><div class="admin-stat-top"><span>Student profiles</span><span class="admin-stat-icon"><i class="fa-solid fa-graduation-cap"></i></span></div><strong id="adminStudentCount">—</strong><small>Profiles marked as students</small></div>
      <div class="admin-stat"><div class="admin-stat-top"><span>Directory status</span><span class="admin-stat-icon"><i class="fa-solid fa-database"></i></span></div><strong id="adminDirectoryStatus">Not loaded</strong><small>Supabase connection status</small></div>
     </div>
     <section class="admin-directory-card"><div class="admin-directory-head"><div><div class="admin-section-kicker">PEOPLE & ACCESS</div><h3>Learner directory</h3><p id="adminLastUpdated">Review registered learner profiles</p></div><button class="btn admin-refresh-btn" onclick="loadAdminUsers()"><i class="fa-solid fa-rotate"></i> Refresh directory</button></div>
      <label class="admin-searchbox"><i class="fa-solid fa-magnifying-glass"></i><input id="adminUserSearch" type="search" placeholder="Search by name, email, profession or location" oninput="renderAdminUsers(adminUsersCache)"></label>
-     <div class="table-wrap admin-table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Profession</th><th>Joined</th></tr></thead><tbody id="adminUserRows"><tr><td colspan="4">Open Admin Console to load records.</td></tr></tbody></table></div>
+     <div class="table-wrap admin-table-wrap"><table><thead><tr><th>Learner</th><th>Profession</th><th>Location</th><th>Joined</th></tr></thead><tbody id="adminUserRows"><tr><td colspan="4">Open Admin Console to load records.</td></tr></tbody></table></div>
     </section>
     <div class="admin-security-note"><i class="fa-solid fa-shield-halved"></i><span><strong>Privacy & security</strong><br>Admin visibility is restricted in the interface. Supabase Row Level Security must also restrict database access.</span></div>
    </div>
