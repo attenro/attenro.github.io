@@ -1772,7 +1772,9 @@ html.atn-lock{overflow:hidden}
 
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("attenro_theme")||"dark",e=t==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):t;d.setAttribute("data-att-theme",t);d.setAttribute("data-att-applied",e);d.setAttribute("data-att-motion",localStorage.getItem("attenro_motion")||"standard");d.setAttribute("data-att-lowdata",localStorage.getItem("attenro_lowdata")||"0")}catch(x){}})()</script>
 <link rel="stylesheet" href="attenro-core.css">
+<link rel="stylesheet" href="attenro-prep-hub.css?v=1">
 <script defer src="attenro-core.js"></script>
+<script defer src="attenro-prep-hub.js?v=1"></script>
 </head>
 
 <body>
@@ -1981,7 +1983,7 @@ html.atn-lock{overflow:hidden}
 
    <div class="nav-label">WORKSPACE</div>
    <button class="menu active" onclick="showSection('dashboard',this)"><i class="fa-solid fa-house"></i> Subjects & Classes</button>
-   <button class="menu" onclick="showSection('dashboard',this)"><i class="fa-solid fa-clipboard-check"></i> Assessment Setup</button>
+   <button class="menu" onclick="showSection('prep-hub',this)"><i class="fa-solid fa-compass"></i> ATTENRO PREP HUB</button>
    <button class="menu" onclick="showSection('profile',this)"><i class="fa-solid fa-chart-line"></i> My Skill Profile</button>
    <button class="menu" onclick="showSection('flex',this)"><i class="fa-solid fa-layer-group"></i> My FLEX Collection</button>
 
@@ -2092,7 +2094,50 @@ html.atn-lock{overflow:hidden}
     </section>
    </div>
 
-   <!-- PROFILE -->
+       <!-- ATTENRO PREP HUB -->
+    <div id="section-prep-hub" class="hidden prep-hub">
+     <header class="prep-hero"><div><div class="prep-overline">YOUR PERSONAL EXAM PREPARATION SPACE</div><h1>ATTENRO PREP HUB</h1><p>Plan your next move, practise smarter, learn from mistakes and keep your exam preparation on track.</p></div><div class="prep-hero-badge"><i class="fa-solid fa-bolt"></i> PLAN · PRACTISE · IMPROVE</div></header>
+     <section class="prep-next" aria-live="polite"><div class="prep-next-icon"><i class="fa-solid fa-bullseye"></i></div><div><div class="prep-next-label">YOUR NEXT BEST MOVE</div><h2 id="prepNextTitle">Build your first practice signal.</h2><p id="prepNextDescription">Complete a short practice so PREP HUB can start building useful insights.</p></div><button type="button" class="prep-btn" id="prepNextButton">Start a quick practice</button></section>
+     <div class="prep-stat-grid" aria-label="Your preparation summary">
+      <article class="prep-stat"><div class="prep-stat-top"><span>Practice sessions</span><span class="prep-stat-icon"><i class="fa-solid fa-clipboard-check"></i></span></div><strong id="prepMetricTests">0</strong><small>Completed ATTENRO assessments</small></article>
+      <article class="prep-stat"><div class="prep-stat-top"><span>Average score</span><span class="prep-stat-icon"><i class="fa-solid fa-chart-line"></i></span></div><strong id="prepMetricAverage">—</strong><small>Across recorded assessments</small></article>
+      <article class="prep-stat"><div class="prep-stat-top"><span>Open mistakes</span><span class="prep-stat-icon"><i class="fa-solid fa-book-open"></i></span></div><strong id="prepMetricMistakes">0</strong><small>Questions waiting for another attempt</small></article>
+      <article class="prep-stat"><div class="prep-stat-top"><span>Mastered mistakes</span><span class="prep-stat-icon"><i class="fa-solid fa-circle-check"></i></span></div><strong id="prepMetricMastered">0</strong><small>Questions answered correctly twice in a row</small></article>
+     </div>
+     <div class="prep-grid">
+      <section class="prep-card" id="prepPracticePanel">
+       <div class="prep-card-head"><div><div class="prep-card-kicker">SMART PRACTICE ARENA</div><h2>Build a practice session</h2><p>Choose a chapter and practise using questions currently available in ATTENRO.</p></div><span class="prep-card-count">LIVE QUESTION BANK</span></div>
+       <div class="prep-fields">
+        <div class="prep-field"><label for="prepClassSelect">Class</label><select id="prepClassSelect"><option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option></select></div>
+        <div class="prep-field"><label for="prepStreamSelect">Stream</label><select id="prepStreamSelect"><option>Commerce</option><option>Science</option><option>Humanities</option></select></div>
+        <div class="prep-field"><label for="prepSubjectSelect">Subject</label><select id="prepSubjectSelect"><option value="">Choose a subject</option></select></div>
+        <div class="prep-field"><label for="prepChapterSelect">Chapter</label><select id="prepChapterSelect"><option value="">Choose a chapter</option></select></div>
+        <div class="prep-field"><label for="prepDifficultySelect">Question level</label><select id="prepDifficultySelect"><option value="Mixed">All available levels</option><option value="Moderate">Concept & understanding</option><option value="Application">Application-based</option></select></div>
+        <div class="prep-field"><label for="prepQuestionCount">Number of questions</label><select id="prepQuestionCount"><option value="5">5 questions</option><option value="10" selected>10 questions</option><option value="15">15 questions</option><option value="20">20 questions</option><option value="25">25 questions</option></select></div>
+        <div class="prep-field"><label for="prepSessionMode">Practice mode</label><select id="prepSessionMode"><option value="learn">Learn as you go · Explanations</option><option value="exam">Exam simulation · No hints</option><option value="quick">Quick revision · 5 questions</option></select></div>
+        <div class="prep-field"><label for="prepTimeLimit">Time limit</label><select id="prepTimeLimit"><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option></select></div>
+       </div>
+       <div class="prep-form-actions"><div class="prep-status" id="prepPracticeStatus" aria-live="polite">Choose a class, subject and chapter to see available questions.</div><button type="button" class="prep-btn" id="prepStartPractice">Start practice <i class="fa-solid fa-arrow-right"></i></button></div>
+       <div class="prep-quick-actions"><button type="button" class="prep-btn secondary" id="prepQuickFive"><i class="fa-solid fa-bolt"></i> Quick 5</button><button type="button" class="prep-btn secondary" id="prepQuickTen"><i class="fa-solid fa-crosshairs"></i> Focused 10</button><button type="button" class="prep-btn secondary" id="prepOpenSubjects"><i class="fa-solid fa-book"></i> Browse all subjects</button></div>
+      </section>
+      <section class="prep-card"><div class="prep-card-head"><div><div class="prep-card-kicker">WEAKNESS DETECTOR</div><h2>Your focus areas</h2><p>Chapter insights based on recorded question attempts. A chapter needs at least three answers before it is flagged.</p></div><span class="prep-card-count" id="prepWeakCount">0 focus areas</span></div><div id="prepWeakList" class="prep-list"><div class="prep-empty"><i class="fa-solid fa-chart-line"></i>Complete a practice session to start building your insights.</div></div><p class="prep-footnote">Accuracy is based only on question-level attempts recorded by this browser. It is a practice signal, not a prediction of exam marks.</p></section>
+     </div>
+     <div class="prep-grid">
+      <section class="prep-card"><div class="prep-card-head"><div><div class="prep-card-kicker">MY MISTAKE BOOK</div><h2>Learn from every attempt</h2><p>Incorrect answers are saved automatically so you can revisit them later.</p></div><span class="prep-card-count">MISTAKES & REVISIONS</span></div><div class="prep-tabs" id="prepMistakeTabs"><button type="button" class="active" data-prep-mistake-filter="active">To revisit <span id="prepMistakeActiveCount">0</span></button><button type="button" data-prep-mistake-filter="mastered">Mastered <span id="prepMistakeMasteredCount">0</span></button></div><div id="prepMistakeList" class="prep-list"><div class="prep-empty"><i class="fa-solid fa-book-open"></i>Questions you answer incorrectly will appear here.</div></div><div class="prep-form-actions"><div class="prep-status" id="prepMistakeStatus" aria-live="polite">0 active · 0 mastered</div><button type="button" class="prep-btn" id="prepRetryAllMistakes">Retry my mistakes <i class="fa-solid fa-rotate-right"></i></button></div><p class="prep-footnote">A saved question is marked mastered after two consecutive correct answers on later attempts. You can remove saved items at any time.</p></section>
+      <section class="prep-card"><div class="prep-card-head"><div><div class="prep-card-kicker">EXAM COMMAND CENTRE</div><h2>Keep your exams in sight</h2><p>Add upcoming exams and see how much time remains.</p></div></div><div class="prep-next" style="grid-template-columns:auto minmax(0,1fr);padding:13px;margin-bottom:14px"><div class="prep-next-icon"><i class="fa-solid fa-calendar-day"></i></div><div><div class="prep-next-label">NEXT EXAM COUNTDOWN</div><h2 id="prepExamCountdown" style="font-size:25px!important">—</h2><p id="prepExamCountdownName">Add an exam date to start your countdown.</p></div></div><form id="prepExamForm" class="prep-exam-form"><input id="prepExamName" maxlength="55" placeholder="Exam name" aria-label="Exam name" required><input id="prepExamSubject" maxlength="45" placeholder="Subject" aria-label="Exam subject"><input id="prepExamDate" type="date" aria-label="Exam date" required><button class="prep-btn" type="submit">Add exam <i class="fa-solid fa-plus"></i></button></form><div id="prepExamList" class="prep-list"><div class="prep-empty">No exams added yet.</div></div></section>
+     </div>
+     <div class="prep-grid">
+      <section class="prep-card"><div class="prep-card-head"><div><div class="prep-card-kicker">SYLLABUS TRACKER</div><h2>Know what's covered</h2><p>Update each chapter as you study, practise and revise it.</p></div></div><div class="prep-syllabus-tools">
+       <div class="prep-field"><label for="prepSyllabusClass">Class</label><select id="prepSyllabusClass"><option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option></select></div>
+       <div class="prep-field"><label for="prepSyllabusStream">Stream</label><select id="prepSyllabusStream"><option>Commerce</option><option>Science</option><option>Humanities</option></select></div>
+       <div class="prep-field"><label for="prepSyllabusSubject">Subject</label><select id="prepSyllabusSubject"><option value="">Choose a subject</option></select></div>
+      </div><div class="prep-syllabus-summary"><span>Practised or revised chapters</span><strong id="prepSyllabusPercent">0% tracked</strong></div><div class="prep-meter"><span id="prepSyllabusProgress"></span></div><div id="prepSyllabusList" style="margin-top:10px" class="prep-list"><div class="prep-empty">Choose a class and subject to track your syllabus.</div></div></section>
+      <section class="prep-card"><div class="prep-card-head"><div><div class="prep-card-kicker">DAILY ACTION PLAN</div><h2>Small goals. Steady progress.</h2><p>Today's goals also appear in your Study Planner calendar.</p></div></div><form id="prepTaskForm" class="prep-form"><input id="prepTaskName" maxlength="70" placeholder="Add a study goal for today…" aria-label="Study goal" required><button class="prep-btn" type="submit" aria-label="Add today's goal"><i class="fa-solid fa-plus"></i> Add</button></form><div id="prepTaskList" class="prep-list" style="margin-top:12px"><div class="prep-empty">No study goals for today.</div></div></section>
+     </div>
+     <p class="prep-footnote">Privacy note: this first PREP HUB release stores exam dates, syllabus statuses and mistake records in this browser, under the active account's local profile. These items do not yet sync between devices.</p>
+    </div>
+
+<!-- PROFILE -->
    <div id="section-profile" class="hidden">
     <div class="eyebrow">YOUR PROGRESS</div>
     <h1 style="font-size:25px;margin:12px 0">My Skill Profile</h1>
@@ -21575,7 +21620,8 @@ function academicQuizFinish(){
  const review=attenroQuiz.items.map((q,i)=>({q,chosen:attenroQuiz.answers[i],correct:attenroQuiz.answers[i]===q.answer}));
  const key="attenro_academic_results_"+(currentUser?.id||"guest");
  let history=[];try{history=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
- history.unshift({title:attenroQuiz.setup.title,class:attenroQuiz.setup.class,subject:attenroQuiz.setup.subject,chapters:attenroQuiz.setup.chapters,score:pct,correct,total,createdAt:new Date().toISOString(),source:"Important Practice"});
+ history.unshift({title:attenroQuiz.setup.title,class:attenroQuiz.setup.class,subject:attenroQuiz.setup.subject,chapters:attenroQuiz.setup.chapters,score:pct,correct,total,createdAt:new Date().toISOString(),source:attenroQuiz.setup.source||"Important Practice",questionResults:review.map(x=>({questionId:x.q.id||null,className:x.q.className||attenroQuiz.setup.class,subject:x.q.subject||attenroQuiz.setup.subject,chapter:x.q.chapter||"",correct:!!x.correct}))});
+  if(window.prepStoreMistakes)window.prepStoreMistakes(review,attenroQuiz.setup);
  try{localStorage.setItem(key,JSON.stringify(history.slice(0,50)))}catch(e){}
  const weak=review.filter(x=>!x.correct).map(x=>x.q.chapter);
  const weakList=[...new Set(weak)];
@@ -21589,6 +21635,7 @@ function academicQuizFinish(){
  document.getElementById("quizFeedback").classList.add("hidden");
  document.getElementById("quizPrev").classList.add("hidden");
  const next=document.getElementById("quizNext");next.textContent="Close";next.onclick=academicCloseQuiz;
+  if(typeof prepRender==="function")prepRender();
 }
 function academicCloseQuiz(){
  clearInterval(attenroQuiz.timer);
@@ -21623,6 +21670,7 @@ function showSection(name,button){
  document.querySelectorAll(".sidebar .menu").forEach(x=>x.classList.remove("active"));
  if(button)button.classList.add("active");
  document.getElementById("sidebar").classList.remove("open");
+ if(name==="prep-hub" && typeof prepRender==="function")prepRender();
  if(name==="profile")renderHistory();
  if(name==="flex")renderFlexCollection();
  if(name==="admin")loadAdminUsers();
