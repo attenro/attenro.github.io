@@ -845,6 +845,42 @@ td{border-top:1px solid #F0F1F5}
 .att-navlinks a.is-current{color:#ffb5f5;position:relative}.att-navlinks a.is-current:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;border-radius:3px;background:linear-gradient(90deg,#e77ee7,#9f65ef);box-shadow:0 0 10px #e77ee7}
 @media(max-width:620px){.att-free-highlight{padding:10px 12px;gap:9px}.att-free-highlight small{font-size:8px}.att-explore-buttons{gap:7px}.att-explore-buttons button{font-size:9px;padding:10px 12px}}
 
+
+/* FINAL FREE-NOTICE HEADING CONTRAST OVERRIDES: defeat inherited gradient/transparent heading styles */
+#attFreeNotice .att-free-visual h3,
+#attFreeNotice .att-free-visual h3 span:first-child,
+#attFreeNotice #attFreeTitle{
+ background:none!important;
+ background-image:none!important;
+ color:#211A39!important;
+ -webkit-text-fill-color:#211A39!important;
+ text-shadow:none!important;
+ opacity:1!important;
+}
+#attFreeNotice[data-theme="dark"] .att-free-visual h3,
+#attFreeNotice[data-theme="dark"] .att-free-visual h3 span:first-child,
+#attFreeNotice[data-theme="dark"] #attFreeTitle{
+ color:#FFFFFF!important;
+ -webkit-text-fill-color:#FFFFFF!important;
+}
+#attFreeNotice[data-theme="light"] .att-free-visual h3,
+#attFreeNotice[data-theme="light"] .att-free-visual h3 span:first-child,
+#attFreeNotice[data-theme="light"] #attFreeTitle{
+ color:#211A39!important;
+ -webkit-text-fill-color:#211A39!important;
+}
+#attFreeNotice[data-theme="dark"] .att-free-visual h3 span:last-child{
+ background:linear-gradient(95deg,#F7D0FF,#C7B7FF 58%,#91C9FF)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+}
+#attFreeNotice[data-theme="light"] .att-free-visual h3 span:last-child{
+ background:linear-gradient(95deg,#7146C8,#B54E9E 55%,#347FC1)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+}
+#attFreeNotice #attFreeTitle{font-weight:900!important;line-height:1.08!important}
+
 </style>
 <style>
 
