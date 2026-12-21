@@ -91,6 +91,6 @@ ready(function(){
    A.busy=false;more.disabled=false;more.hidden=A.done}
   window.loadAdminUsers=function(){return load(true)};more.onclick=function(){load(false)};
   var inp=$('adminUserSearch'),tm;if(inp){inp.removeAttribute('oninput');inp.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(function(){A.q=inp.value;load(true)},350)})}
-  window.addEventListener('online',function(){if(!$('adminPage')||getComputedStyle($('adminPage')).display!=='none')if(!adminUsersCache.length)load(true)})}
+  window.addEventListener('online',function(){var adminPage=$('section-admin');if(adminPage&&!adminPage.classList.contains('hidden')&&!adminUsersCache.length)load(true)})}
 });
 })();
