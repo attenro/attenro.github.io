@@ -21579,7 +21579,7 @@ function academicStartAssessment(){
  document.getElementById("quizMeta").textContent=`CBSE · ${mode==="learn"?"LEARNING MODE":mode==="quick"?"QUICK REVISION":"EXAM SIMULATION"} · IMPORTANT PRACTICE`;
  document.getElementById("quizIdentity").textContent=`Class ${setup.class}  /  ${setup.subject}  /  ${setup.chapters.join(" · ")}  /  ${count} questions  /  ${setup.minutes} minutes`;
  document.getElementById("quizTimer").textContent=String(setup.minutes).padStart(2,"0")+":00";
- document.getElementById("academicQuizOverlay").classList.add("show");
+ const quizOverlay=document.getElementById("academicQuizOverlay");clearTimeout(window.attQuizCloseTimer);quizOverlay.classList.remove("prep-closing");quizOverlay.classList.add("show");
  academicQuizRender();
  clearInterval(attenroQuiz.timer);
  attenroQuiz.timer=setInterval(()=>{if(!attenroQuiz.items.length)return;attenroQuiz.seconds=Math.max(0,attenroQuiz.seconds-1);const el=document.getElementById("quizTimer");el.textContent=String(Math.floor(attenroQuiz.seconds/60)).padStart(2,"0")+":"+String(attenroQuiz.seconds%60).padStart(2,"0");if(attenroQuiz.seconds===0)academicQuizFinish();},1000);
@@ -21642,7 +21642,10 @@ function academicQuizFinish(){
 }
 function academicCloseQuiz(){
  clearInterval(attenroQuiz.timer);
- document.getElementById("academicQuizOverlay").classList.remove("show");
+ const overlay=document.getElementById("academicQuizOverlay");
+ overlay.classList.add("prep-closing");
+ clearTimeout(window.attQuizCloseTimer);
+ window.attQuizCloseTimer=setTimeout(()=>{overlay.classList.remove("show","prep-closing");},210);
  const prev=document.getElementById("quizPrev");prev.classList.remove("hidden");prev.disabled=false;
  const next=document.getElementById("quizNext");next.onclick=()=>academicQuizMove(1);
 }
@@ -21661,22 +21664,54 @@ function renderHistory(){
 }
 
 /* NAVIGATION */
+let prepSectionMotionToken=0,prepHubExitTimer=null,prepHubEnterTimer=null;
 function showSection(name,button){
  if(name==="admin" && !isAttenroAdmin()){
   updateAdminNavigation();
   alert("Admin access is restricted.");
   return;
  }
- document.querySelectorAll('[id^="section-"]').forEach(x=>x.classList.add("hidden"));
  const target=document.getElementById("section-"+name);
- if(target)target.classList.remove("hidden");
- document.querySelectorAll(".sidebar .menu").forEach(x=>x.classList.remove("active"));
- if(button)button.classList.add("active");
- document.getElementById("sidebar").classList.remove("open");
- if(name==="prep-hub" && typeof prepRender==="function")prepRender();
- if(name==="profile")renderHistory();
- if(name==="flex")renderFlexCollection();
- if(name==="admin")loadAdminUsers();
+ if(!target)return;
+ const sections=[...document.querySelectorAll('[id^="section-"]')];
+ const active=sections.find(x=>!x.classList.contains("hidden"));
+ const activate=()=>{
+  sections.forEach(x=>x.classList.add("hidden"));
+  target.classList.remove("hidden","prep-leaving");
+  if(name==="prep-hub"){
+   target.classList.remove("prep-enter");
+   void target.offsetWidth;
+   target.classList.add("prep-enter");
+   clearTimeout(prepHubEnterTimer);
+   prepHubEnterTimer=setTimeout(()=>target.classList.remove("prep-enter"),950);
+  }else target.classList.remove("prep-enter");
+  document.querySelectorAll(".sidebar .menu").forEach(x=>x.classList.remove("active"));
+  if(button)button.classList.add("active");
+  document.getElementById("sidebar").classList.remove("open");
+  if(name==="prep-hub" && typeof prepRender==="function")prepRender();
+  if(name==="profile")renderHistory();
+  if(name==="flex")renderFlexCollection();
+  if(name==="admin")loadAdminUsers();
+ };
+ const reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ clearTimeout(prepHubExitTimer);
+ if(active===target){
+  prepSectionMotionToken++;
+  activate();
+  return;
+ }
+ if(active&&active.id==="section-prep-hub"&&!reduceMotion){
+  const token=++prepSectionMotionToken;
+  active.classList.add("prep-leaving");
+  prepHubExitTimer=setTimeout(()=>{
+   if(token!==prepSectionMotionToken)return;
+   activate();
+  },230);
+ }else{
+  prepSectionMotionToken++;
+  if(active)active.classList.remove("prep-leaving","prep-enter");
+  activate();
+ }
 }
 function toggleSidebar(){
  document.getElementById("sidebar").classList.toggle("open");
