@@ -218,6 +218,35 @@ function addTask(event){
 }
 function toggleTask(id){const tasks=getPlannerTasks().map(t=>t.id===id?{...t,done:!t.done}:t);savePlannerTasks(tasks);renderTasks();try{renderCalendar()}catch(e){}}
 function deleteTask(id){savePlannerTasks(getPlannerTasks().filter(t=>t.id!==id));renderTasks();try{renderCalendar()}catch(e){}}
+function buildSectionNavigation(){
+ const hub=$("section-prep-hub"),hero=hub&&hub.querySelector(".prep-hero");
+ if(!hub||!hero||hub.querySelector(".prep-section-nav"))return;
+ const groups=[...hub.querySelectorAll(".prep-category-title")];
+ const ids=["prep-group-practice","prep-group-review","prep-group-plan"];
+ const labels=[["01","Practice & analyse","fa-crosshairs"],["02","Review & prepare","fa-book-open"],["03","Plan & track","fa-calendar-check"]];
+ groups.forEach((group,i)=>{if(ids[i]){group.id=ids[i];group.setAttribute("tabindex","-1")}});
+ const nav=document.createElement("nav");
+ nav.className="prep-section-nav";
+ nav.setAttribute("aria-label","PREP HUB sections");
+ nav.innerHTML='<div class="prep-section-nav-label"><span>YOUR WORKSPACE</span><small>Jump to a section</small></div><div class="prep-section-nav-links">'+labels.map((item,i)=>'<a href="#'+ids[i]+'" data-prep-section-link="'+ids[i]+'"><span>'+item[0]+'</span><i class="fa-solid '+item[2]+'" aria-hidden="true"></i><b>'+item[1]+'</b><i class="fa-solid fa-arrow-down-right" aria-hidden="true"></i></a>').join("")+'</div>';
+ hero.insertAdjacentElement("afterend",nav);
+ nav.addEventListener("click",event=>{
+  const link=event.target.closest("[data-prep-section-link]");
+  if(!link)return;
+  event.preventDefault();
+  const target=$(link.dataset.prepSectionLink);
+  if(target)target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+  nav.querySelectorAll("a").forEach(a=>a.classList.toggle("active",a===link));
+ });
+ if("IntersectionObserver" in window){
+  const observer=new IntersectionObserver(entries=>{
+   const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+   if(!visible)return;
+   nav.querySelectorAll("a").forEach(a=>a.classList.toggle("active",a.dataset.prepSectionLink===visible.target.id));
+  },{rootMargin:"-18% 0px -65% 0px",threshold:[0,.15,.4]});
+  groups.forEach(group=>observer.observe(group));
+ }
+}
 function render(){
  if(!$("section-prep-hub"))return;
  const history=getHistory(),mistakes=getMistakes(),active=mistakes.filter(m=>!m.mastered);
@@ -236,9 +265,10 @@ function render(){
 function init(){
  if(prepInitialised)return;prepInitialised=true;
  setupPracticeSelectors();
+ buildSectionNavigation();
  updateSyllabusSubjects();
  $("prepClassSelect").addEventListener("change",setupPracticeSelectors);
- $("prepStreamSelect").addEventListener("change",()=>fillSubjectSelect("prepClassSelect","prepStreamSelect","prepSubjectSelect"));
+ $("prepStreamSelect").addEventListener("change",()=>{fillSubjectSelect("prepClassSelect","prepStreamSelect","prepSubjectSelect");fillPracticeChapters()});
  $("prepSubjectSelect").addEventListener("change",fillPracticeChapters);
  $("prepSyllabusClass").addEventListener("change",updateSyllabusSubjects);
  $("prepSyllabusStream").addEventListener("change",()=>{fillSubjectSelect("prepSyllabusClass","prepSyllabusStream","prepSyllabusSubject");renderSyllabus()});
