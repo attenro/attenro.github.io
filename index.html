@@ -1790,6 +1790,16 @@ html.atn-lock{overflow:hidden}
 <!-- Google tag (gtag.js) - ATTENRO GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NSY6ES9CLM"></script>
 <script>
+/* ATTENRO privacy-conscious GA4 event helper: never send names, emails or auth IDs. */
+function attTrackEvent(eventName, params){
+ try{
+  if(typeof window.gtag!=="function")return;
+  window.gtag("event",eventName,params||{});
+ }catch(error){console.debug("ATTENRO analytics event skipped:",error);}
+}
+</script>
+
+<script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
@@ -2528,7 +2538,13 @@ if(supabaseClient){
    currentUser=session.user;guestMode=false;
    if(wasSignedOut)enterDashboard();
    // SIGNED_IN covers live auth events; getSession above covers OAuth callback restores.
-   if(event==="SIGNED_IN")launchAdminWelcomeAfterLogin(currentUser);
+   if(event==="SIGNED_IN"){
+    const createdAt=Date.parse(currentUser?.created_at||"");
+    const isNewAccount=Number.isFinite(createdAt)&&Math.abs(Date.now()-createdAt)<5*60*1000;
+    attTrackEvent("login",{method:"google"});
+    if(isNewAccount)attTrackEvent("sign_up",{method:"google"});
+    launchAdminWelcomeAfterLogin(currentUser);
+   }
   }else if(!session && currentUser){
    currentUser=null;guestMode=false;updateAdminNavigation();
   }
@@ -41135,6 +41151,7 @@ function academicStartAssessment(){
  const levelPool=difficulty==="Mixed"?[...available]:available.filter(q=>q.difficulty===difficulty);
  if(!levelPool.length){alert("No questions at this level are published for the selected chapters yet. Choose ‘All available levels’ or another level.");return;}
  const count=Math.min(mode==="quick"?5:requested,levelPool.length);
+ attTrackEvent("assessment_start",{class_level:String(academicState.class),subject:String(academicState.subject[0]),mode:String(mode),question_count:count});
  const pool=[...levelPool];
  // Randomize question order without changing source metadata.
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
@@ -41191,6 +41208,7 @@ function academicQuizFinish(){
  history.unshift({title:attenroQuiz.setup.title,class:attenroQuiz.setup.class,subject:attenroQuiz.setup.subject,chapters:attenroQuiz.setup.chapters,score:pct,correct,total,createdAt:new Date().toISOString(),source:attenroQuiz.setup.source||"Important Practice",questionResults:review.map(x=>({questionId:x.q.id||null,className:x.q.className||attenroQuiz.setup.class,subject:x.q.subject||attenroQuiz.setup.subject,chapter:x.q.chapter||"",correct:!!x.correct}))});
   if(window.prepStoreMistakes)window.prepStoreMistakes(review,attenroQuiz.setup);
  try{localStorage.setItem(key,JSON.stringify(history.slice(0,50)))}catch(e){}
+ attTrackEvent("assessment_complete",{class_level:String(attenroQuiz.setup.class),subject:String(attenroQuiz.setup.subject),mode:String(attenroQuiz.setup.mode),score_percent:pct,question_count:total});
  const weak=review.filter(x=>!x.correct).map(x=>x.q.chapter);
  const weakList=[...new Set(weak)];
  document.getElementById("quizMeta").textContent="ASSESSMENT COMPLETE · IMPORTANT PRACTICE";
@@ -41241,6 +41259,9 @@ function showSection(name,button){
  const sections=[...document.querySelectorAll('[id^="section-"]')];
  const active=sections.find(x=>!x.classList.contains("hidden"));
  const activate=()=>{
+  if(name==="prep-hub")attTrackEvent("prep_hub_open");
+  else if(name==="flex")attTrackEvent("flex_collection_open");
+  else if(name==="dashboard")attTrackEvent("dashboard_open");
   sections.forEach(x=>x.classList.add("hidden"));
   target.classList.remove("hidden","prep-leaving");
   if(name==="prep-hub"){
@@ -41600,6 +41621,7 @@ function attGoTo(id){
 <script id="duel-entry-js">
 function attenroEnterDuel(){
  try{if(typeof guestMode!=='undefined'&&guestMode){alert('Please sign in with Google to play DUEL.');return}}catch(e){}
+ attTrackEvent('duel_arena_open');
  var o=document.getElementById('duelGo');if(!o){location.href='duel.html';return}
  o.classList.add('on');setTimeout(function(){location.href='duel.html'},650);
 }
