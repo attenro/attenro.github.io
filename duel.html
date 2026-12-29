@@ -178,6 +178,16 @@ body.ingame .ring,body.ingame .shard{animation-play-state:paused}
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("attenro_theme")||"dark",e=t==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):t;d.setAttribute("data-att-theme",t);d.setAttribute("data-att-applied",e);d.setAttribute("data-att-motion",localStorage.getItem("attenro_motion")||"standard");d.setAttribute("data-att-lowdata",localStorage.getItem("attenro_lowdata")||"0")}catch(x){}})()</script>
 <link rel="stylesheet" href="attenro-core.css">
 <script defer src="attenro-core.js"></script>
+
+<!-- Google tag (gtag.js) - ATTENRO GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NSY6ES9CLM"></script>
+<script>
+ window.dataLayer=window.dataLayer||[];
+ function gtag(){dataLayer.push(arguments);}
+ gtag('js',new Date());
+ gtag('config','G-NSY6ES9CLM');
+ gtag('event','duel_page_view');
+</script>
 </head>
 <body>
 <div id="attBoot" role="status" aria-live="polite"><img class="att-boot-mark" src="attenro-mark.png" alt=""><b>ATTENRO</b><div class="att-bar" aria-hidden="true"><i></i></div><p>Preparing your experience</p><button type="button">Reload</button></div>
