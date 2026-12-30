@@ -882,6 +882,220 @@ td{border-top:1px solid #F0F1F5}
 }
 #attFreeNotice #attFreeTitle{font-weight:900!important;line-height:1.08!important}
 
+
+
+/* ==========================================================
+   ATTENRO — MOBILE ACADEMIC JOURNEY REFINEMENT
+   Scoped to class / stream / subject / chapter + free notice.
+   Desktop academic layout is intentionally unchanged.
+========================================================== */
+@media(max-width:620px){
+ /* The four-step indicator becomes a clear compact progress rail. */
+ .academic-stepbar{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;
+  margin:15px 0 17px;padding:7px;border:1px solid #e8ebf4;
+  border-radius:15px;background:rgba(255,255,255,.86);
+  box-shadow:0 7px 20px rgba(34,48,91,.045);
+ }
+ .academic-step{
+  min-width:0;justify-content:center;gap:5px;padding:9px 3px;
+  border:0;border-radius:10px;background:transparent;
+  font-size:10px;color:#929bb0;white-space:nowrap;
+ }
+ .academic-step b{font-size:9px}
+ .academic-step.active{
+  color:#fff;background:linear-gradient(120deg,#3159b7,#7770d5 65%,#d17cae);
+  box-shadow:0 5px 13px rgba(68,83,165,.2);transform:none;
+ }
+ .academic-panel{
+  padding:18px 15px;margin-bottom:17px;border-radius:20px;
+  box-shadow:0 12px 30px rgba(35,49,92,.065);
+ }
+ .academic-panel>.section-head{
+  align-items:center;gap:10px;margin:0 0 17px;
+ }
+ .academic-panel>.section-head h2{font-size:19px;letter-spacing:-.45px;margin-top:4px}
+ .academic-panel>.section-head .eyebrow{font-size:9px;letter-spacing:1.4px}
+ .academic-panel>.section-head .pill{font-size:8px;padding:6px 8px}
+ .academic-panel>.section-head .btn{min-height:36px;padding:8px 11px;font-size:10px;white-space:nowrap}
+ 
+ /* Class selection: three premium full-width horizontal title cards. */
+ #academicClassPanel .academic-card-grid{
+  display:grid;grid-template-columns:1fr;gap:10px;
+ }
+ #academicClassPanel .academic-choice{
+  min-height:94px;padding:13px 48px 13px 13px;gap:4px;
+  display:grid;grid-template-columns:52px minmax(0,1fr);
+  grid-template-rows:auto auto;column-gap:13px;align-content:center;
+  border-radius:17px;text-align:left;
+  background:linear-gradient(110deg,#fff 0%,#f7f8ff 68%,#fff4f7 100%);
+  border:1px solid #e4e8f4;
+  box-shadow:0 7px 18px rgba(44,60,112,.055);
+ }
+ #academicClassPanel .academic-choice:before{
+  background:linear-gradient(110deg,#e9edff 0%,#f8e8f2 52%,#e8f0ff 100%);
+  opacity:.0;
+ }
+ #academicClassPanel .academic-choice .academic-icon{
+  grid-column:1;grid-row:1/3;width:52px;height:52px;border-radius:15px;
+  display:grid;place-items:center;font-size:21px;
+  background:linear-gradient(145deg,#e6ecff,#f9e8f0)!important;
+  border:1px solid rgba(94,111,176,.12);
+  color:#3c5eb3!important;
+ }
+ #academicClassPanel .academic-choice strong{
+  grid-column:2;grid-row:1;font-size:15px;line-height:1.3;
+  color:#202846!important;align-self:end;
+ }
+ #academicClassPanel .academic-choice small{
+  grid-column:2;grid-row:2;font-size:10px;line-height:1.4;
+  color:#7d879e!important;align-self:start;
+ }
+ #academicClassPanel .academic-choice>i:last-child{
+  right:16px;top:50%;bottom:auto;transform:translateY(-50%);
+  width:27px;height:27px;display:grid;place-items:center;
+  border-radius:9px;background:#edf1fc;color:#4564b0!important;font-size:10px;
+ }
+ #academicClassPanel .academic-choice:active{transform:scale(.985)}
+ #academicClassPanel .academic-choice:hover{transform:none}
+ 
+ /* Stream selection: distinct selectable rows, not three tiny tiles. */
+ #academicStreamPanel .academic-card-grid{
+  display:grid;grid-template-columns:1fr;gap:10px;
+ }
+ #academicStreamPanel .academic-choice{
+  min-height:88px;padding:13px 48px 13px 13px;
+  display:grid;grid-template-columns:50px minmax(0,1fr);
+  grid-template-rows:auto auto;column-gap:13px;align-content:center;
+  border-radius:16px;border:1px solid #e4e8f4;
+  background:linear-gradient(110deg,#fff,#f7f8ff 70%,#fff4f7);
+  box-shadow:0 7px 17px rgba(44,60,112,.05);
+ }
+ #academicStreamPanel .academic-choice .academic-icon{
+  grid-column:1;grid-row:1/3;width:50px;height:50px;border-radius:15px;
+  display:grid;place-items:center;font-size:20px;
+  background:linear-gradient(145deg,#e6ecff,#f9e8f0)!important;
+  color:#4562ad!important;
+ }
+ #academicStreamPanel .academic-choice strong{
+  grid-column:2;grid-row:1;font-size:14px;color:#202846!important;align-self:end;
+ }
+ #academicStreamPanel .academic-choice small{
+  grid-column:2;grid-row:2;font-size:10px;color:#7d879e!important;
+ }
+ #academicStreamPanel .academic-choice>i:last-child{
+  right:15px;top:50%;bottom:auto;transform:translateY(-50%);
+  width:26px;height:26px;display:grid;place-items:center;
+  border-radius:9px;background:#edf1fc;color:#4564b0!important;font-size:10px;
+ }
+ 
+ /* Subject cards: compact two-column catalogue with readable labels. */
+ #academicSubjectGrid,#academicBookPanel .academic-card-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;
+ }
+ #academicSubjectGrid .academic-choice,#academicBookPanel .academic-choice{
+  min-height:125px;padding:13px 12px 30px;border-radius:15px;gap:8px;
+  background:linear-gradient(145deg,#fff,#f5f7ff);
+  box-shadow:0 6px 16px rgba(44,60,112,.045);
+ }
+ #academicSubjectGrid .academic-icon,#academicBookPanel .academic-icon{
+  width:37px;height:37px;border-radius:12px;font-size:16px;
+ }
+ #academicSubjectGrid .academic-choice strong,#academicBookPanel .academic-choice strong{
+  font-size:11px;line-height:1.35;overflow-wrap:anywhere;
+  color:#26304d!important;
+ }
+ #academicSubjectGrid .academic-choice small,#academicBookPanel .academic-choice small{
+  font-size:9px;line-height:1.45;color:#818ba1!important;
+ }
+ #academicSubjectGrid .academic-choice>i:last-child,#academicBookPanel .academic-choice>i:last-child{
+  right:12px;bottom:11px;font-size:9px;color:#526eb5!important;
+ }
+ .academic-picker-tools{gap:9px;margin:0 0 14px}
+ .academic-picker-search{min-height:43px;border-radius:12px}
+ .academic-picker-search input{font-size:11px}
+ .academic-picker-count{font-size:9px}
+ .academic-picker-actions{gap:7px}
+ .academic-picker-actions .btn{min-height:37px;padding:8px 10px;font-size:9px}
+ 
+ /* Chapter choices become calm, readable checklist rows. */
+ #academicChapterGrid{grid-template-columns:1fr;gap:8px}
+ #academicChapterGrid .chapter-choice{
+  min-height:67px!important;padding:12px 13px!important;
+  display:flex;flex-direction:row;align-items:center;gap:12px;
+  border:1px solid #e7eaf3;border-radius:13px;
+  background:linear-gradient(105deg,#fff,#f8f9fd);
+  box-shadow:0 4px 12px rgba(44,60,112,.035);
+ }
+ #academicChapterGrid .chapter-choice input{
+  width:19px!important;height:19px;flex:0 0 19px;accent-color:#4968b6;
+ }
+ #academicChapterGrid .chapter-choice-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+ #academicChapterGrid .chapter-choice-copy strong{font-size:11px!important;line-height:1.45;color:#28324e}
+ #academicChapterGrid .chapter-choice-copy small{font-size:9px;line-height:1.35;color:#8490a7}
+ #academicChapterGrid .chapter-unavailable{opacity:.58!important}
+ .academic-actions{margin-top:15px}
+ .academic-actions .btn,#academicStartBtn{width:100%;min-height:48px;justify-content:center}
+ .academic-details-grid{grid-template-columns:1fr;gap:12px;margin:16px 0}
+ .academic-details-grid label{font-size:11px}
+ .academic-details-grid input,.academic-details-grid select{min-height:46px;font-size:12px}
+ .academic-summary-grid{grid-template-columns:1fr;gap:8px}
+ .academic-summary-item{padding:10px}
+ .academic-detail-heading h3{font-size:15px!important}
+}
+
+/* The free-access note stays, but becomes a compact mobile dialog
+   instead of a desktop-height two-column panel squeezed into a phone. */
+@media(max-width:620px){
+ #attFreeNotice{
+  padding:12px;align-items:center;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+ }
+ #attFreeNotice .att-free-card{
+  width:100%;height:auto;min-height:0;max-height:calc(100dvh - 24px);
+  display:flex;flex-direction:column;overflow-y:auto;
+  border-radius:23px;transform:translateY(14px) scale(.985);
+ }
+ #attFreeNotice .att-free-visual{
+  min-height:0;padding:17px 18px 15px;gap:15px;
+  flex:0 0 auto;
+ }
+ #attFreeNotice .att-free-brand{gap:10px}
+ #attFreeNotice .att-free-logo{width:38px;height:38px;flex-basis:38px;border-radius:12px;padding:5px}
+ #attFreeNotice .att-free-brand-copy strong{font-size:14px;letter-spacing:1.5px}
+ #attFreeNotice .att-free-brand-copy small{font-size:7px;letter-spacing:1px}
+ #attFreeNotice .att-free-visual-content{margin:0}
+ #attFreeNotice .att-free-kicker{font-size:8px;padding:7px 10px;letter-spacing:1px}
+ #attFreeNotice .att-free-visual h3{
+  font-size:clamp(27px,8vw,38px);letter-spacing:-1.5px;
+  line-height:1.02;margin:13px 0 8px;
+ }
+ #attFreeNotice .att-free-visual-copy{font-size:10px;line-height:1.55;max-width:100%}
+ #attFreeNotice .att-free-visual-foot{font-size:8px;letter-spacing:.8px}
+ #attFreeNotice .att-free-main{
+  padding:19px 18px 20px;justify-content:flex-start;
+ }
+ #attFreeNotice .att-free-eyebrow{font-size:8px;letter-spacing:1.3px;margin-bottom:11px}
+ #attFreeNotice h2{font-size:clamp(24px,7vw,31px);letter-spacing:-1.2px;line-height:1.08;margin-bottom:12px}
+ #attFreeNotice .att-free-copy{font-size:11px;line-height:1.65}
+ #attFreeNotice .att-free-note{margin:14px 0;padding:11px 12px;gap:10px;border-radius:13px;font-size:10px}
+ #attFreeNotice .att-free-note-icon{width:31px;height:31px;flex-basis:31px;font-size:14px}
+ #attFreeNotice .att-free-note small{font-size:9px}
+ #attFreeNotice .att-free-continue{width:100%;min-height:48px;border-radius:13px;font-size:12px}
+ #attFreeNotice .att-free-under-cta{font-size:9px;margin-top:9px}
+}
+@media(max-width:380px){
+ #academicClassPanel .academic-choice,#academicStreamPanel .academic-choice{min-height:84px;padding-left:11px;column-gap:10px}
+ #academicClassPanel .academic-choice .academic-icon,#academicStreamPanel .academic-choice .academic-icon{width:46px;height:46px}
+ #academicSubjectGrid .academic-choice{min-height:118px}
+ #attFreeNotice .att-free-visual{padding:14px 15px 12px}
+ #attFreeNotice .att-free-main{padding:16px 15px}
+}
+@media(prefers-reduced-motion:reduce){
+ #academicClassPanel .academic-choice,#academicStreamPanel .academic-choice,
+ #academicSubjectGrid .academic-choice,#academicChapterGrid .chapter-choice{animation:none!important;transition:none!important}
+}
+
 </style>
 <style>
 
@@ -2594,7 +2808,11 @@ document.addEventListener("DOMContentLoaded",()=>{
 });
 function academicShowPanel(id,step){
  ["academicClassPanel","academicStreamPanel","academicSubjectPanel","academicBookPanel","academicChapterPanel","academicDetailsPanel"].forEach(x=>document.getElementById(x)?.classList.add("hidden"));
- document.getElementById(id)?.classList.remove("hidden");academicSetStep(step);
+ const panel=document.getElementById(id);
+ panel?.classList.remove("hidden");academicSetStep(step);
+ if(panel && window.matchMedia("(max-width: 620px)").matches){
+  requestAnimationFrame(()=>panel.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"}));
+ }
 }
 let attPendingClassChoice=null;
 function attOpenFreeNotice(classChoice){
