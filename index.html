@@ -1096,6 +1096,23 @@ td{border-top:1px solid #F0F1F5}
  #academicSubjectGrid .academic-choice,#academicChapterGrid .chapter-choice{animation:none!important;transition:none!important}
 }
 
+.attenro-world{padding-bottom:24px}
+.world-hero{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:28px 30px;border-radius:22px;background:linear-gradient(115deg,#f8f9ff,#eef2ff 58%,#f9f1fb);border:1px solid #e6e9f5;margin-bottom:18px}
+.world-hero h1{font-size:clamp(25px,4vw,36px);margin:8px 0 5px}.world-hero p{color:var(--muted);font-size:13px}
+.world-live{font-size:10px;font-weight:800;letter-spacing:.12em;color:#526aa4;background:#fff;padding:9px 12px;border-radius:30px;white-space:nowrap}.world-live i{font-size:7px;margin-right:5px;color:#70b99a}
+.world-grid{display:grid;gap:14px}.world-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px}.world-insights{grid-template-columns:repeat(2,minmax(0,1fr))}
+.world-card{background:#fff;border:1px solid #e9ebf3;border-radius:18px;padding:19px;box-shadow:0 8px 24px rgba(43,45,66,.035);min-width:0;transition:border-color .2s,box-shadow .2s}
+.world-card.world-highlight{border-color:#9aa9d1;box-shadow:0 0 0 4px rgba(115,133,181,.12),0 10px 28px rgba(43,45,66,.07)}
+.world-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.world-card-top>span{font-size:12px;color:var(--muted);font-weight:700}
+.world-card>strong{display:block;font-size:34px;letter-spacing:-.05em;margin:12px 0 2px;color:#26385f}.world-card>small{font-size:11px;color:var(--muted)}
+.world-ask{border:0;background:transparent;color:#7784a7;font-size:10px;font-weight:700;padding:5px 0;white-space:nowrap}.world-ask:hover{color:#405c9e}
+.world-card h2{font-size:17px;margin-top:4px}.world-wide{grid-column:1/-1}
+.world-subject-list{display:grid;gap:12px;margin-top:17px}.world-subject-row{display:grid;grid-template-columns:minmax(100px,1fr) minmax(80px,2fr) 42px;align-items:center;gap:12px;font-size:12px}.world-subject-row span{overflow-wrap:anywhere}.world-subject-row b{text-align:right;font-size:12px}
+.world-track{height:7px;border-radius:20px;background:#eef0f6;overflow:hidden}.world-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#8c9bc4,#7587bb)}
+.world-empty{font-size:12px;line-height:1.7;color:var(--muted);margin-top:14px}.world-focus-row{padding:10px 0;border-bottom:1px solid #eff0f5}.world-focus-row:last-child{border-bottom:0}.world-focus-row strong{display:block;font-size:12px}.world-focus-row small{font-size:10px;color:var(--muted)}
+.world-next-step{font-size:12px;line-height:1.7;color:var(--muted);margin:14px 0}.world-action{border:0;border-radius:10px;padding:10px 13px;background:#eef2fb;color:#4a6095;font-size:11px;font-weight:800}.world-action i{margin-left:8px}
+.world-history{margin-top:14px}.world-history h2{font-size:18px}.world-note{font-size:10px;color:var(--muted);margin:13px 3px}.world-note i{margin-right:5px}
+@media(max-width:700px){.world-hero{padding:21px;align-items:flex-start;flex-direction:column}.world-stats{grid-template-columns:1fr 1fr}.world-stats .world-card:last-child{grid-column:1/-1}.world-insights{grid-template-columns:1fr}.world-wide{grid-column:auto}.world-card{padding:16px}.world-subject-row{grid-template-columns:minmax(85px,1fr) minmax(50px,1.4fr) 36px;gap:8px}}
 </style>
 <style>
 
@@ -2228,7 +2245,7 @@ function attTrackEvent(eventName, params){
    <div class="nav-label">WORKSPACE</div>
    <button class="menu active" onclick="showSection('dashboard',this)"><i class="fa-solid fa-house"></i> Subjects & Classes</button>
    <button class="menu" onclick="showSection('prep-hub',this)"><i class="fa-solid fa-compass"></i> ATTENRO PREP HUB</button>
-   <button class="menu" onclick="showSection('profile',this)"><i class="fa-solid fa-chart-line"></i> My Skill Profile</button>
+   <button class="menu" onclick="showSection('profile',this)"><i class="fa-solid fa-globe"></i> ATTENRO WORLD</button>
    <button class="menu" onclick="showSection('flex',this)"><i class="fa-solid fa-layer-group"></i> My FLEX Collection</button>
 
    <button class="menu duel-entry" id="duelEntryBtn" onclick="attenroEnterDuel()"><i class="fa-solid fa-bolt"></i> DUEL ARENA <span class="duel-new">NEW</span></button>
@@ -2384,20 +2401,24 @@ function attTrackEvent(eventName, params){
      <p class="prep-footnote">Privacy note: this first PREP HUB release stores exam dates, syllabus statuses and mistake records in this browser, under the active account's local profile. These items do not yet sync between devices.</p>
     </div>
 
-<!-- PROFILE -->
-   <div id="section-profile" class="hidden">
-    <div class="eyebrow">YOUR PROGRESS</div>
-    <h1 style="font-size:25px;margin:12px 0">My Skill Profile</h1>
-    <div class="mode-grid" style="margin-top:20px">
-     <div class="mode-card"><p>Total assessments</p><h1 id="totalTests">0</h1></div>
-     <div class="mode-card"><p>Average score</p><h1 id="averageScore">0%</h1></div>
+<!-- ATTENRO WORLD -->
+   <div id="section-profile" class="hidden attenro-world">
+    <div class="world-hero">
+     <div><div class="eyebrow">YOUR PERSONAL LEARNING SPACE</div><h1>ATTENRO WORLD</h1><p>Your progress, strengths and next steps — all in one place.</p></div>
+     <span class="world-live"><i class="fa-solid fa-circle"></i> YOUR WORLD</span>
     </div>
-    <div class="card" style="padding:22px;margin-top:20px">
-     <h3>Assessment History</h3>
-     <div class="table-wrap" style="margin-top:15px">
-      <table><thead><tr><th>TEST</th><th>SCORE</th><th>LEVEL</th><th>DATE</th></tr></thead><tbody id="historyRows"></tbody></table>
-     </div>
+    <div class="world-grid world-stats">
+     <article class="world-card"><div class="world-card-top"><span>Tests attempted</span><button class="world-ask" onclick="attenAskAbout('Tests attempted: total number of assessments completed on this browser.',this)">✦ Ask Atten</button></div><strong id="totalTests">0</strong><small>Completed assessments</small></article>
+     <article class="world-card"><div class="world-card-top"><span>Average marks</span><button class="world-ask" onclick="attenAskAbout('Average marks: average percentage across your saved assessments.',this)">✦ Ask Atten</button></div><strong id="averageScore">0%</strong><small>Across saved tests</small></article>
+     <article class="world-card"><div class="world-card-top"><span>Highest score</span><button class="world-ask" onclick="attenAskAbout('Highest score: your best saved assessment percentage.',this)">✦ Ask Atten</button></div><strong id="worldBestScore">—</strong><small>Your personal best</small></article>
     </div>
+    <div class="world-grid world-insights">
+     <article class="world-card world-wide"><div class="world-card-top"><div><div class="eyebrow">PERFORMANCE BREAKDOWN</div><h2>Subject-wise progress</h2></div><button class="world-ask" onclick="attenAskAbout('Subject-wise progress compares the average score from each subject in my saved assessments.',this)">✦ Ask Atten</button></div><div id="worldSubjectStats" class="world-subject-list"><p class="world-empty">Complete an assessment to see your subject progress.</p></div></article>
+     <article class="world-card"><div class="world-card-top"><div><div class="eyebrow">WHAT TO REVISIT</div><h2>Focus areas</h2></div><button class="world-ask" onclick="attenAskAbout('Focus areas are chapters where my saved assessment answers show mistakes.',this)">✦ Ask Atten</button></div><div id="worldWeakAreas"><p class="world-empty">Your focus areas will appear after assessments with question-level results.</p></div></article>
+     <article class="world-card"><div class="world-card-top"><div><div class="eyebrow">YOUR NEXT STEP</div><h2>Recommended action</h2></div><button class="world-ask" onclick="attenAskAbout('Recommended action suggests what I should study next based on my saved assessment mistakes.',this)">✦ Ask Atten</button></div><p id="worldNextStep" class="world-next-step">Complete an assessment to get a study recommendation.</p><button class="world-action" onclick="showSection('prep-hub',document.querySelector('.sidebar .menu[onclick*=prep-hub]'))">Open Daily Action Plan <i class="fa-solid fa-arrow-right"></i></button></article>
+    </div>
+    <article class="world-card world-history"><div class="world-card-top"><div><div class="eyebrow">YOUR JOURNEY</div><h2>Recent assessments</h2></div><button class="world-ask" onclick="attenAskAbout('Recent assessments lists my saved test attempts, scores and subjects.',this)">✦ Ask Atten</button></div><div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>TEST</th><th>SCORE</th><th>SUBJECT</th><th>DATE</th></tr></thead><tbody id="historyRows"></tbody></table></div></article>
+    <p class="world-note"><i class="fa-solid fa-lock"></i> Progress is currently saved in this browser. It does not sync across devices yet.</p>
    </div>
 
    <!-- FLEX COLLECTION -->
@@ -41456,12 +41477,28 @@ function academicCloseQuiz(){
 function renderCategories(){}
 function renderHistory(){
  const key="attenro_academic_results_"+(currentUser?.id||"guest");let history=[];
- try{history=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
+ try{history=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(history))history=[]}catch(e){}
  const rows=history.map(x=>`<tr><td>${escapeAcademicText(x.title||"Assessment")}</td><td>${Number(x.score)||0}%</td><td>${escapeAcademicText(x.subject||"—")}</td><td>${x.createdAt?new Date(x.createdAt).toLocaleDateString("en-IN"):"—"}</td></tr>`).join("");
  const recent=document.getElementById("recentRows"); if(recent)recent.innerHTML=rows||'<tr><td colspan="4" class="muted">No academic assessments attempted yet.</td></tr>';
  const hist=document.getElementById("historyRows"); if(hist)hist.innerHTML=rows||'<tr><td colspan="4" class="muted">No history yet.</td></tr>';
  const total=document.getElementById("totalTests"); if(total)total.textContent=history.length;
  const avg=document.getElementById("averageScore"); if(avg)avg.textContent=(history.length?Math.round(history.reduce((n,x)=>n+(Number(x.score)||0),0)/history.length):0)+"%";
+ const best=document.getElementById("worldBestScore");if(best)best.textContent=history.length?Math.max(...history.map(x=>Number(x.score)||0))+"%":"—";
+ const subjects={};const chapters={};
+ history.forEach(test=>{
+  const subject=String(test.subject||"Other");(subjects[subject]||(subjects[subject]=[])).push(Number(test.score)||0);
+  (Array.isArray(test.questionResults)?test.questionResults:[]).forEach(q=>{
+   if(!q.correct&&q.chapter){const k=subject+"|||"+q.chapter;chapters[k]=(chapters[k]||0)+1}
+  });
+ });
+ const subjectEl=document.getElementById("worldSubjectStats");
+ if(subjectEl){const entries=Object.entries(subjects).map(([name,scores])=>[name,Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)]).sort((a,b)=>a[1]-b[1]);
+  subjectEl.innerHTML=entries.length?entries.map(([name,score])=>`<div class="world-subject-row"><span>${escapeAcademicText(name)}</span><div class="world-track"><i style="width:${Math.max(0,Math.min(100,score))}%"></i></div><b>${score}%</b></div>`).join(""):'<p class="world-empty">Complete an assessment to see your subject progress.</p>';
+ }
+ const weakEl=document.getElementById("worldWeakAreas"),next=document.getElementById("worldNextStep");
+ const weak=Object.entries(chapters).sort((a,b)=>b[1]-a[1]).slice(0,4);
+ if(weakEl)weakEl.innerHTML=weak.length?weak.map(([key,count])=>{const [subject,chapter]=key.split("|||");return `<div class="world-focus-row"><strong>${escapeAcademicText(chapter)}</strong><small>${escapeAcademicText(subject)} · ${count} incorrect answer(s)</small></div>`}).join(""):'<p class="world-empty">No chapter-level mistakes found yet. Keep attempting assessments.</p>';
+ if(next)next.textContent=weak.length?`Start by revising “${weak[0][0].split("|||")[1]}” in ${weak[0][0].split("|||")[0]}. Then attempt a short practice test to check improvement.`:history.length?"Keep practising different chapters. More question-level results will help identify precise focus areas.":"Complete your first assessment. ATTENRO WORLD will use its saved result to show your progress.";
 }
 
 /* NAVIGATION */
@@ -42086,6 +42123,12 @@ function openPanel(){
   setTimeout(()=>$('atnInput').focus(),60);
  }
 }
+window.attenAskAbout=function(context,trigger){
+ document.querySelectorAll('.world-highlight').forEach(el=>el.classList.remove('world-highlight'));
+ const card=trigger&&trigger.closest('.world-card');if(card){card.classList.add('world-highlight');setTimeout(()=>card.classList.remove('world-highlight'),2200)}
+ openPanel();
+ setTimeout(()=>{const input=$('atnInput');if(input&&gate()){input.value='Please explain this ATTENRO WORLD feature in simple language: '+String(context||'');input.dispatchEvent(new Event('input',{bubbles:true}));input.focus()}},180);
+};
 function closePanel(){
  S.open=false;closeDrawer();lock();fab.setAttribute('aria-expanded','false');
  if(document.getElementById('dashboardPage')&&!document.getElementById('dashboardPage').classList.contains('hidden')){fab.classList.remove('atn-off');fab.classList.add('atn-fab-return');setTimeout(()=>fab.classList.remove('atn-fab-return'),700)}
