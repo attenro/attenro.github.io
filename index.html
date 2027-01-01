@@ -2782,7 +2782,22 @@ function showPage(id){
   window.setTimeout(()=>{if(token===attenroPageTransitionToken)target.classList.remove("page-enter");},560);
  }, current ? 180 : 0);
 }
-function showLogin(){showPage("loginPage")}
+function showLogin(){
+ const home=document.getElementById("homePage");
+ const login=document.getElementById("loginPage");
+ if(!login){console.error("ATTENRO: loginPage element is missing.");return;}
+ // Make the destination visible immediately so the join CTA never depends on a delayed transition.
+ ++attenroPageTransitionToken;
+ if(home){home.classList.add("hidden");home.classList.remove("page-enter","page-leave");}
+ const dashboard=document.getElementById("dashboardPage");
+ if(dashboard){dashboard.classList.add("hidden");dashboard.classList.remove("page-enter","page-leave");}
+ login.classList.remove("hidden","page-leave");
+ void login.offsetWidth;
+ login.classList.add("page-enter");
+ window.scrollTo({top:0,behavior:"instant"});
+ window.setTimeout(()=>login.classList.remove("page-enter"),560);
+}
+window.showLogin=showLogin;
 function goHome(){showPage("homePage")}
 
 async function googleLogin(){
