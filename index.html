@@ -41558,33 +41558,7 @@ function escapePlannerText(value){return String(value).replace(/[&<>"']/g,ch=>({
 </div>
 
 
-<!-- MOBILE EXPERIENCE NOTICE -->
-<div id="deviceExperienceOverlay" role="dialog" aria-modal="true" aria-labelledby="deviceExperienceTitle" aria-describedby="deviceExperienceMessage">
- <div class="device-experience-card">
-  <div class="device-experience-glow"></div>
-  <div class="device-experience-icon"><i class="fa-solid fa-laptop"></i></div>
-  <h2 id="deviceExperienceTitle">Better on a Bigger Screen</h2>
-  <p id="deviceExperienceMessage">For the best ATTENRO experience, please use a PC or laptop. A larger screen makes learning, assessments and tracking your progress much easier.</p>
-  <button type="button" id="deviceExperienceClose">Got it</button>
- </div>
-</div>
-<script>
-(function(){
- const overlay=document.getElementById('deviceExperienceOverlay');
- const closeButton=document.getElementById('deviceExperienceClose');
- if(!overlay||!closeButton)return;
- const phoneUA=/Android|iPhone|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent||'');
- const narrow=window.matchMedia('(max-width: 767px)').matches;
- const touch=window.matchMedia('(pointer: coarse)').matches;
- if(!(phoneUA&&narrow&&touch)){overlay.classList.remove('is-visible');overlay.style.setProperty('display','none','important');return;}
- const close=()=>{overlay.classList.remove('is-visible');try{sessionStorage.setItem('attenro_mobile_notice_seen','1')}catch(e){}setTimeout(()=>overlay.style.setProperty('display','none','important'),380)};
- closeButton.addEventListener('click',close);
- overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('is-visible'))close()});
- let seen=false;try{seen=sessionStorage.getItem('attenro_mobile_notice_seen')==='1'}catch(e){}
- if(!seen){overlay.style.removeProperty('display');requestAnimationFrame(()=>requestAnimationFrame(()=>overlay.classList.add('is-visible')))}
-})();
-</script>
+<!-- Mobile experience notice removed: keep the responsive mobile UI accessible without a blocking prompt. -->
 
 <script>
 (function(){
