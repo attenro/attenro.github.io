@@ -1807,6 +1807,45 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 }
 @media(prefers-reduced-motion:reduce){#attFreeNotice.is-open{animation:none;opacity:1}#attFreeNotice .att-free-card{animation:none;transform:none}#attFreeNotice .att-free-continue,#attFreeNotice .att-free-continue i{transition:none}}
 
+
+/* ATTENRO GLOBAL DASHBOARD POLISH v3 — consistent depth, contrast and clear actions */
+#dashboardPage{--att-surface:linear-gradient(145deg,rgba(39,27,59,.98),rgba(20,14,37,.98));--att-border:rgba(214,174,255,.22);--att-glow:rgba(211,63,166,.18)}
+#dashboardPage .main-content{padding-top:24px!important}
+#dashboardPage .sidebar .menu{border:1px solid transparent!important;border-radius:12px!important;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s!important}
+#dashboardPage .sidebar .menu:hover{transform:translateX(3px);border-color:rgba(237,134,232,.2)!important;box-shadow:0 7px 20px rgba(0,0,0,.18)!important}
+#dashboardPage .sidebar .menu.active{background:linear-gradient(105deg,rgba(218,51,158,.25),rgba(126,78,221,.2))!important;border-color:rgba(237,134,232,.28)!important;box-shadow:inset 3px 0 #ed86e8,0 8px 24px rgba(185,49,157,.13)!important}
+#dashboardPage .card,#dashboardPage .panel,#dashboardPage .stat-card,#dashboardPage .profile-card,#dashboardPage .table-wrap,#dashboardPage .calendar-card,#dashboardPage .planner-card,#dashboardPage .admin-card,#dashboardPage .history-card,#dashboardPage .feature,#dashboardPage .academic-panel,#dashboardPage .academic-choice,#dashboardPage .academic-summary-item,#dashboardPage .mode-card,#dashboardPage .reminder,#dashboardPage .support,#dashboardPage .prep-card,#dashboardPage .world-card{
+ background:linear-gradient(145deg,rgba(39,27,59,.98),rgba(20,14,37,.98))!important;
+ border:1px solid rgba(214,174,255,.22)!important;
+ box-shadow:0 14px 34px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.045)!important;
+ color:#f8f1ff!important;border-radius:18px!important;
+ transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important
+}
+#dashboardPage .card:hover,#dashboardPage .panel:hover,#dashboardPage .stat-card:hover,#dashboardPage .profile-card:hover,#dashboardPage .feature:hover,#dashboardPage .academic-choice:hover,#dashboardPage .prep-card:hover,#dashboardPage .world-card:hover{
+ border-color:rgba(237,134,232,.4)!important;box-shadow:0 20px 46px rgba(0,0,0,.32),0 0 0 1px rgba(221,75,181,.08),inset 0 1px 0 rgba(255,255,255,.06)!important;transform:translateY(-2px)
+}
+#dashboardPage .world-hero{box-shadow:0 18px 48px rgba(0,0,0,.35),0 0 34px rgba(104,89,236,.15)!important}
+#dashboardPage .world-card:before{background:linear-gradient(90deg,#ed55b5,#9274ff,#4ac8ed)!important}
+#dashboardPage .world-ask{display:inline-flex!important;visibility:visible!important;opacity:1!important;color:#fff!important;background:linear-gradient(105deg,#d7359d,#7952e8)!important;border:1px solid rgba(255,255,255,.24)!important;box-shadow:0 7px 18px rgba(190,43,151,.28)!important;z-index:5!important}
+#dashboardPage .world-card-top{gap:12px}
+#dashboardPage h1,#dashboardPage h2,#dashboardPage h3,#dashboardPage h4{color:#fff!important}
+#dashboardPage p,#dashboardPage label,#dashboardPage small,#dashboardPage .muted{color:#d1c3e2}
+#dashboardPage .eyebrow{color:#e994d2!important}
+#dashboardPage .btn,#dashboardPage button.primary,#dashboardPage .prep-btn,#dashboardPage .world-action{background:linear-gradient(105deg,#d7359d,#7952e8)!important;color:#fff!important;border:1px solid rgba(255,255,255,.2)!important;box-shadow:0 8px 22px rgba(190,43,151,.22)!important;transition:transform .2s,box-shadow .2s,filter .2s}
+#dashboardPage .btn:hover,#dashboardPage .prep-btn:hover,#dashboardPage .world-action:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 12px 28px rgba(190,43,151,.32)!important}
+#dashboardPage input,#dashboardPage select,#dashboardPage textarea{border-radius:11px!important;box-shadow:inset 0 2px 7px rgba(0,0,0,.2)!important}
+#dashboardPage table{border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:12px}
+#dashboardPage table thead th{background:rgba(196,62,164,.2)!important;color:#ffeaff!important}
+#dashboardPage table tbody tr{transition:background .18s}
+#dashboardPage table tbody tr:hover{background:rgba(171,105,225,.1)!important}
+#dashboardPage .pill{border:1px solid rgba(218,173,255,.2)!important;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+#dashboardPage .world-subject-row{color:#eee4fa!important}
+#dashboardPage .world-subject-row b{color:#fff!important}
+#dashboardPage .world-track{background:rgba(255,255,255,.12)!important}
+#dashboardPage .world-empty,#dashboardPage .world-next-step,#dashboardPage .world-focus-row small{color:#cbbbdc!important}
+#dashboardPage .world-focus-row strong{color:#fff!important}
+@media(max-width:700px){#dashboardPage .main-content{padding:16px 12px!important}#dashboardPage .world-card-top{align-items:flex-start;flex-wrap:wrap}#dashboardPage .world-ask{font-size:10px!important;padding:8px 11px!important}}
+@media(prefers-reduced-motion:reduce){#dashboardPage .card,#dashboardPage .panel,#dashboardPage .stat-card,#dashboardPage .feature,#dashboardPage .academic-choice,#dashboardPage .prep-card,#dashboardPage .world-card{transition:none!important}#dashboardPage .card:hover,#dashboardPage .panel:hover,#dashboardPage .feature:hover,#dashboardPage .academic-choice:hover{transform:none!important}}
 </style>
 <style id="attenro-flex">
 /* ATTENRO FLEX — cinematic reveal and collectible cards */
