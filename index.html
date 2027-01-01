@@ -2311,7 +2311,7 @@ function attTrackEvent(eventName, params){
   <div class="att-final-stars"></div><p class="att-overline">YOUR NEXT CHAPTER STARTS HERE</p>
   <h2>Ready to see what<br><em>you can improve?</em></h2>
   <p>Choose your path. Take it one step at a time.</p>
-  <button class="att-join-btn" onclick="showLogin()">Join ATTENRO for free <i class="fa-solid fa-arrow-right"></i></button>
+  <button type="button" id="attJoinButton" class="att-join-btn" onclick="document.getElementById('homePage').classList.add('hidden');document.getElementById('loginPage').classList.remove('hidden');window.scrollTo(0,0)">Join ATTENRO for free <i class="fa-solid fa-arrow-right"></i></button>
   <div class="att-final-note"><i class="fa-solid fa-lock"></i> Continue securely with Google or explore as a guest</div>
   <div class="att-final-brand"><span class="att-brand-mark"><img src="attenro-mark.png" alt="ATTENRO"></span> ATTENRO <small>TEST. LEARN. IMPROVE. PROVE.</small></div>
  </section>
